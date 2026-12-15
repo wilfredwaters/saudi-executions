@@ -148,10 +148,10 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
   <h3>Where the records come from</h3>
   <ul>
     <li><b>Each dot is one person executed</b>, from the Interior Ministry's own statement, published by the Saudi Press Agency (SPA). Saudi Arabia publishes no other record: no annual total, no death-row list. We read each statement for the date, place, nationality, sex, legal basis and offense. Every dot links to its statement.</li>
-    <li>Where an SPA statement could not be retrieved, the year comes from <b>ALQST</b>'s named list, built from the same statements.</li>
+    <li>The SPA archive starts in 2004, and is nearly empty from 2010 to 2013. Where the statements fall short of a full-year count by Amnesty International or a rights group, the shortfall is drawn in gray on top of the bar: executions counted but not found in the archive.</li>
     <li>Dots sit at the city named, or at the region's capital when only the region is named. They are spread around that point so each can be seen; the spread is not a location.</li>
-    <li><b>Before the archive</b> (1985 to 2008), the chart shows Amnesty International's yearly counts, read from its 2015 report's chart; they sum to its stated total of 2,208.</li>
-    <li>The rights groups' own yearly totals are drawn as white ticks; they count a few more than the statements, from families and lawyers.</li>
+    <li><b>Before the archive</b> (1985 to 2003), the chart shows Amnesty International's yearly counts, read from its 2015 report's chart; they sum to its stated total of 2,208.</li>
+    <li>The rights groups' own yearly totals are drawn as white ticks. They build them from the same statements, with families and lawyers.</li>
   </ul>
   <h3>The groupings</h3>
   <ul>
@@ -178,7 +178,7 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 (function(){
 var C = Cesium, D = window.DATA;
 var FIRST = 1985, LAST = 2026;                   // the chart's years
-var SLOW_FROM = 2009;                            // the SPA archive starts here: one dot per person
+var SLOW_FROM = 2004;                            // the SPA archive starts here: one dot per person
 var YEAR_S = 0.45, DETAIL_S = 1.6;               // seconds a year takes at 1x, before and after SLOW_FROM
 var DOT_PX = 7, NEW_PX = 13, NEW_DAYS = 120;     // dot size; recent dots are bigger
 var SPREAD_M = 1600;                             // dots around one place sit this far apart
@@ -372,6 +372,8 @@ function chartMax(){
   for(var y = FIRST; y <= LAST; y++){ m = Math.max(m, row[y] || 0, annual[y] || 0, ngo[y] || 0); }
   return Math.ceil(m / 50) * 50;
 }
+// The best full-year count for a year: a rights group's, else Amnesty's (not a half-year).
+function fullCount(y){ return ngo[y] || (partial[y] ? 0 : annual[y] || 0); }
 function xOf(y){ return PAD_L + (y - FIRST) / (LAST - FIRST + 1) * (cv.clientWidth - PAD_L - PAD_R); }
 function drawChart(){
   var W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -400,6 +402,9 @@ function drawChart(){
         cx.fillStyle = k < MAX_COLORS ? PALETTE[k] : REST;
         cx.fillRect(x, at - h, w, h); at -= h;
       });
+      // Counted, but not in the archive: the gap up to a full-year count, in gray.
+      var gap = fullCount(y) - row[y];
+      if(gap > 0){ var gh = gap / max * (base - PAD_T); cx.fillStyle = '#5b6068'; cx.fillRect(x, at - gh, w, gh); }
     } else if(annual[y]){
       cx.fillStyle = '#5b6068';
       cx.fillRect(x, yOf(annual[y]), w, base - yOf(annual[y]));
@@ -421,7 +426,7 @@ function drawChart(){
   var px = PAD_L + (sAt(now) / total) * 0 + xOf(FIRST) - PAD_L + ((now - Date.UTC(FIRST, 0, 1)) / (Date.UTC(LAST + 1, 0, 1) - Date.UTC(FIRST, 0, 1))) * (W - PAD_L - PAD_R);
   cx.strokeStyle = '#ffb703'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(px, PAD_T); cx.lineTo(px, base); cx.stroke();
 }
-$('chartKey').innerHTML = '<span style="color:#9ca1a8">&#9632;</span> Amnesty count, no detail &nbsp; <span style="color:#fff">&#9644;</span> rights groups\' total &nbsp; <span style="color:#ffb703">&#9670;</span> known death-row cases';
+$('chartKey').innerHTML = '<span style="color:#9ca1a8">&#9632;</span> counted, not in the records &nbsp; <span style="color:#fff">&#9644;</span> rights groups\' total &nbsp; <span style="color:#ffb703">&#9670;</span> known death-row cases';
 // Click or drag on the chart: go to that date.
 function chartSeek(ev){
   var r = cv.getBoundingClientRect(), f = (ev.clientX - r.left - PAD_L) / (r.width - PAD_L - PAD_R);
@@ -440,6 +445,7 @@ function chartTip(ev){
   var shown = people.filter(function(p){ return p.y === y && passes(p); }).length;
   var bits = [];
   if(row[y]){ bits.push(shown + ' of ' + row[y] + ' in the records' + (shown < row[y] ? ' (filtered)' : '')); }
+  if(row[y] && annual[y]){ bits.push(annual[y] + ' recorded by Amnesty' + (partial[y] ? ', ' + partial[y] : '')); }
   else if(annual[y]){ bits.push(annual[y] + ' recorded by Amnesty' + (partial[y] ? ', ' + partial[y] : '')); }
   else { bits.push('No records'); }
   if(ngo[y]){ bits.push(ngo[y] + ' counted by rights groups'); }
@@ -454,7 +460,7 @@ function card(){
   var all = people.filter(function(p){ return p.t <= now && passes(p); }).length;
   var h = '<div class="l">' + y + ', so far</div>';
   if(!row[y]){
-    h += '<div class="big">' + (annual[y] != null ? annual[y] : '–') + '</div><p>' + (annual[y] != null ? 'executions recorded by Amnesty International' + (partial[y] ? ' (' + partial[y] + ')' : '') + '. Records name no one before 2009 here.' : 'No count.') + '</p>';
+    h += '<div class="big">' + (annual[y] != null ? annual[y] : '–') + '</div><p>' + (annual[y] != null ? 'executions recorded by Amnesty International' + (partial[y] ? ' (' + partial[y] + ')' : '') + '. The archive starts in 2004.' : 'No count.') + '</p>';
   } else {
     var counts = {};
     shown.forEach(function(p){ counts[p.v[colorBy]] = (counts[p.v[colorBy]] || 0) + 1; });
@@ -464,7 +470,7 @@ function card(){
       return '<div><span>' + esc(catName(colorBy, +k)) + '</span><i style="width:' + Math.round(counts[k] / mx * 120) + 'px;background:' + (k < MAX_COLORS ? PALETTE[k] : REST) + '"></i>' + counts[k] + '</div>';
     }).join('') + '</div>';
   }
-  h += '<p class="lbl">' + all.toLocaleString('en-US') + ' named in the records since 2009, as filtered.</p>';
+  h += '<p class="lbl">' + all.toLocaleString('en-US') + ' named in the records since 2004, as filtered.</p>';
   $('card').innerHTML = h;
 }
 

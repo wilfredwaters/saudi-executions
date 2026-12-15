@@ -19,7 +19,12 @@ Royal Court. Static page, CesiumJS from a CDN: `python3 -m http.server`, open
 
 `raw/` (git-ignored) holds SPA's statement texts; only extracted facts are published.
 
-## Open
+## Records
 
-SPA's search API stopped answering scripted requests after the first page, so
-only 10 statements are harvested. Years 2009-2026 need a record source.
+`tools/harvest_spa.py "<phrase>" <tag>` pages SPA's search API (start=0, rows=50)
+into `raw/spa/`. Seven phrases cover 2,700+ items; `tools/parse_spa.py` keeps
+2,081 execution statements, 2,619 people (2004-2026). The archive is nearly
+empty for 2010-2013. Yearly records match rights-group totals within ~2% for
+2019 and 2023-2025; the chart draws any shortfall against a full-year count in gray.
+`data/Manus data from SPA/` (git-ignored) is a second, single-phrase harvest
+used as a cross-check.

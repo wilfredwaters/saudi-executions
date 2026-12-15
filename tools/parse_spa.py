@@ -16,7 +16,8 @@ LINK = 'https://www.spa.gov.sa/'
 
 # Diacritics and letter variants that the statements use interchangeably.
 HARAKAT = re.compile('[ً-ْـ]')
-FOLD = str.maketrans({'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ى': 'ي', 'ک': 'ك', 'ی': 'ي'})
+FOLD = str.maketrans({'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ى': 'ي', 'ک': 'ك', 'ی': 'ي', '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4',
+                      '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'})
 
 # Regions (المناطق), then cities the older statements name instead.
 REGIONS = {
@@ -44,11 +45,15 @@ NATIONS = [
     ('اريتر', 'Eritrean'), ('كويت', 'Kuwaiti'), ('بحرين', 'Bahraini'), ('تركي', 'Turkish'), ('مغرب', 'Moroccan'), ('تونس', 'Tunisian'),
     ('جزائر', 'Algerian'), ('ليب', 'Libyan'), ('موريتان', 'Mauritanian'), ('غان', 'Ghanaian'), ('كيني', 'Kenyan'), ('نيبال', 'Nepali'),
     ('تايلند', 'Thai'), ('بورم', 'Burmese'), ('ميانمار', 'Burmese'), ('صين', 'Chinese'), ('قطر', 'Qatari'), ('عمان', 'Omani'),
-    ('اماراتي', 'Emirati'), ('سنغال', 'Senegalese'), ('مال', 'Malian'), ('كامير', 'Cameroonian'), ('اوغند', 'Ugandan'), ('غيني', 'Guinean')]
+    ('اماراتي', 'Emirati'), ('سنغال', 'Senegalese'), ('مال', 'Malian'), ('كامير', 'Cameroonian'), ('اوغند', 'Ugandan'), ('غيني', 'Guinean'),
+    # Spelling variants and typos seen in the statements.
+    ('يماني', 'Yemeni'), ('سواداني', 'Sudanese'), ('نيجري', 'Nigerian'), ('باكتسان', 'Pakistani'), ('برماو', 'Burmese'),
+    ('سيرلانك', 'Sri Lankan'), ('سيريلانك', 'Sri Lankan'), ('لانكي', 'Sri Lankan'), ('اندنوس', 'Indonesian'),
+    ('جيبوت', 'Djiboutian'), ('امريك', 'American'), ('بنين', 'Beninese')]
 
 # Offenses, from the opening clause; first match wins, so the order matters.
 OFFENSES = [
-    ('Terrorism', ('ارهاب', 'خليه', 'خلية', 'تنظيم', 'داعش', 'القاعده', 'القاعدة', 'خيانه', 'خيانة')),
+    ('Terrorism', ('ارهاب', ' خليه', ' خلية', 'تنظيم', 'داعش', 'القاعده', 'القاعدة', 'خيانه', 'خيانة')),
     ('Drugs', ('مخدر', 'حشيش', 'امفيتامين', 'هيروين', 'كوكايين', 'كبتاجون', 'الكبتاجون', 'حبوب', 'افيون', 'مسكر')),
     ('Murder', ('قتل', 'قتله', 'طعن', 'اطلاق النار', 'خنق')),
     ('Rape or sexual assault', ('اغتصاب', 'الفاحشه', 'الفاحشة', 'هتك', 'التحرش')),
@@ -69,10 +74,10 @@ def norm(s):
 
 def nation(s):
     # The adjective right before الجنسية, e.g. "سعودي الجنسية" or "اثيوبيي الجنسية".
-    m = re.search(r'([ء-ي]+)\s*الجنسيه|([ء-ي]+)\s*الجنسية', s)
+    m = re.search(r'([\u0621-\u064a]+)\s*(?:-\s*)?الجن[\u0621-\u064a]{0,2}سي[هة]', s)   # also the typo الجنيسية
     if not m:
         return None, None
-    word = m.group(1) or m.group(2)
+    word = m.group(1)
     female = word.endswith('ه') or word.endswith('ة')
     for stem, name in NATIONS:
         if stem in word:
@@ -99,66 +104,221 @@ def place(clause):
 def people(clause):
     # Split "بالجناة / A (x الجنسية)، و/ B (y الجنسية)" into names, each with a
     # nationality; a plural nationality after the last name covers them all.
-    head = re.split(r'\s(?:يوم|وذلك يوم|بتاريخ)\s', clause)[0]
-    parts = [p for p in re.split(r'\s*(?:،|,)?\s*و\s*/|\s*/\s*', head)[1:] if p.strip()]
+    # The names end where the date begins; older clauses with no date end at the
+    # weekday, the place or the Ministry's closing words.
+    head = re.split(r'\s(?:اليوم|يوم|وذلك|بتاريخ|الموافق|الاحد|الاثنين|الثلاثاء|الاربعاء|الخميس|الجمعه|السبت)\s|\d|ووزار|\sبمنطق|\sبمحافظ|\sفي محافظ|\sبمدين|//', clause)[0]
+    # The names start after "بالجاني(ين)", "بالجناة", "بحق" or "في الجاني": mark the first with a slash.
+    m = re.search(r'(?:الجاني\S*|الجنا[هة]|بحق)\s*:?', head)
+    if not m and '/' not in head:
+        return []
+    head = head[m.end():] if m else head
+    if m and not head.strip().startswith('/'):
+        head = '/ ' + head
+    parts = [p for p in re.split(r'\s*(?:،|,)?\s*و\s*/|\s*/\s*|\s*[،,]\s*و(?=[\u0621-\u064a])', head)[1:] if p.strip()]
     out, pending = [], []
     for p in parts:
         nat, fem = nation(p)
-        name = re.split(r'\s*[-(]', p)[0].strip()
-        pending.append(name)
+        name = re.split(r'\s*[-–—(•،,]', p)[0].strip()
+        if NAT_ONLY.match(name) or not name or 'المذكور' in name:   # "X / سعودي الجنسية /": the part is X's nationality
+            name = ''
+        # Two names joined by "و" with no slash: "A بن B وC بن D".
+        words = name.split()
+        cut = next((i for i in range(3, len(words) - 2) if words[i].startswith('و') and len(words) >= 6), None)
+        pending += [' '.join(words[:cut]), ' '.join(words[cut:])[1:].strip()] if cut else [name] if name else []
         if nat:
             out += [(n, nat, fem) for n in pending]
             pending = []
-    out += [(n, None, None) for n in pending]
+    nat, fem = nation(head)
+    out += [(n, nat, fem) for n in pending]
     return out
 
 
-def main():
-    seen, rows = set(), []
+def called(opening):
+    # Terrorism statements name the person once, early: "المدعو/ X" ("the one called X").
+    m = re.search(r'المدعو\s*/?\s*([\u0621-\u064a][\u0621-\u064a ]{5,70}?)\s*(?:[-–—(،,.]|$)', opening)
+    if not m:
+        return []
+    nat, fem = nation(opening[m.end(1):m.end(1) + 40])
+    return [(m.group(1).strip(), nat, fem)]
+
+
+def actors(opening):
+    # The people in "أقدم / A (x الجنسية) و/ B ... على ...": the clause before
+    # "على" (on), so victims named after it are left out.
+    a = opening.find('اقدم')
+    if a < 0:
+        return []
+    return people(re.split(r'\sعلي\s', opening[a:a + 1200])[0])
+
+
+ADDITION = re.compile(r'\s*/?\s*اضاف[هة]\s+(\S+).*$')       # "/ إضافة أولى": a statement's next part
+PART_ORDER = ['اولي', 'ثانيه', 'ثانية', 'ثالثه', 'ثالثة', 'رابعه', 'رابعة', 'خامسه', 'خامسة', 'سادسه', 'سادسة']
+NUMBERED = re.compile(r'(?:^|\s)(\d{1,3})\s*(?:[.\-)]|•)\s*([\u0621-\u064a][\u0621-\u064a ]{5,70}?)\s*(?:[.،,(\-]|(?=\s\d)|$)')
+NAT_ONLY = re.compile(r'^[\u0621-\u064a]+\s*الجن[\u0621-\u064a]{0,2}سي[هة]$')   # a nationality, not a name
+JUNK = re.compile(r'^(?:الجاني|الجانيه|الجناه|الجانيين|كل من)\W*$|انتهي|تحذر|الجنسي[هة]$')   # parse debris, not names
+DEATH = re.compile(r'القتل|الاعدام|بقتل|بقتله|بقتلهم|رجم|حد الحرابه|حد الحرابة|الحكم عليهم بالقتل')
+
+
+def bundles():
+    # Join each statement with its additions ("/ إضافة أولى", "... ثانية"),
+    # matched by day and title, in order.
+    items = {}
     for f in sorted(glob.glob(RAW)):
         for it in json.load(open(f))['data']:
-            if it['uuid'] in seen:
+            items[it['uuid']] = it
+    groups = {}
+    for it in items.values():
+        title = norm(it['title'])
+        m = ADDITION.search(title)
+        stem = ADDITION.sub('', title).strip(' /')
+        day = datetime.datetime.fromtimestamp(it['published_at'], datetime.timezone.utc).date().isoformat()
+        part = next((i + 1 for i, w in enumerate(PART_ORDER) if m and m.group(1).startswith(w)), 0 if not m else 9)
+        groups.setdefault((day, stem[-60:]), []).append((part, it))
+    # Same-day statements can share a title: each main item starts its own
+    # bundle, and an addition joins the latest main item published before it.
+    # Additions published before any main item join the first one.
+    bundled = []
+    for parts in groups.values():
+        parts.sort(key=lambda x: x[1]['published_at'])
+        mains = [x for x in parts if x[0] == 0] or parts[:1]
+        own = {id(x[1]): [x] for x in mains}
+        for x in parts:
+            if any(x is m for m in mains):
                 continue
-            seen.add(it['uuid'])
-            text = norm(re.sub(r'<BR>|\s+', ' ', it.get('content') or ''))
-            title = norm(it['title'])
-            if 'تنفيذ' not in title:
-                continue
+            before = [m for m in mains if m[1]['published_at'] <= x[1]['published_at']]
+            own[id((before or mains)[-1 if before else 0][1])].append(x)
+        bundled += own.values()
+    for parts in bundled:
+        parts.sort(key=lambda x: (x[0], x[1]['published_at']))
+        day = datetime.datetime.fromtimestamp(parts[0][1]['published_at'], datetime.timezone.utc).date().isoformat()
+        # A tatweel used as a bullet ("ـ name.") would vanish in norm(): mark it first.
+        yield day, parts[0][1], ' '.join(norm(re.sub(r'(^|[\s:])\u0640+\s', r'\1 • ', re.sub(r'<BR>|<br>|\s+', ' ', it.get('content') or ''))) for _, it in parts)
 
-            # The closing clause, from the last "تم تنفيذ" on.
-            k = text.rfind('تم تنفيذ')
-            clause = text[k:k + 900] if k >= 0 else ''
-            opening = text[:k] if k > 0 else text
-            date = datetime.datetime.fromtimestamp(it['published_at'], datetime.timezone.utc).date().isoformat()
-            m = re.search(r'(\d{4})\s*/\s*(\d{1,2})\s*/\s*(\d{1,2})\s*م', clause) or re.search(r'(\d{1,2})\s*/\s*(\d{1,2})\s*/\s*(\d{4})\s*م', clause)
-            if m:
-                g = m.groups()
-                y, mo, d = (g[0], g[1], g[2]) if len(g[0]) == 4 else (g[2], g[1], g[0])
+
+CONVICTED = re.compile(r'ادان[هة](?:\s+كل من)?\s*/\s*(.{4,3000}?)\s*بارتكاب')
+BULLET = re.compile(r'•\s*([\u0621-\u064a][\u0621-\u064a ]{5,70}?)\s*[.،,]')
+
+
+def listed(text):
+    # The lists in mass execution statements, as (name, nationality, female):
+    #   2019: "13. سعيد ..."   2016: "ـ عادل ... ."   2022: "إدانة/ X - يمني الجنسية - بارتكاب"
+    out, want = [], 1
+    for m in NUMBERED.finditer(text):
+        if int(m.group(1)) == want:
+            # Its own nationality, if the entry gives one: "47 • X - سعودي الجنسية."
+            nat, fem = nation(text[m.end(2):m.end(2) + 40])
+            out.append((m.group(2).strip(), nat, fem))
+            want += 1
+    if len(out) >= 3:
+        return out
+    out = []
+    for m in CONVICTED.finditer(text):
+        out += people('/ ' + m.group(1))
+    if len(out) >= 3:
+        return out
+    out = [(m.group(1).strip(), None, None) for m in BULLET.finditer(text)]
+    return out if len(out) >= 3 else []
+
+
+def main():
+    rows, n, seen = [], 0, set()
+    for day, it, text in bundles():
+        title = norm(it['title'])
+        # The Interior Ministry's own statements: "عام / ..." titles, without a quoted speaker (" : ").
+        speaker = re.sub(r'وزار[هة] الداخلي[هة]\s*:', '', title.split('/', 1)[-1][:40])   # the Ministry itself may head its title
+        if not re.match(r'\s*عام\s*/', title) or ' : ' in speaker or ': ' in speaker:
+            continue
+        # Older titles: "وزارة الداخلية تنفذ ...", the typo "تنفيد", or a bare "بيان".
+        if not re.search(r'تنفيذ|تنفيد|تنفذ|بيان|القتل|قصاص|اقام[هة] (?:حد|الحدود)|انفاذ', title):
+            continue
+
+        # The closing clause, from the last "تم تنفيذ" on. Only death sentences count:
+        # "تنفيذ حكم" also announces amputations and floggings.
+        k = max(text.rfind('تم تنفيذ'), text.rfind('تم انفاذ'), text.rfind('نفذ ما تقرر'), text.rfind('ونفذ حكم'))
+        clause = text[k:k + 900] if k >= 0 else ''
+        if k < 0 and not re.search(r'تنفيذ|تنفيد|تنفذ|اقام|انفاذ', title):
+            continue
+        opening = text[:k] if k > 0 else text
+        if not DEATH.search(title + ' ' + text[max(0, k - 700):k] + clause):   # the sentence is often just before the clause
+            continue
+        n += 1
+        date = day
+        m = re.search(r'(\d{4})\s*/\s*(\d{1,2})\s*/\s*(\d{1,2})\s*م', clause) or re.search(r'(\d{1,2})\s*/\s*(\d{1,2})\s*/\s*(\d{4})\s*م', clause)
+        if m:
+            g = m.groups()
+            y, mo, d = (g[0], g[1], g[2]) if len(g[0]) == 4 else (g[2], g[1], g[0])
+            if 1 <= int(mo) <= 12 and 1 <= int(d) <= 31:
                 date = '%s-%02d-%02d' % (y, int(mo), int(d))
-            region, city = place(clause) if clause else ('', '')
-            if not region:
-                region, city = place(title + ' ' + text[:300])
-            b = BASIS_AT.search(title) or BASIS_AT.search(clause[:200])
-            basis = next((v for k2, v in BASES if b and b.group(1) == k2), '')
 
-            # The offense is told between "أقدم" (committed) and the arrest ("تمكنت").
-            a = opening.find('اقدم')
-            deed = opening[a:a + 700] if a >= 0 else opening[-700:]
-            deed = re.split(r'تمكنت|وبفضل|وبعون', deed)[0]
-            offense = next((v for v, keys in OFFENSES if any(w in deed for w in keys)), 'Other or not stated')
-            if basis.startswith('Qisas'):
-                offense = 'Murder'
-            method = 'Crucifixion after beheading' if re.search(r'صلب(?:ه|هم|ه)?\s|وصلب', clause) else 'Not stated'
-            who = people(clause) or [(None, None, None)]
-            for name, nat, fem in who:
-                rows.append({'date': date, 'region': region, 'city': city, 'nationality': nat or '', 'sex': 'female' if fem else 'male' if fem is not None else '',
-                             'basis': basis, 'offense': offense, 'method': method, 'name_ar': name or '', 'statement': it['uuid'], 'link': LINK + it.get('sharable_link', '').split('spa.gov.sa/')[-1] if it.get('sharable_link') else ''})
+        # Place: one named in the closing clause; a list of regions means several.
+        region, city = place(clause) if clause else ('', '')
+        named = {v for k2, v in REGIONS.items() if norm(k2) in clause[:500]}
+        if re.search(r'(?:في كل من|في كلا من)\s*مناطق', text[:900]) or len(named) >= 3:
+            region, city = 'Several regions', ''
+        if not region:
+            region, city = place(title + ' ' + text[:300])
+        b = BASIS_AT.search(title) or BASIS_AT.search(clause[:200])
+        basis = next((v for k2, v in BASES if b and b.group(1) == k2), '')
+
+        # The offense is told between "أقدم" (committed) and the arrest ("تمكنت").
+        # Statements without "أقدم" tell it after the arrest: "تم القبض على X اثر قيامه بتهريب ...".
+        a = opening.find('اقدم')
+        if a >= 0:
+            deed = re.split(r'تمكنت|وبفضل|وبعون', opening[a:a + 700])[0]
+        else:
+            b = opening.find('القبض')
+            deed = re.split(r'اسفر|انتهي التحقيق|وباحالت', opening[b:b + 900])[0] if b >= 0 else ''
+        offense = next((v for v, keys in OFFENSES if any(w in deed for w in keys)), 'Other or not stated')
+        if offense.startswith('Other'):
+            # Mass statements list the charges after the verse ("نصه"): terrorism or drugs only,
+            # since "قتل" there is the sentence, not the crime.
+            body = opening[max(0, opening.find('نصه')):]
+            offense = next((v for v, keys in OFFENSES[:2] if any(w in body for w in keys)), offense)
+        if basis.startswith('Qisas'):
+            offense = 'Murder'
+
+        # People: a numbered list, else the closing clause, else the opening.
+        names = listed(text)
+        if names:
+            nat, fem = nation(text)
+            if re.search(r'جميعهم من الجنسيه السعوديه|جميعهم من الجنسية السعودية|جميعهم سعوديو', text):
+                nat, fem = 'Saudi', False
+            who = [(x, n or nat, f if n else fem) for x, n, f in names]
+        else:
+            who = people(clause) or actors(opening) or called(opening) or [(None, None, None)]
+
+        # Crucifixion: "مع صلب الأخير منهما" (the last of the two named) or "وصلبه".
+        crucified = set()
+        for cm in re.finditer(r'[^.]{0,200}صلب[^.]{0,40}', text):
+            near = re.findall(r'/\s*([\u0621-\u064a ]{5,40}?)\s*(?:و\s*/|مع|$)', cm.group(0))
+            pick = near[-1:] if 'الاخير' in cm.group(0) else near
+            crucified |= {x.split()[0] + ' ' + x.split()[-1] for x in pick if x.split()}
+        whole = not crucified and re.search(r'وصلب|صلبه|صلبهم', clause)
+        # Drop debris; a statement with no clean name still counts one person.
+        who = [w for w in who if not (w[0] and (JUNK.search(w[0]) or len(w[0].split()) > 12))] or [(None, who[0][1] if who else None, who[0][2] if who else None)]
+        # A nationality missing from the closing clause is often given where the
+        # name first appears ("أقدم/ X -سعودي الجنسية- على ...").
+        def fill(name, nat, fem):
+            if nat or not name or len(name.split()) < 2:
+                return name, nat, fem
+            at = text.find(' '.join(name.split()[:2]))
+            return (name,) + (nation(text[at:at + len(name) + 40]) if at >= 0 else (nat, fem))
+        who = [fill(*w) for w in who]
+        for name, nat, fem in who:
+            # The same person announced twice (a re-issued statement) counts once.
+            if name and (date, name) in seen:
+                continue
+            seen.add((date, name))
+            key = name.split()[0] + ' ' + name.split()[-1] if name and name.split() else ''
+            method = 'Crucifixion after beheading' if whole or key in crucified else 'Not stated'
+            rows.append({'date': date, 'region': region, 'city': city, 'nationality': nat or '', 'sex': 'female' if fem else 'male' if fem is not None else '',
+                         'basis': basis, 'offense': offense, 'method': method, 'name_ar': name or '', 'statement': it['uuid'], 'link': LINK + it['uuid']})
     rows.sort(key=lambda r: r['date'])
     with open(OUT, 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
-    print(len(seen), 'statements,', len(rows), 'people')
+    print(n, 'execution statements,', len(rows), 'people')
 
 
 main()
