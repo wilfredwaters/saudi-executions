@@ -179,11 +179,13 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 var C = Cesium, D = window.DATA;
 var FIRST = 1985, LAST = 2026;                   // the chart's years
 var SLOW_FROM = 2004;                            // the SPA archive starts here: one dot per person
-var YEAR_S = 0.45, DETAIL_S = 1.6;               // seconds a year takes at 1x, before and after SLOW_FROM
+var YEAR_S = 0.45, DETAIL_S = 12;                // seconds a year takes at 1x, before and after SLOW_FROM: a month a second
 var DOT_PX = 7, NEW_PX = 13, NEW_DAYS = 120;     // dot size; recent dots are bigger
 var SPREAD_M = 1600;                             // dots around one place sit this far apart
 var MASS = 10;                                   // a day this big gets the crosshair
 var ARC_RISE = 0.18, STEPS = 48, FLY_S = 2.2;
+var GLIDE_S = 3, DRAW_S = 3, STAY_S = 2;        // an appeal: turn to it, draw its arc, hold, turn back (real seconds)
+var MIN_KM = 3000, MAX_KM = 22000;              // camera range while showing an arc
 var PHONE_PX = 700, SNAPS = [0.3, 0.52, 0.8], MAP_MIN = 0.15, MAP_MAX = 0.9, TAP_PX = 6;
 var ZOOM_FACTOR = 30, MOVE_RATIO = 0.6;          // Cesium's default felt six times too slow on trackpads
 var DAY_MS = 864e5;
@@ -265,7 +267,7 @@ var VIEWS = {
   world:{lon:30, lat:22, km:16000, pitch:-90}};
 var follow = true;
 function setFollow(on){ follow = on; $('follow').setAttribute('aria-pressed', on); }
-$('follow').onclick = function(){ setFollow(!follow); if(follow){ fly(viewNow(), FLY_S); } };
+$('follow').onclick = function(){ setFollow(!follow); if(follow){ glideTo(hold ? arcView(hold.arc) : viewNow()); } };
 function fly(v, dur){
   var c = C.Cartesian3.fromDegrees(v.lon, v.lat);
   viewer.camera.flyToBoundingSphere(new C.BoundingSphere(c, 0), {offset:new C.HeadingPitchRange(0, C.Math.toRadians(v.pitch), v.km * 1000), duration:dur == null ? FLY_S : dur});
@@ -304,6 +306,7 @@ function paint(){
 // --- Arcs: protests and appeals, to the Royal Court ----------------------------
 
 var court = C.Cartesian3.fromDegrees(D.court.lon, D.court.lat);
+var queue = [], hold = null, glide = null;      // appeals waiting, the one on show, the camera's flight
 var arcs = D.demands.map(function(d, i){
   var a = C.Cartographic.fromDegrees(+d.lon, +d.lat), b = C.Cartographic.fromDegrees(D.court.lon, D.court.lat);
   var g = new C.EllipsoidGeodesic(a, b), len = g.surfaceDistance, pts = [];
@@ -312,15 +315,15 @@ var arcs = D.demands.map(function(d, i){
     pts.push(C.Cartesian3.fromRadians(c.longitude, c.latitude, ARC_RISE * len * Math.sin(Math.PI * f)));   // rises with its own length
   }
   var t = day(d.date), col = C.Color.fromCssColorString((KIND[d.kind] || KIND.ngo)[1]);
+  var arc = {d:d, t:t, f:0, len:len, mid:g.interpolateUsingFraction(0.5)};
   var ent = viewer.entities.add({polyline:{positions:new C.CallbackProperty(function(){
-      var f = Math.max(0, Math.min(1, (now - t) / (60 * DAY_MS)));      // draws over two months of story time
-      return f <= 0 ? [] : pts.slice(0, Math.max(2, Math.round(f * STEPS) + 1));
+      return arc.f <= 0 ? [] : pts.slice(0, Math.max(2, Math.round(arc.f * STEPS) + 1));   // arc.f: how much is drawn
     }, false), width:3, arcType:C.ArcType.NONE, material:new C.PolylineGlowMaterialProperty({glowPower:0.18, color:col}),
     show:new C.CallbackProperty(function(){ return !off.arcs && !off['arc-' + d.kind] && now >= t; }, false)}});
   ent.demand = i;
   viewer.entities.add({position:C.Cartesian3.fromDegrees(+d.lon, +d.lat, 100), point:{pixelSize:7, color:col, disableDepthTestDistance:Infinity},
     show:new C.CallbackProperty(function(){ return !off.arcs && !off['arc-' + d.kind] && now >= t; }, false)}).demand = i;
-  return {d:d, t:t};
+  return arc;
 });
 viewer.entities.add({position:court, point:{pixelSize:9, color:C.Color.fromCssColorString('#ffd166'), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity},
   label:{text:'Royal Court', font:'600 13px sans-serif', fillColor:C.Color.WHITE, outlineColor:C.Color.BLACK, outlineWidth:3, style:C.LabelStyle.FILL_AND_OUTLINE,
@@ -451,6 +454,7 @@ function chartSeek(ev){
   var r = cv.getBoundingClientRect(), f = (ev.clientX - r.left - PAD_L) / (r.width - PAD_L - PAD_R);
   var t = Date.UTC(FIRST, 0, 1) + Math.max(0, Math.min(1, f)) * (Date.UTC(LAST + 1, 0, 1) - Date.UTC(FIRST, 0, 1));
   setPlaying(false);
+  hold = null; queue = [];                       // a jump drops any appeal on show
   seek(sAt(Math.min(END, t)));
 }
 var dragging = false;
@@ -569,30 +573,90 @@ new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){
 // --- Playback ----------------------------------------------------------------------
 
 var speed = dock.speed($('play'));
-function setPlaying(on){ playing = on; $('play').innerHTML = on ? '&#10074;&#10074; Pause' : '&#9654; Play'; if(on && follow){ fly(viewNow()); } }
+function setPlaying(on){ playing = on; $('play').innerHTML = on ? '&#10074;&#10074; Pause' : '&#9654; Play'; if(on && follow && !hold){ glideTo(viewNow()); } }
 $('play').onclick = function(){ if(!playing && s >= total){ s = 0; } setPlaying(!playing); };
-$('restart').onclick = function(){ seek(0); setPlaying(true); };
-// The camera holds the kingdom; it pulls back to the world while an arc is drawing.
-function viewNow(){ return arcs.some(function(a){ return now >= a.t && now - a.t < 60 * DAY_MS && !off.arcs; }) ? VIEWS.world : VIEWS.kingdom; }
+$('restart').onclick = function(){ hold = null; queue = []; seek(0); setPlaying(true); };
+// The camera holds the kingdom; an appeal turns it away for a while (see "Appeals" below).
+function viewNow(){ return VIEWS.kingdom; }
 var lastView = null;
 function seek(x){
   s = Math.max(0, Math.min(total, x));
   now = timeAt(s);
   var t = new Date(now);
   $('clock').innerHTML = MON.format(t) + '<small>' + (t.getUTCFullYear() >= SLOW_FROM ? 'each dot a person executed' : 'Amnesty\'s yearly count') + '</small>';
+  // Arcs already passed are drawn whole, those to come not at all; the one on show draws itself.
+  arcs.forEach(function(a){ if(!hold || hold.arc !== a){ a.f = now >= a.t && queue.indexOf(a) < 0 ? 1 : 0; } });
   refresh();
-  var v = viewNow();
-  if(follow && v !== lastView){ lastView = v; fly(v); }
 }
 var last = performance.now();
 scene.preRender.addEventListener(function(){
   var t = performance.now(), dt = (t - last) / 1000;
   last = t;
   crosshair();
+  stepGlide(t);
   if(!playing){ return; }
+  if(hold || queue.length){ stepHold(t); return; }      // story time waits while an appeal is shown
+  var before = now;
   seek(s + dt * speed());
+  // Appeals just passed, shown one at a time.
+  arcs.forEach(function(a){ if(before < a.t && now >= a.t && !off.arcs && !off['arc-' + a.d.kind]){ queue.push(a); a.f = 0; } });
   if(s >= total){ setPlaying(false); }
 });
+
+// --- Appeals: turn the globe to show where each came from, then draw it ----------
+//
+// Story time stops. The camera turns high above the globe until the origin and the
+// Royal Court are both in view, the arc draws itself, holds, and the camera turns back.
+
+function stepHold(t){
+  if(!hold){
+    var a = queue.shift();
+    hold = {arc:a, phase:'out', from:t};
+    if(detOn){ $('detIn').innerHTML = demandHtml(a.d); }
+    $('clock').innerHTML = MON.format(new Date(a.t)) + '<small>' + esc((KIND[a.d.kind] || KIND.ngo)[0]) + ': ' + esc(a.d.who) + '</small>';
+    if(follow){ glideTo(arcView(a)); }
+  }
+  var h = hold, el = (t - h.from) / 1000;
+  if(h.phase === 'out' && el >= (follow ? GLIDE_S : 0)){ h.phase = 'draw'; h.from = t; return; }
+  if(h.phase === 'draw'){
+    h.arc.f = Math.min(1, el / DRAW_S);
+    if(el >= DRAW_S){ h.phase = 'stay'; h.from = t; }
+    return;
+  }
+  if(h.phase === 'stay' && el >= STAY_S){
+    hold = null;
+    // Turn back only when no other appeal is waiting.
+    if(!queue.length){ if(follow){ glideTo(VIEWS.kingdom); } seek(s); }
+  }
+}
+function arcView(a){
+  // Centered between the two ends, far enough out to see both.
+  var km = Math.max(MIN_KM, Math.min(MAX_KM, a.len / 1000 * 1.6 + 1200));
+  return {lon:C.Math.toDegrees(a.mid.longitude), lat:C.Math.toDegrees(a.mid.latitude), km:km, pitch:-90};
+}
+// The camera's own flight: the point below it moves along the great circle while it
+// rises over the curve, so the globe turns under a high camera instead of skimming low.
+function lookNow(){
+  var c = viewer.camera, mid = new C.Cartesian2(scene.canvas.clientWidth / 2, scene.canvas.clientHeight / 2);
+  var g = c.pickEllipsoid(mid), at = g ? C.Cartographic.fromCartesian(g) : C.Cartographic.fromCartesian(c.positionWC);
+  var range = g ? C.Cartesian3.distance(c.positionWC, g) : at.height;
+  return {lon:at.longitude, lat:at.latitude, range:range, pitch:c.pitch};
+}
+function glideTo(v){
+  var a = lookNow(), b = C.Cartographic.fromDegrees(v.lon, v.lat);
+  var path = new C.EllipsoidGeodesic(new C.Cartographic(a.lon, a.lat), b);
+  glide = {path:path, r0:a.range, r1:v.km * 1000, p0:a.pitch, p1:C.Math.toRadians(v.pitch), top:path.surfaceDistance * 1.1, from:performance.now()};
+}
+function stepGlide(t){
+  if(!glide){ return; }
+  if(!follow){ glide = null; viewer.camera.lookAtTransform(C.Matrix4.IDENTITY); return; }
+  var g = glide, x = Math.min(1, (t - g.from) / 1000 / GLIDE_S), f = x * x * (3 - 2 * x);   // ease in and out
+  var c = g.path.surfaceDistance > 1 ? g.path.interpolateUsingFraction(f) : g.path.start;
+  var r = g.r0 + (g.r1 - g.r0) * f;
+  r += Math.max(0, g.top - r) * Math.sin(Math.PI * f);       // rise over the middle of a long turn
+  viewer.camera.lookAt(C.Cartesian3.fromRadians(c.longitude, c.latitude), new C.HeadingPitchRange(0, g.p0 + (g.p1 - g.p0) * f, r));
+  if(x >= 1){ glide = null; viewer.camera.lookAtTransform(C.Matrix4.IDENTITY); }
+}
 // A hand on the map frees the camera until Follow is pressed.
 ['pointerdown', 'wheel'].forEach(function(n){ scene.canvas.addEventListener(n, function(){ setFollow(false); }, {passive:true}); });
 
