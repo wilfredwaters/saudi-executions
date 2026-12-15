@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Put to Death: Saudi Arabia's Executions</title>
+<meta name="description" content="Every execution Saudi Arabia has announced, on a map and a timeline, with the protests and appeals that tried to stop them.">
+<script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css">
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
+<script src="dock.js"></script>
+<script src="data.js"></script>
+<style>
+:root{--bg:#0f1114;--fg:#eceae4;--muted:#a3a7ad;--line:#33373d;--panel:rgba(15,17,20,.9);--gold:#ffb703;--panelH:178px;--mapH:52svh}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,"Segoe UI",Arial,sans-serif}
+#map{position:absolute;top:0;left:0;right:0;bottom:var(--panelH)}
+#map .cesium-viewer-bottom{font-size:10px}
+#map .cesium-credit-logoContainer{display:none!important}
+#sheet{display:contents}
+#grab{display:none}
+button,select{font:13px sans-serif;padding:6px 11px;border:1px solid #666;border-radius:6px;background:#23272d;color:var(--fg);cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+a{color:#8fc1ff}
+.l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.lbl{color:var(--muted)}
+/* Timeline under the map: controls, then the chart of executions by year. */
+#panel{position:absolute;left:0;right:0;bottom:0;height:var(--panelH);box-sizing:border-box;background:var(--bg);border-top:1px solid var(--line);padding:6px 12px;z-index:6;display:flex;flex-direction:column}
+#row{display:flex;align-items:center;gap:8px}
+#row .lbl{font-size:12px;margin-left:auto}
+#chart{flex:1;min-height:0;width:100%;display:block;cursor:pointer;touch-action:none}
+#clock{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:5;padding:6px 16px;border-radius:6px;background:var(--panel);text-align:center;white-space:nowrap;pointer-events:none;font:700 24px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+#clock small{display:block;font:12px sans-serif;color:var(--muted)}
+#tools{position:absolute;top:10px;right:10px;z-index:5;display:grid;gap:5px;width:122px}
+#tools button{width:100%;padding:6px 4px}
+#follow[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}
+#nav{position:absolute;right:10px;bottom:34px;z-index:5;display:grid;grid-template-columns:repeat(3,34px);gap:3px}
+#nav button{width:34px;height:34px;padding:0;font-size:16px;line-height:1;background:rgba(35,39,45,.92)}
+#note{position:absolute;top:10px;right:142px;z-index:6;max-width:260px;background:#fff;color:#222;padding:8px 10px;border-radius:6px;font-size:13px}
+#note[hidden]{display:none}
+#tip{position:fixed;z-index:20;pointer-events:none;background:rgba(15,17,20,.95);border:1px solid var(--line);border-radius:5px;padding:4px 8px;font-size:12px;max-width:280px}
+#tip[hidden]{display:none}
+/* Left panel: what this is, and the layer list with its groupings. */
+#side{position:absolute;top:0;left:0;bottom:var(--panelH);width:300px;z-index:5;background:var(--bg);border-right:1px solid var(--line);box-sizing:border-box;padding:10px 14px;overflow:auto}
+#side h1{font:700 21px/1.15 Georgia,serif;margin:2px 0 6px}
+#side .sub{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.esj{display:inline-block;font:600 12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;color:inherit;opacity:.8}
+#colorBy{width:100%;margin:2px 0 8px}
+.lay label{display:flex;gap:7px;align-items:center;min-height:26px;font-size:13px;cursor:pointer}
+.lay input{flex:none;width:16px;height:16px;margin:0}
+.lay .cats{margin:0 0 6px 23px;display:grid;gap:2px}
+.lay label:has(input:not(:checked))+.cats{display:none}
+.cats button{display:flex;gap:8px;align-items:center;padding:1px 0;border:0;background:none;font-size:12px;text-align:left}
+.cats button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.cats .n{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;padding-left:6px}
+.cats .more{color:var(--muted)}
+.dot{flex:none;width:9px;height:9px;border-radius:50%}
+.sw{flex:none;width:18px;height:3px;border-radius:2px}
+details.grp{margin:2px 0}
+details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-position:outside}
+/* Right panel: the year in numbers, and details of what the pointer is on. */
+#right{position:absolute;top:0;right:0;bottom:var(--panelH);width:340px;z-index:5;background:var(--bg);border-left:1px solid var(--line);box-sizing:border-box;display:flex;flex-direction:column}
+#card{flex:none;padding:12px 16px;border-bottom:1px solid var(--line)}
+#card h2{font:700 22px/1.15 Georgia,serif;margin:2px 0 6px}
+#card .big{font:700 34px/1 Georgia,serif;color:#ff6b60;font-variant-numeric:tabular-nums}
+#card .bars div{display:flex;align-items:center;gap:6px;font-size:12px;margin:2px 0}
+#card .bars i{display:block;height:8px;border-radius:2px}
+#card .bars span{flex:none;width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#card p{margin:6px 0;font-size:13px}
+#details{flex:1;min-height:0;overflow:auto;padding:8px 16px 10px;font-size:13px}
+#details .hd{display:flex;justify-content:space-between;align-items:center}
+#details button{padding:2px 8px;font-size:12px}
+#details.min #detIn{display:none}
+#detIn h3{margin:6px 0 4px;font-size:15px}
+#detIn p{margin:0 0 4px}
+#detIn dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0}
+#detIn dt{color:var(--muted)}#detIn dd{margin:0}
+#about{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px}
+#about .box{background:var(--bg);border:1px solid var(--line);max-width:720px;max-height:85vh;overflow:auto;border-radius:10px;padding:18px 22px}
+#about h2{font:700 20px Georgia,serif;margin:0 0 8px}#about h3{font-size:15px;margin:16px 0 4px}
+/* The day's key place: a pulsing red crosshair. */
+.hl{position:absolute;left:0;top:0;pointer-events:none;z-index:2;display:none}
+.hl i{position:absolute;left:-48px;top:-48px;width:96px;height:96px;background-size:cover;animation:hlp 1.1s ease-out infinite}
+.hl b{position:absolute;left:54px;top:-12px;white-space:nowrap;font:700 15px sans-serif;color:#ffd0cc;background:rgba(15,17,20,.85);padding:2px 6px;border-radius:3px}
+@keyframes hlp{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.3);opacity:.35}}
+@media (max-width:700px){
+  html,body{overflow:hidden}
+  body{display:flex;flex-direction:column;height:100svh}
+  #map{position:relative;inset:auto;flex:none;height:var(--mapH)}
+  #grab{display:flex;flex:none;justify-content:center;align-items:center;min-height:30px;width:100%;padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--bg);touch-action:none}
+  #grab span{width:40px;height:5px;border-radius:3px;background:#9a9aa2}
+  #sheet{display:block;flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain}
+  #panel{position:static;height:190px;border:0}
+  #right,#side{position:static;width:auto;border:0}
+  #clock{top:6px;font-size:16px;padding:3px 9px}
+  #tools{top:6px;right:6px;width:96px;gap:3px}
+  #tools button{font-size:11px;padding:4px 2px}
+  #nav{bottom:26px;right:6px;grid-template-columns:repeat(3,30px)}
+  #nav button{width:30px;height:30px;font-size:14px}
+  #details{max-height:none}
+  .lay label,.cats button{min-height:32px}
+}
+</style>
+</head>
+<body>
+<div id="map">
+  <div id="clock" role="timer"></div>
+  <div id="tools">
+    <button id="follow" type="button" aria-pressed="true">Follow</button>
+    <button id="me" type="button" title="Show my location">&#8982; My location</button>
+  </div>
+  <div id="nav" role="group" aria-label="Move the map">
+    <button type="button" data-nav="left" title="Turn left" aria-label="Turn left">&#8634;</button><button type="button" data-nav="up" title="Pan north" aria-label="Pan up">&#9650;</button><button type="button" data-nav="right" title="Turn right" aria-label="Turn right">&#8635;</button>
+    <button type="button" data-nav="west" title="Pan left" aria-label="Pan left">&#9664;</button><button type="button" data-nav="north" title="North up, look down" aria-label="North up">N</button><button type="button" data-nav="east" title="Pan right" aria-label="Pan right">&#9654;</button>
+    <button type="button" data-nav="in" title="Zoom in" aria-label="Zoom in">+</button><button type="button" data-nav="down" title="Pan south" aria-label="Pan down">&#9660;</button><button type="button" data-nav="out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+    <button type="button" data-nav="tiltup" title="Tilt toward the horizon" aria-label="Tilt up">&#8599;</button><span></span><button type="button" data-nav="tiltdown" title="Look straight down" aria-label="Tilt down">&#8601;</button>
+  </div>
+  <div id="note" role="status" hidden></div>
+</div>
+<div id="tip" hidden></div>
+<button id="grab" type="button" aria-label="Drag or tap to resize the map"><span></span></button>
+<div id="sheet">
+<div id="panel">
+  <div id="row">
+    <button id="play" type="button">&#9654; Play</button>
+    <button id="restart" type="button" aria-label="Start again" title="Start again">&#8634;</button>
+    <span class="lbl" id="chartKey"></span>
+  </div>
+  <canvas id="chart" aria-label="Executions by year. Click to go to a year."></canvas>
+</div>
+<div id="right">
+  <div id="card" aria-live="polite"></div>
+  <div id="details"><div class="hd"><span class="l">Details: point at the map</span><button id="detMin" type="button" aria-expanded="true">Hide</button></div><div id="detIn"><p class="lbl">Point at a dot or an arc to see more.</p></div></div>
+</div>
+<div id="side">
+  <a class="esj" href="https://wilfredwaters.github.io/gis-for-equity/">&larr; Other ESJ Apps</a>
+  <h1>Put to Death</h1>
+  <p class="sub">Every execution Saudi Arabia announced, as its Interior Ministry told it, and the protests and appeals that tried to stop them. Content warning: executions.</p>
+  <div class="l">Color dots and chart by</div>
+  <select id="colorBy" aria-label="Color by"></select>
+  <div class="l">Map layers and filters</div>
+  <div id="key" class="lay"></div>
+  <p><button id="aboutBtn" type="button">About and sources</button></p>
+</div>
+</div>
+
+<div id="about" role="dialog" aria-modal="true" aria-labelledby="aboutH"><div class="box">
+  <h2 id="aboutH">About this map</h2>
+  <h3>Where the records come from</h3>
+  <ul>
+    <li><b>Each dot is one person executed</b>, from the Interior Ministry's own statement, published by the Saudi Press Agency (SPA). Saudi Arabia publishes no other record: no annual total, no death-row list. We read each statement for the date, place, nationality, sex, legal basis and offense. Every dot links to its statement.</li>
+    <li>Where an SPA statement could not be retrieved, the year comes from <b>ALQST</b>'s named list, built from the same statements.</li>
+    <li>Dots sit at the city named, or at the region's capital when only the region is named. They are spread around that point so each can be seen; the spread is not a location.</li>
+    <li><b>Before the archive</b> (1985 to 2008), the chart shows Amnesty International's yearly counts, read from its 2015 report's chart; they sum to its stated total of 2,208.</li>
+    <li>The rights groups' own yearly totals are drawn as white ticks; they count a few more than the statements, from families and lawyers.</li>
+  </ul>
+  <h3>The groupings</h3>
+  <ul>
+    <li><b>Offense</b> is read from the statement's own account, which is the prosecution's. Rights groups say many confessions were taken under torture and many "terrorism" cases punish protest.</li>
+    <li><b>Legal basis</b>: <i>qisas</i> is retribution for a killing, which the victim's family can waive; <i>hadd</i> a penalty fixed by scripture (such as armed robbery, <i>hirabah</i>); <i>ta'zir</i> a judge's discretion, which covers most drug and terrorism cases.</li>
+    <li><b>Method</b>: Saudi Arabia beheads by sword; statements rarely say so. A few name crucifixion (display of the body after beheading); a few executions by firing squad are known from the UN and the press.</li>
+    <li><b>Child at the time</b>: named by Reprieve, ESOHR, CBS and others; the statements never say a person was a child. Other people executed may also have been children.</li>
+    <li><b>Death row</b>: there is no public total. The gold diamonds are the cases ESOHR knows of, with different scopes in different years.</li>
+  </ul>
+  <h3>The arcs</h3>
+  <p>Each arc is a protest, an appeal or a condemnation from a government, the UN, a rights group or a crowd. They are drawn to the Royal Court at al-Yamamah Palace in Riyadh, because a royal order is the last step before every execution. The list is a start, not complete.</p>
+  <h3>Sources</h3><ul id="srcList"></ul>
+  <p>Imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics). Built on CesiumJS.</p>
+  <p><button id="closeAbout" type="button">Close</button></p>
+</div></div>
+
+<script>
+// A replay of executions, year by year.
+//
+//   s (seconds of playback) --> now (a date) --> dots shown, arcs drawn, card
+//   filters, color-by     -------------------> dots, chart, card, details
+//
+// Everything put on the map stays to the end.
+(function(){
+var C = Cesium, D = window.DATA;
+var FIRST = 1985, LAST = 2026;                   // the chart's years
+var SLOW_FROM = 2009;                            // the SPA archive starts here: one dot per person
+var YEAR_S = 0.45, DETAIL_S = 1.6;               // seconds a year takes at 1x, before and after SLOW_FROM
+var DOT_PX = 7, NEW_PX = 13, NEW_DAYS = 120;     // dot size; recent dots are bigger
+var SPREAD_M = 1600;                             // dots around one place sit this far apart
+var MASS = 10;                                   // a day this big gets the crosshair
+var ARC_RISE = 0.18, STEPS = 48, FLY_S = 2.2;
+var PHONE_PX = 700, SNAPS = [0.3, 0.52, 0.8], MAP_MIN = 0.15, MAP_MAX = 0.9, TAP_PX = 6;
+var ZOOM_FACTOR = 30, MOVE_RATIO = 0.6;          // Cesium's default felt six times too slow on trackpads
+var DAY_MS = 864e5;
+var KIND = {un:['UN', '#6db3ff'], government:['Government', '#f6bd60'], ngo:['Rights group', '#7ae0c3'], protest:['Protest', '#ff8fab']};
+// Up to ten colors for the color-by grouping; the rest share gray.
+var PALETTE = ['#ff3b30', '#ffb703', '#4cc9f0', '#80ed99', '#f72585', '#b388ff', '#ff9e6b', '#ffffff', '#2ec4b6', '#e9d8a6'];
+var REST = '#8a8f96', MAX_COLORS = PALETTE.length;
+var LABELS = {region:'Execution location', city:'City', nationality:'Nationality', sex:'Sex', basis:'Legal basis', offense:'Offense',
+  method:'Method', child:'Child at the time of the offense', source:'Record from'};
+var GROUPS = ['offense', 'nationality', 'child', 'region', 'basis', 'method', 'sex'];   // shown as filters, in this order
+var SHOW_CATS = 12;                              // categories listed before "more"
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function phone(){ return window.innerWidth <= PHONE_PX; }
+function day(d){ return Date.parse((d.length === 4 ? d + '-07-01' : d) + 'T12:00:00Z'); }
+var MON = new Intl.DateTimeFormat('en-US', {month:'long', year:'numeric', timeZone:'UTC'});
+var DAYF = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
+
+// --- People -----------------------------------------------------------------
+
+var F = D.fields, L = D.lists, I = {};
+F.forEach(function(f, k){ I[f] = k + 1; });     // column of each field in a row (0 is the date)
+var people = D.rows.map(function(r){
+  var p = {date:r[0], t:day(r[0]), y:+r[0].slice(0, 4), v:{}, name:r[F.length + 1], link:r[F.length + 2], kid:r[F.length + 3]};
+  F.forEach(function(f){ p.v[f] = r[I[f]]; });
+  return p;
+});
+var hidden = {};                                // field -> {index: true} switched off
+F.forEach(function(f){ hidden[f] = {}; });
+var off = {};                                   // whole layers switched off
+var colorBy = 'offense';
+function passes(p){ for(var f in hidden){ if(hidden[f][p.v[f]]){ return false; } } return true; }
+function colorOf(p){ var k = p.v[colorBy]; return k < MAX_COLORS ? PALETTE[k] : REST; }
+function catName(f, k){ return L[f][k]; }
+
+// --- Story time: s seconds of playback -> a date -------------------------------
+
+var spans = [], total = 0;
+for(var y = FIRST; y <= LAST; y++){ var d = y >= SLOW_FROM ? DETAIL_S : YEAR_S; spans.push({y:y, s:total, d:d}); total += d; }
+var END = Date.UTC(LAST, 11, 31, 12);
+function timeAt(s){
+  var sp = spans[spans.length - 1];
+  for(var i = 0; i < spans.length; i++){ if(spans[i].s + spans[i].d > s){ sp = spans[i]; break; } }
+  var f = Math.max(0, Math.min(1, (s - sp.s) / sp.d)), a = Date.UTC(sp.y, 0, 1), b = Date.UTC(sp.y + 1, 0, 1);
+  return Math.min(END, a + (b - a) * f);
+}
+function sAt(t){
+  var y = new Date(t).getUTCFullYear(), sp = spans.filter(function(x){ return x.y === y; })[0];
+  if(!sp){ return t < Date.UTC(FIRST, 0, 1) ? 0 : total; }
+  return sp.s + sp.d * (t - Date.UTC(y, 0, 1)) / (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1));
+}
+var s = 0, now = Date.UTC(FIRST, 0, 1), playing = false;
+
+// --- Globe ------------------------------------------------------------------
+
+C.Ion.defaultAccessToken = undefined;
+var viewer = new C.Viewer('map', {
+  baseLayer:new C.ImageryLayer(new C.UrlTemplateImageryProvider({url:'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?blankTile=false', maximumLevel:18,
+    credit:new C.Credit('Imagery: Esri, Maxar, Earthstar Geographics', true)})),
+  animation:false, timeline:false, baseLayerPicker:false, geocoder:false, homeButton:false, sceneModePicker:false,
+  navigationHelpButton:false, fullscreenButton:false, infoBox:false, selectionIndicator:false});
+var scene = viewer.scene;
+scene.globe.showGroundAtmosphere = false;
+scene.fog.enabled = false;
+scene.globe.baseColor = C.Color.fromCssColorString('#1a2430');
+var hand = scene.screenSpaceCameraController;
+hand.minimumZoomDistance = 300;
+hand.zoomFactor = ZOOM_FACTOR;
+hand.maximumMovementRatio = MOVE_RATIO;
+hand.minimumTrackBallHeight = Infinity;          // dragging pans the ground at every height
+hand.tiltEventTypes = [C.CameraEventType.RIGHT_DRAG].concat(hand.tiltEventTypes);
+var names = viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProvider({url:'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', maximumLevel:10}));
+names.alpha = 0.85;
+
+var VIEWS = {
+  kingdom:{lon:44.5, lat:23.2, km:2600, pitch:-80},
+  world:{lon:30, lat:22, km:16000, pitch:-90}};
+var follow = true;
+function setFollow(on){ follow = on; $('follow').setAttribute('aria-pressed', on); }
+$('follow').onclick = function(){ setFollow(!follow); if(follow){ fly(viewNow(), FLY_S); } };
+function fly(v, dur){
+  var c = C.Cartesian3.fromDegrees(v.lon, v.lat);
+  viewer.camera.flyToBoundingSphere(new C.BoundingSphere(c, 0), {offset:new C.HeadingPitchRange(0, C.Math.toRadians(v.pitch), v.km * 1000), duration:dur == null ? FLY_S : dur});
+}
+
+// --- Dots: one per person, around the place named ------------------------------
+
+var dots = scene.primitives.add(new C.PointPrimitiveCollection());
+var placeCount = {};
+people.forEach(function(p, i){
+  var city = catName('city', p.v.city), region = catName('region', p.v.region);
+  var at = D.places[city] || D.places[region];
+  p.place = D.places[city] ? city : region;
+  if(!at){ p.place = 'Place not stated'; at = [23.6, 45.0]; }
+  // A sunflower spiral around the place: the k-th dot there sits sqrt(k) out.
+  var k = placeCount[p.place] = (placeCount[p.place] || 0) + 1;
+  var r = SPREAD_M * Math.sqrt(k), a = k * 2.39996;
+  var lat = at[0] + r * Math.cos(a) / 111320, lon = at[1] + r * Math.sin(a) / (111320 * Math.cos(at[0] * Math.PI / 180));
+  p.dot = dots.add({position:C.Cartesian3.fromDegrees(lon, lat, 30), pixelSize:DOT_PX, color:C.Color.WHITE, outlineColor:C.Color.BLACK, outlineWidth:1, show:false, id:{person:i}});
+});
+var paintedAt = -1, paintedKey = '';
+function paint(){
+  // Repaint only when the date or the filters change.
+  var key = colorBy + JSON.stringify(hidden) + (off.dots ? 1 : 0);
+  if(Math.abs(now - paintedAt) < DAY_MS && key === paintedKey){ return; }
+  paintedAt = now; paintedKey = key;
+  people.forEach(function(p){
+    var on = !off.dots && p.t <= now && passes(p);
+    p.dot.show = on;
+    if(!on){ return; }
+    p.dot.color = C.Color.fromCssColorString(colorOf(p));
+    p.dot.pixelSize = now - p.t < NEW_DAYS * DAY_MS ? NEW_PX : DOT_PX;
+  });
+}
+
+// --- Arcs: protests and appeals, to the Royal Court ----------------------------
+
+var court = C.Cartesian3.fromDegrees(D.court.lon, D.court.lat);
+var arcs = D.demands.map(function(d, i){
+  var a = C.Cartographic.fromDegrees(+d.lon, +d.lat), b = C.Cartographic.fromDegrees(D.court.lon, D.court.lat);
+  var g = new C.EllipsoidGeodesic(a, b), len = g.surfaceDistance, pts = [];
+  for(var k = 0; k <= STEPS; k++){
+    var f = k / STEPS, c = g.interpolateUsingFraction(f);
+    pts.push(C.Cartesian3.fromRadians(c.longitude, c.latitude, ARC_RISE * len * Math.sin(Math.PI * f)));   // rises with its own length
+  }
+  var t = day(d.date), col = C.Color.fromCssColorString((KIND[d.kind] || KIND.ngo)[1]);
+  var ent = viewer.entities.add({polyline:{positions:new C.CallbackProperty(function(){
+      var f = Math.max(0, Math.min(1, (now - t) / (60 * DAY_MS)));      // draws over two months of story time
+      return f <= 0 ? [] : pts.slice(0, Math.max(2, Math.round(f * STEPS) + 1));
+    }, false), width:3, arcType:C.ArcType.NONE, material:new C.PolylineGlowMaterialProperty({glowPower:0.18, color:col}),
+    show:new C.CallbackProperty(function(){ return !off.arcs && !off['arc-' + d.kind] && now >= t; }, false)}});
+  ent.demand = i;
+  viewer.entities.add({position:C.Cartesian3.fromDegrees(+d.lon, +d.lat, 100), point:{pixelSize:7, color:col, disableDepthTestDistance:Infinity},
+    show:new C.CallbackProperty(function(){ return !off.arcs && !off['arc-' + d.kind] && now >= t; }, false)}).demand = i;
+  return {d:d, t:t};
+});
+viewer.entities.add({position:court, point:{pixelSize:9, color:C.Color.fromCssColorString('#ffd166'), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity},
+  label:{text:'Royal Court', font:'600 13px sans-serif', fillColor:C.Color.WHITE, outlineColor:C.Color.BLACK, outlineWidth:3, style:C.LabelStyle.FILL_AND_OUTLINE,
+    pixelOffset:new C.Cartesian2(10, -10), horizontalOrigin:C.HorizontalOrigin.LEFT, disableDepthTestDistance:Infinity, distanceDisplayCondition:new C.DistanceDisplayCondition(0, 8e6)}}).court = true;
+
+// Place names for the regions, where the dots gather.
+Object.keys(D.places).forEach(function(n){
+  if(L.region.indexOf(n) < 0){ return; }
+  var at = D.places[n];
+  viewer.entities.add({position:C.Cartesian3.fromDegrees(at[1], at[0], 50), label:{text:n, font:'600 12px sans-serif', fillColor:C.Color.fromCssColorString('#eceae4'), outlineColor:C.Color.BLACK, outlineWidth:3,
+    style:C.LabelStyle.FILL_AND_OUTLINE, pixelOffset:new C.Cartesian2(0, 18), disableDepthTestDistance:Infinity, distanceDisplayCondition:new C.DistanceDisplayCondition(0, 5e6)}});
+});
+
+// --- Mass execution days: a crosshair that pulses five times --------------------
+
+var byDay = {};
+people.forEach(function(p){ (byDay[p.date] = byDay[p.date] || []).push(p); });
+var massDays = Object.keys(byDay).filter(function(k){ return byDay[k].length >= MASS; }).map(function(k){
+  var ps = byDay[k], counts = {};
+  ps.forEach(function(p){ counts[p.place] = (counts[p.place] || 0) + 1; });
+  var top = Object.keys(counts).sort(function(a, b){ return counts[b] - counts[a]; })[0];
+  return {t:day(k), date:k, n:ps.length, place:top, at:D.places[top]};
+}).filter(function(m){ return m.at; });
+var HL_PULSES = 5, HL_MS = 1100, hl = document.createElement('div'), hlFrom = 0, hlMass = null;
+hl.className = 'hl';
+hl.innerHTML = '<i style="background-image:url(\'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" stroke="#ff3b30" stroke-width="5"><circle cx="48" cy="48" r="30"/><path d="M48 4v24M48 68v24M4 48h24M68 48h24"/></svg>') + '\')"></i><b></b>';
+$('map').appendChild(hl);
+var lastNow = now;
+function crosshair(){
+  // A mass execution day just passed: pulse over its place.
+  massDays.forEach(function(m){ if(lastNow < m.t && now >= m.t && playing){ hlMass = m; hlFrom = performance.now(); hl.querySelector('b').textContent = DAYF.format(m.t) + ': ' + m.n + ' executed'; } });
+  lastNow = now;
+  var on = hlMass && performance.now() - hlFrom < HL_PULSES * HL_MS;
+  hl.style.display = on ? 'block' : 'none';
+  if(!on){ return; }
+  var w = C.SceneTransforms.worldToWindowCoordinates(scene, C.Cartesian3.fromDegrees(hlMass.at[1], hlMass.at[0]));
+  if(w){ hl.style.transform = 'translate(' + w.x + 'px,' + w.y + 'px)'; }
+}
+
+// --- Chart: executions per year, stacked by the color grouping ------------------
+
+var cv = $('chart'), cx = cv.getContext('2d');
+var annual = {}, ngo = {}, partial = {};
+D.annual.forEach(function(a){ if(a.kind === 'ngo total'){ ngo[a.year] = +a.count; } else { annual[a.year] = +a.count; if(a.kind !== 'recorded'){ partial[a.year] = a.kind; } } });
+var row = {};                                   // year -> person count, from the records
+people.forEach(function(p){ row[p.y] = (row[p.y] || 0) + 1; });
+var PAD_L = 34, PAD_R = 8, PAD_T = 6, PAD_B = 16;
+function chartMax(){
+  var m = 50;
+  for(var y = FIRST; y <= LAST; y++){ m = Math.max(m, row[y] || 0, annual[y] || 0, ngo[y] || 0); }
+  return Math.ceil(m / 50) * 50;
+}
+function xOf(y){ return PAD_L + (y - FIRST) / (LAST - FIRST + 1) * (cv.clientWidth - PAD_L - PAD_R); }
+function drawChart(){
+  var W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+  if(cv.width !== W * dpr || cv.height !== H * dpr){ cv.width = W * dpr; cv.height = H * dpr; }
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cx.clearRect(0, 0, W, H);
+  var max = chartMax(), bw = (W - PAD_L - PAD_R) / (LAST - FIRST + 1), base = H - PAD_B;
+  function yOf(v){ return base - v / max * (base - PAD_T); }
+
+  // Grid and axis labels.
+  cx.font = '10px sans-serif'; cx.fillStyle = '#a3a7ad'; cx.strokeStyle = '#33373d'; cx.lineWidth = 1;
+  for(var g = 0; g <= max; g += max / 4){ cx.beginPath(); cx.moveTo(PAD_L, yOf(g)); cx.lineTo(W - PAD_R, yOf(g)); cx.stroke(); cx.fillText(Math.round(g), 4, yOf(g) + 3); }
+  for(var y = FIRST; y <= LAST; y += 5){ cx.fillText(y, xOf(y), H - 3); }
+
+  // Bars. Years with records stack by the grouping, filtered; earlier years are Amnesty's totals, in gray.
+  var nowY = new Date(now).getUTCFullYear();
+  for(y = FIRST; y <= LAST; y++){
+    var x = xOf(y) + 1, w = Math.max(1, bw - 2);
+    cx.globalAlpha = y <= nowY ? 1 : 0.25;
+    if(row[y]){
+      var stack = {};
+      people.forEach(function(p){ if(p.y === y && passes(p)){ var k = Math.min(p.v[colorBy], MAX_COLORS); stack[k] = (stack[k] || 0) + 1; } });
+      var at = base;
+      Object.keys(stack).sort(function(a, b){ return a - b; }).forEach(function(k){
+        var h = stack[k] / max * (base - PAD_T);
+        cx.fillStyle = k < MAX_COLORS ? PALETTE[k] : REST;
+        cx.fillRect(x, at - h, w, h); at -= h;
+      });
+    } else if(annual[y]){
+      cx.fillStyle = '#5b6068';
+      cx.fillRect(x, yOf(annual[y]), w, base - yOf(annual[y]));
+    }
+    // Rights groups' totals: a white tick.
+    if(ngo[y]){ cx.fillStyle = '#fff'; cx.fillRect(x - 1, yOf(ngo[y]) - 1, w + 2, 2); }
+  }
+  cx.globalAlpha = 1;
+
+  // Death row cases known to ESOHR: gold diamonds.
+  if(!off.deathrow){
+    D.deathrow.forEach(function(d){
+      var x = xOf(+d.year) + bw / 2, yy = yOf(+d.count);
+      cx.fillStyle = '#ffb703'; cx.beginPath(); cx.moveTo(x, yy - 5); cx.lineTo(x + 5, yy); cx.lineTo(x, yy + 5); cx.lineTo(x - 5, yy); cx.fill();
+    });
+  }
+
+  // The playhead.
+  var px = PAD_L + (sAt(now) / total) * 0 + xOf(FIRST) - PAD_L + ((now - Date.UTC(FIRST, 0, 1)) / (Date.UTC(LAST + 1, 0, 1) - Date.UTC(FIRST, 0, 1))) * (W - PAD_L - PAD_R);
+  cx.strokeStyle = '#ffb703'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(px, PAD_T); cx.lineTo(px, base); cx.stroke();
+}
+$('chartKey').innerHTML = '<span style="color:#9ca1a8">&#9632;</span> Amnesty count, no detail &nbsp; <span style="color:#fff">&#9644;</span> rights groups\' total &nbsp; <span style="color:#ffb703">&#9670;</span> known death-row cases';
+// Click or drag on the chart: go to that date.
+function chartSeek(ev){
+  var r = cv.getBoundingClientRect(), f = (ev.clientX - r.left - PAD_L) / (r.width - PAD_L - PAD_R);
+  var t = Date.UTC(FIRST, 0, 1) + Math.max(0, Math.min(1, f)) * (Date.UTC(LAST + 1, 0, 1) - Date.UTC(FIRST, 0, 1));
+  setPlaying(false);
+  seek(sAt(Math.min(END, t)));
+}
+var dragging = false;
+cv.addEventListener('pointerdown', function(ev){ dragging = true; cv.setPointerCapture(ev.pointerId); chartSeek(ev); });
+cv.addEventListener('pointermove', function(ev){ if(dragging){ chartSeek(ev); return; } chartTip(ev); });
+cv.addEventListener('pointerup', function(){ dragging = false; });
+cv.addEventListener('pointerleave', function(){ $('tip').hidden = true; });
+function chartTip(ev){
+  var r = cv.getBoundingClientRect(), y = Math.floor(FIRST + (ev.clientX - r.left - PAD_L) / (r.width - PAD_L - PAD_R) * (LAST - FIRST + 1));
+  if(y < FIRST || y > LAST){ $('tip').hidden = true; return; }
+  var shown = people.filter(function(p){ return p.y === y && passes(p); }).length;
+  var bits = [];
+  if(row[y]){ bits.push(shown + ' of ' + row[y] + ' in the records' + (shown < row[y] ? ' (filtered)' : '')); }
+  else if(annual[y]){ bits.push(annual[y] + ' recorded by Amnesty' + (partial[y] ? ', ' + partial[y] : '')); }
+  else { bits.push('No records'); }
+  if(ngo[y]){ bits.push(ngo[y] + ' counted by rights groups'); }
+  D.deathrow.forEach(function(d){ if(+d.year === y){ bits.push(d.count + ' known on death row (' + d.scope + ')'); } });
+  tip('<b>' + y + '</b><br>' + bits.join('<br>'), ev.clientX, ev.clientY);
+}
+
+// --- Card: the year so far --------------------------------------------------------
+
+function card(){
+  var y = new Date(now).getUTCFullYear(), shown = people.filter(function(p){ return p.y === y && p.t <= now && passes(p); });
+  var all = people.filter(function(p){ return p.t <= now && passes(p); }).length;
+  var h = '<div class="l">' + y + ', so far</div>';
+  if(!row[y]){
+    h += '<div class="big">' + (annual[y] != null ? annual[y] : '–') + '</div><p>' + (annual[y] != null ? 'executions recorded by Amnesty International' + (partial[y] ? ' (' + partial[y] + ')' : '') + '. Records name no one before 2009 here.' : 'No count.') + '</p>';
+  } else {
+    var counts = {};
+    shown.forEach(function(p){ counts[p.v[colorBy]] = (counts[p.v[colorBy]] || 0) + 1; });
+    var top = Object.keys(counts).sort(function(a, b){ return counts[b] - counts[a]; }).slice(0, 6), mx = Math.max.apply(null, top.map(function(k){ return counts[k]; }).concat(1));
+    h += '<div class="big">' + shown.length + '</div><p>people executed' + (ngo[y] ? '; rights groups count ' + ngo[y] + ' for the year' : '') + '.</p>';
+    h += '<div class="l">By ' + LABELS[colorBy].toLowerCase() + '</div><div class="bars">' + top.map(function(k){
+      return '<div><span>' + esc(catName(colorBy, +k)) + '</span><i style="width:' + Math.round(counts[k] / mx * 120) + 'px;background:' + (k < MAX_COLORS ? PALETTE[k] : REST) + '"></i>' + counts[k] + '</div>';
+    }).join('') + '</div>';
+  }
+  h += '<p class="lbl">' + all.toLocaleString('en-US') + ' named in the records since 2009, as filtered.</p>';
+  $('card').innerHTML = h;
+}
+
+// --- Layer list: dots and arcs, and every grouping as a filter ------------------
+
+function catButton(f, k, n){
+  var col = f === colorBy ? (k < MAX_COLORS ? PALETTE[k] : REST) : '#cfd2d6';
+  return '<button type="button" data-f="' + f + '" data-k="' + k + '" aria-pressed="' + !hidden[f][k] + '"><span class="dot" style="background:' + col + '"></span>' + esc(L[f][k]) + '<span class="n">' + n + '</span></button>';
+}
+function legend(){
+  var counts = {};
+  F.forEach(function(f){ counts[f] = {}; });
+  people.forEach(function(p){ F.forEach(function(f){ counts[f][p.v[f]] = (counts[f][p.v[f]] || 0) + 1; }); });
+  var h = '<label><input type="checkbox" data-layer="dots"' + (off.dots ? '' : ' checked') + '> People executed (dots)</label><div class="cats">';
+  GROUPS.forEach(function(f){
+    var ks = L[f].map(function(_, k){ return k; });
+    h += '<details class="grp"' + (f === colorBy ? ' open' : '') + '><summary>' + LABELS[f] + '</summary><div class="cats">'
+      + ks.slice(0, SHOW_CATS).map(function(k){ return catButton(f, k, counts[f][k] || 0); }).join('')
+      + (ks.length > SHOW_CATS ? '<details><summary class="more">' + (ks.length - SHOW_CATS) + ' more</summary>' + ks.slice(SHOW_CATS).map(function(k){ return catButton(f, k, counts[f][k] || 0); }).join('') + '</details>' : '')
+      + '</div></details>';
+  });
+  h += '</div><label><input type="checkbox" data-layer="arcs"' + (off.arcs ? '' : ' checked') + '> Protests and appeals (arcs)</label><div class="cats">'
+    + Object.keys(KIND).map(function(k){ return '<button type="button" data-arc="' + k + '" aria-pressed="' + !off['arc-' + k] + '"><span class="sw" style="background:' + KIND[k][1] + '"></span>' + KIND[k][0] + '</button>'; }).join('')
+    + '</div><label><input type="checkbox" data-layer="deathrow"' + (off.deathrow ? '' : ' checked') + '> Known death-row cases (chart)</label>';
+  $('key').innerHTML = h;
+}
+$('key').addEventListener('change', function(ev){ var l = ev.target.dataset.layer; if(l){ off[l] = !ev.target.checked; refresh(); } });
+$('key').addEventListener('click', function(ev){
+  var b = ev.target.closest('button');
+  if(!b){ return; }
+  if(b.dataset.arc){ off['arc-' + b.dataset.arc] = !off['arc-' + b.dataset.arc]; b.setAttribute('aria-pressed', !off['arc-' + b.dataset.arc]); return; }
+  var f = b.dataset.f, k = +b.dataset.k;
+  if(hidden[f][k]){ delete hidden[f][k]; } else { hidden[f][k] = true; }
+  b.setAttribute('aria-pressed', !hidden[f][k]);
+  refresh();
+});
+$('colorBy').innerHTML = GROUPS.map(function(f){ return '<option value="' + f + '">' + LABELS[f] + '</option>'; }).join('');
+$('colorBy').onchange = function(){ colorBy = this.value; legend(); refresh(); };
+function refresh(){ paint(); drawChart(); card(); }
+
+// --- Pointing at the map: a name at the pointer, details on the right ------------
+
+function tip(html, x, y){ var t = $('tip'); t.innerHTML = html; t.hidden = false; t.style.left = (x + 14) + 'px'; t.style.top = (y + 12) + 'px'; }
+var detOn = true;
+$('detMin').onclick = function(){ detOn = !detOn; $('details').classList.toggle('min', !detOn); this.textContent = detOn ? 'Hide' : 'Show'; this.setAttribute('aria-expanded', detOn); };
+function personHtml(p){
+  var rows = [['Date', DAYF.format(p.t)], ['Place', p.place], ['Nationality', catName('nationality', p.v.nationality)], ['Sex', catName('sex', p.v.sex)],
+    ['Offense', catName('offense', p.v.offense)], ['Legal basis', catName('basis', p.v.basis)], ['Method', catName('method', p.v.method)],
+    ['Child at the time', p.kid ? 'Yes: ' + esc(p.kid) + ', per NGOs' : 'Not known'], ['Record', catName('source', p.v.source)]];
+  return '<h3 dir="auto">' + esc(p.name || 'Name not given') + '</h3><dl>' + rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>'
+    + (p.link ? '<p><a href="' + esc(p.link) + '" target="_blank" rel="noopener">The statement</a></p>' : '')
+    + '<p class="lbl">The offense is as the Interior Ministry states it.</p>';
+}
+function demandHtml(d){
+  return '<h3>' + esc(d.who) + '</h3><p class="lbl">' + DAYF.format(day(d.date)) + ' · ' + esc(d.place) + ' · ' + (KIND[d.kind] || KIND.ngo)[0] + '</p><p>' + esc(d.about) + '</p><p><a href="' + esc(d.url) + '" target="_blank" rel="noopener">Source</a></p>';
+}
+new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){
+  var hit = scene.pick(m.endPosition), e = m.endPosition, r = scene.canvas.getBoundingClientRect();
+  if(!hit){ $('tip').hidden = true; return; }
+  var x = r.left + e.x, y = r.top + e.y;
+  if(hit.id && hit.id.person != null){
+    var p = people[hit.id.person];
+    tip(esc(p.place) + ', ' + DAYF.format(p.t), x, y);
+    if(detOn){ $('detIn').innerHTML = personHtml(p); }
+    return;
+  }
+  if(hit.id && hit.id.demand != null){
+    var d = D.demands[hit.id.demand];
+    tip(esc(d.who) + ' → Royal Court, ' + DAYF.format(day(d.date)), x, y);
+    if(detOn){ $('detIn').innerHTML = demandHtml(d); }
+    return;
+  }
+  if(hit.id && hit.id.court){ tip('Royal Court, al-Yamamah Palace', x, y); return; }
+  $('tip').hidden = true;
+}, C.ScreenSpaceEventType.MOUSE_MOVE);
+
+// --- Playback ----------------------------------------------------------------------
+
+var speed = dock.speed($('play'));
+function setPlaying(on){ playing = on; $('play').innerHTML = on ? '&#10074;&#10074; Pause' : '&#9654; Play'; if(on && follow){ fly(viewNow()); } }
+$('play').onclick = function(){ if(!playing && s >= total){ s = 0; } setPlaying(!playing); };
+$('restart').onclick = function(){ seek(0); setPlaying(true); };
+// The camera holds the kingdom; it pulls back to the world while an arc is drawing.
+function viewNow(){ return arcs.some(function(a){ return now >= a.t && now - a.t < 60 * DAY_MS && !off.arcs; }) ? VIEWS.world : VIEWS.kingdom; }
+var lastView = null;
+function seek(x){
+  s = Math.max(0, Math.min(total, x));
+  now = timeAt(s);
+  var t = new Date(now);
+  $('clock').innerHTML = MON.format(t) + '<small>' + (t.getUTCFullYear() >= SLOW_FROM ? 'each dot a person executed' : 'Amnesty\'s yearly count') + '</small>';
+  refresh();
+  var v = viewNow();
+  if(follow && v !== lastView){ lastView = v; fly(v); }
+}
+var last = performance.now();
+scene.preRender.addEventListener(function(){
+  var t = performance.now(), dt = (t - last) / 1000;
+  last = t;
+  crosshair();
+  if(!playing){ return; }
+  seek(s + dt * speed());
+  if(s >= total){ setPlaying(false); }
+});
+// A hand on the map frees the camera until Follow is pressed.
+['pointerdown', 'wheel'].forEach(function(n){ scene.canvas.addEventListener(n, function(){ setFollow(false); }, {passive:true}); });
+
+// --- Zoom, pan and turn buttons: press for a step, hold to keep going ------------
+
+var NAV_TURN = C.Math.toRadians(20), NAV_TILT = C.Math.toRadians(10), NAV_ZOOM = 0.6, NAV_PAN = 0.25, NAV_S = 0.35;
+function middle(){
+  var c = scene.canvas, ray = viewer.camera.getPickRay(new C.Cartesian2(c.clientWidth / 2, c.clientHeight / 2));
+  return scene.globe.pick(ray, scene) || C.Cartesian3.fromRadians(viewer.camera.positionCartographic.longitude, viewer.camera.positionCartographic.latitude);
+}
+function nudge(what, k){
+  k = k || 1;
+  var cam = viewer.camera, mid = middle(), range = C.Cartesian3.distance(cam.positionWC, mid);
+  var h = cam.heading, pitch = cam.pitch;
+  if(what === 'in'){ range *= Math.pow(NAV_ZOOM, k); }
+  if(what === 'out'){ range /= Math.pow(NAV_ZOOM, k); }
+  if(what === 'left'){ h -= NAV_TURN * k; }
+  if(what === 'right'){ h += NAV_TURN * k; }
+  if(what === 'tiltup'){ pitch = Math.min(C.Math.toRadians(-10), pitch + NAV_TILT * k); }
+  if(what === 'tiltdown'){ pitch = Math.max(C.Math.toRadians(-90), pitch - NAV_TILT * k); }
+  if(what === 'north'){ h = 0; pitch = C.Math.toRadians(-90); }
+  var dir = {up:0, east:90, down:180, west:270}[what];
+  if(dir !== undefined){
+    var cg = C.Cartographic.fromCartesian(mid), step = range * NAV_PAN * k / 6371000, a = h + C.Math.toRadians(dir);
+    mid = C.Cartesian3.fromRadians(cg.longitude + step * Math.sin(a) / Math.cos(cg.latitude), cg.latitude + step * Math.cos(a));
+  }
+  setFollow(false);
+  cam.flyToBoundingSphere(new C.BoundingSphere(mid, 0), {offset:new C.HeadingPitchRange(h, pitch, range), duration:k < 1 ? 0 : NAV_S});
+}
+var HOLD_WAIT_MS = 350, HOLD_EVERY_MS = 40, HOLD_K = 0.12, holdTimer = null;
+function letGo(){ clearTimeout(holdTimer); clearInterval(holdTimer); holdTimer = null; }
+$('nav').addEventListener('pointerdown', function(ev){
+  var b = ev.target.closest('[data-nav]');
+  if(!b){ return; }
+  ev.preventDefault();
+  letGo();
+  nudge(b.dataset.nav);
+  if(b.dataset.nav === 'north'){ return; }
+  holdTimer = setTimeout(function(){ holdTimer = setInterval(function(){ nudge(b.dataset.nav, HOLD_K); }, HOLD_EVERY_MS); }, HOLD_WAIT_MS);
+});
+['pointerup', 'pointerleave', 'pointercancel'].forEach(function(n){ $('nav').addEventListener(n, letGo); });
+$('nav').addEventListener('click', function(ev){ var b = ev.target.closest('[data-nav]'); if(b && ev.detail === 0){ nudge(b.dataset.nav); } });
+
+// --- My location ---------------------------------------------------------------------
+
+function say(t){ $('note').textContent = t; $('note').hidden = false; setTimeout(function(){ $('note').hidden = true; }, 4000); }
+var meEnt = null;
+$('me').onclick = function(){
+  if(!navigator.geolocation){ say('Could not get your location.'); return; }
+  navigator.geolocation.getCurrentPosition(function(p){
+    var pos = C.Cartesian3.fromDegrees(p.coords.longitude, p.coords.latitude);
+    if(meEnt){ viewer.entities.remove(meEnt); }
+    meEnt = viewer.entities.add({position:pos, point:{pixelSize:12, color:C.Color.fromCssColorString('#2f80ed'), outlineColor:C.Color.WHITE, outlineWidth:3, disableDepthTestDistance:Infinity}});
+    setFollow(false);
+    viewer.camera.flyToBoundingSphere(new C.BoundingSphere(pos, 0), {offset:new C.HeadingPitchRange(0, C.Math.toRadians(-90), 4e6), duration:FLY_S});
+    say('That is you. Press Follow to go back.');
+  }, function(){ say('Could not get your location.'); });
+};
+
+// --- About, layout, start ---------------------------------------------------------------
+
+var SOURCES = [['Saudi Press Agency: Interior Ministry statements', 'https://www.spa.gov.sa/'], ['ALQST: List of executions in Saudi Arabia in 2019', 'https://www.alqst.org/en/saudi-executions-2019'],
+  ['Amnesty International: Killing in the name of justice (2015)', 'https://www.amnesty.org/en/documents/mde23/2092/2015/en/']]
+  .concat(D.annual.filter(function(a){ return a.kind === 'ngo total'; }).map(function(a){ return [a.source + ' (' + a.year + ')', a.url]; }))
+  .concat(D.deathrow.map(function(d){ return [d.source + ', death row (' + d.year + ')', d.url]; }))
+  .concat(D.children.map(function(c){ return [c.source + ': ' + c.name, c.url]; }))
+  .concat(D.demands.map(function(d){ return [d.who + ' (' + d.date + ')', d.url]; }));
+$('srcList').innerHTML = SOURCES.map(function(x){ return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>'; }).join('');
+$('aboutBtn').onclick = function(){ $('about').style.display = 'flex'; $('closeAbout').focus(); };
+$('closeAbout').onclick = function(){ $('about').style.display = 'none'; };
+$('about').onclick = function(ev){ if(ev.target === this){ this.style.display = 'none'; } };
+
+dock.panel({id:'side', side:'left', width:280, bottom:'var(--panelH)'});
+dock.panel({id:'right', side:'right', width:330, bottom:'var(--panelH)'});
+(function(){
+  var g = $('grab'), from = null, moved = false;
+  function set(f){ document.documentElement.style.setProperty('--mapH', Math.round(Math.max(MAP_MIN, Math.min(MAP_MAX, f)) * window.innerHeight) + 'px'); window.dispatchEvent(new Event('resize')); }
+  g.addEventListener('pointerdown', function(ev){ g.setPointerCapture(ev.pointerId); from = {y:ev.clientY, h:$('map').offsetHeight}; moved = false; });
+  g.addEventListener('pointermove', function(ev){ if(!from){ return; } if(Math.abs(ev.clientY - from.y) > TAP_PX){ moved = true; } if(moved){ set((from.h + ev.clientY - from.y) / window.innerHeight); } });
+  g.addEventListener('pointerup', function(){
+    if(from && !moved){ var f = $('map').offsetHeight / window.innerHeight, n = SNAPS.filter(function(x){ return x > f + 0.02; })[0]; set(n === undefined ? SNAPS[0] : n); }
+    from = null;
+  });
+})();
+window.addEventListener('resize', function(){ viewer.resize(); drawChart(); });
+
+// Open on the whole record, then start from 1985.
+legend();
+viewer.resize();
+seek(total);
+fly(VIEWS.kingdom, 0);
+setTimeout(function(){
+  var y = parseInt(location.hash.slice(1), 10);
+  if(y >= FIRST && y <= LAST){ seek(sAt(Date.UTC(y, 0, 1))); return; }
+  seek(0);
+  setPlaying(true);
+}, 1500);
+window.APP = {seek:seek, total:total, viewer:viewer, people:people};
+})();
+</script>
+</body>
+</html>

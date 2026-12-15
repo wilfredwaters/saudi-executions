@@ -1,0 +1,186 @@
+n,name_ar,name_en,date,place,nationality,reason
+1,نزار أحمد قل أحمد,Nizar Ahmed Gil Ahmed,2019-01-01,Mecca,Pakistani,Drug trafficking
+2,عطيوي فراج عطيه سليمان,Etawi Farag Atia Aoliman,2019-01-01,Tabuk,Egyptian,Drug trafficking
+3,صبحي عودة,Sobhi Awda,2019-01-01,Tabuk,Egyptian,Drug trafficking
+4,أحمد بن لفى بن سامر المطيري,Ahmed Laga Samir Almotiri,2019-01-02,Medina,Saudi,Murder
+5,راج محمد غوث الرحمن,Raj Mohammed Ghoth Alrehman,2019-01-07,Dammam,Pakistani,Drug trafficking
+6,محمد بلال بت أختر علي,Mohammed Bilal Bit Ali,2019-01-09,Dammam,Pakistani,Murder
+7,يحيى محمد صالح العنسي,Yahya Mohammed Saleh,2019-01-10,Riyadh,Yemeni,Murder
+8,فهد بن أحمد بن سلوم باعبد,Fahad Ahmed Salom Baabid,2019-01-10,Riyadh,Saudi,Murder
+9,إبراهيم السعيد محمد المرسي,Ebrahim Alsaed Mohammed,2019-01-15,Tabuk,Egyptian,Drug trafficking
+10,سعد بن محمد بن شباب الغامدي,Said Mohammed Alqamidi,2019-01-16,Najran,Saudi,Murder
+11,إبراهيم بن ناصر بن مدشل آل حارث,Ebrahim Nassir Alharith,2019-01-17,Al Baha,Saudi,Murder
+12,عبدالله بن حجري بن جابر المولد,Abdullah Hajri Almoweld,2019-01-17,Mecca,Saudi,Murder
+13,لياقت علي بركة,Ligat Ali Baraka,2019-01-21,Jeddah,Pakistani,Drug trafficking
+14,محمد أدم مبود أمبودو,Mohammed Adam,2019-01-21,Jeddah,Chad,Drug trafficking
+15,آدم مهامات آدم,Adam Mahmat Adam,2019-01-21,Medina,Chad,Drug trafficking
+16,عبدالرحمن بن عبدربه بن عفنان البلوي,Abidalrehman Abidrabh Albliwi,2019-01-23,Dammam,Saudi,Murder
+17,وائل بن صالح بن صعيكر البلوي,Wail Salih Albliwi,2019-01-23,Tabuk,Saudi,Drug trafficking
+18,علي سالم إبراهيم يحي,Ali Salim Ibrahim Yahya,2019-01-27,Mecca,Yemeni,Murder
+19,عبد الباسط عبد الصمد غرسان,Abidalbasit Abidalsamid,2019-01-27,Mecca,Yemeni,Murder
+20,يحي عايش مسعود بخيت,Yehya Ayish Masoud,2019-01-27,Mecca,Yemeni,Murder
+21,ياسين محمد علي,Yasin Mohammed Ali,2019-01-27,Mecca,Yemeni,Murder
+22,روسيليا باكونا اجمهول,Rosilia Bacona Ajamhol,2019-01-29,hafar al batin,philippines,Murder
+23,فضل منان زمان,Fadil Mannan Zaman,2019-01-31,Riyadh,Pakistani,Drug trafficking
+24,عبدالله بن ناصر بن عبدالله الحارثي,Abdullah Nasser Alharthi,2019-02-05,Abha,Saudi,Murder
+25,ماجد بن ثبات بن ثابت البلادي,Majed Thabit Albiladi,2019-02-06,Jeddah,Saudi,Murder
+26,عبدالهادي مجبل العبدالله,Abidalhadi Mjbil Alabdullah,2019-02-06,Dammam,syrian,Drug trafficking
+27,عيدة بنت شامان بن بنيه الرشيدي,Eida Shaman Alrashidi,2019-02-11,Dammam,Saudi F,Murder
+28,يحيى بن مداوي بن يحيى القحطاني,Yahya Modawi Alqahtani,2019-02-11,Aseer,Saudi,Drug trafficking
+29,أحمد بن فواز بن نواف الرشيدي,Ahmed Fawaz Alrashidi,2019-02-13,Medina,Saudi,Murder
+30,علي بن مانع بن علي آل مردف,Ali Manei Almordef,2019-02-13,Njran,Saudi,Murder
+31,طلال عبدالله النوافلة,Talal Abdullah Alnawafilah,2019-02-13,Tabuk,Jordan,Drug trafficking
+32,باشا جاني قول جاني,Basha Jani Ghol Jani,2019-02-14,Riyadh,Pakistani,Drug trafficking
+33,أنور السيد عبدالمحسن البنا,Anwar Alsed Abdulmohsen,2019-02-19,Tabuk,Egyptian,Drug trafficking
+34,وائل جمال عبدالقادر علي,Wail Jamal Abdulgader,2019-02-19,Al Jowf,Jordan,Drug trafficking
+35,عبدالله أبو بكر صديق,Abdullah Abo Baker,2019-02-21,Jeddah,somalian,Rape
+36,مصطفى محمد عبده باري,Mustafa Mohammed,2019-02-21,Jeddah,Yemeni,Drug trafficking
+37,حسين علي حسين,Hessin Ali Hessin,2019-02-21,Jeddah,Yemeni,Drug trafficking
+38,حسن محمد علي,Hasan Mohammed Ali,2019-02-21,Jeddah,Yemeni,Drug trafficking
+39,هارجيت سينغ بودا رام,Harjerit sing Boda Raam,2019-02-28,Riyadh,Indian,Murder
+40,ساتوينور كومار براكاش,Satounoor Khomar Barkash,2019-02-28,Riyadh,Indian,Murder
+41,عامر بن سالم بن مانع القحطاني,Amir Salim Mani Alqahtani,2019-03-12,jubail,Saudi,Murder
+42,خالد بن هلال بن عبدالقادر سليماني,Khaled Hilal Abdulgader Solimani,2019-03-13,Medina,Saudi,Drug trafficking
+43,أحمد عبدالرحمن عبدالرزاق,Ahmed Abudelrehman,2019-03-13,Tabuk,syrian,Drug trafficking
+44,نايف بن عساف بن عساف الدوسري,Naif Asaf Aldwsiri,2019-03-14,Riyadh,Saudi,Murder
+45,قل رحمان سيفور رحمان,Ghl Rehmen Sefor Rehman,2019-03-18,Jeddah,Pakistani,Drug trafficking
+46,تور خان خوشال خان,Tor Khan Khushal Khan,2019-03-18,Jeddah,Pakistani,Drug trafficking
+47,نور الرحمن قل فقير,Noor Alrehman Fager,2019-03-21,Jeddah,Pakistani,Drug trafficking
+48,عبدالرحمن صالح حسن,Abudelrehman Saleh Hasan,2019-03-25,Jeddah,Chad,Drug trafficking
+49,خالد خان محبت خان,Khald Khan Mahabit,2019-03-27,Medina,Pakistani,Drug trafficking
+50,شير علي فضل رباني,Sheer Ali Fadil Rabani,2019-04-01,Jeddah,Pakistani,Drug trafficking
+51,صالح حسين اليافعي,Saleh Hessin Alyafiy,2019-04-01,Jeddah,Yemeni,Drug trafficking
+52,كوديرات اديسولا افولابي,Kudirat Edisola Afolabi,2019-04-01,Jeddah,Nigerian F,Drug trafficking
+53,شبير حسين طارق,Shabbir Hussain Tariq,2019-04-01,Jeddah,Pakistani,Drug trafficking
+54,زيد بن مطلق بن جمل العتيبي,Zaid Mutlg Jamal Alotibi,2019-04-04,Riyadh,Saudi,Murder
+55,قالط بن ملفي بن ضيف الله العتيبي,Ghalit Molfi DhefAllah Alotibi,2019-04-04,Riyadh,Saudi,Rape
+56,عمر سعيد باهيصمي,Omar Said Bahisami,2019-04-09,Abha,Yemeni,Murder
+57,محمد رضوان بدر الدين البش,Mohammed Redwan Bader,2019-04-09,Al Jowf,Syrian,Drug trafficking
+58,ياسر صالح حسين اليهري,Yasser Saleh Hessin Alyahri,2019-04-09,Al Jowf,Yemeni,Drug trafficking
+59,عبدالله بن سلطان بن علي آل سعيدة,Abdullah Sultan Ali Al Saida,2019-04-11,Jeddah,Saudi,Drug trafficking
+60,محمد مصطفى محمد يوسف,Mohammed Mustafa Yousef,2019-04-11,Jeddah,Pakistani,Drug trafficking
+61,إعجاز فاطمة محمد مصطفى,Eijaz Fatima Mohammed Mustafa,2019-04-11,Jeddah,Pakistani,Drug trafficking
+62,عبدالمالك محمد خليل,Abdul-Malik Muhammad Khalil,2019-04-11,Jeddah,Pakistani,Drug trafficking
+63,عمران حيدر غلام حسين,Omran Hider Kholam,2019-04-15,Jeddah,Pakistani,Drug trafficking
+64,سطام بن عصلان بن محمد الخالدي,Satam Aslan Mohammed Alkhaldi,2019-04-18,Riyadh,Saudi,Drug trafficking
+65,حمد بن عبدالله بن عقلاء الخالدي,Hamad Abdullah Aqla Alkhaldi,2019-04-18,Riyadh,Saudi,Drug trafficking
+66,أحمد مصطفى المحرب,Ahmed Mustafa Almohrab,2019-04-18,Riyadh,Syrian,Drug trafficking
+67,صدام حسين محمد أنار,Sadam Hesen Mohmmed Anar,2019-04-22,Jeddah,Pakistani,Drug trafficking
+68,محمد بن عياد بن عبدالله الحربي,Mohammed Ayad Abdullah Alharbi,2019-04-23,Al Qassim,Saudi,Murder
+69,أحمد حسن علي آل ربيع,Ahmed Hasan Ali Alrabi,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+70,أحمد حسين علي العرادي,Ahmed Hesan Ali Alaradi,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+71,أحمد فيصل حسن آل درويش,Ahmed Faisal Hasan Al drwish,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+72,جابر زهير جابر المرهون,Jabir Zaher Jaber Almarhoon,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+73,حسين حسن علي آل ربيع,Hesen Hasan Ali Al Rbai,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+74,حسين علي جاسم الحميدي,Hesen Ali Jasim Alhimidi,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+75,حسين قاسم علي العبود,Hesen Qasim Ali Alhimidi,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+76,حسين محمد علي آل مسلم,Hasan Mohamed Ali Al Mslim,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+77,حيدر محمد إبراهيم آل ليف,Hidar Mohamed Ebrahim Al Laif,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+78,خالد حمود جوير الفراج,Khalid Homod Jwair Alfaraj,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+79,خالد عبدالكريم صالح التويجري,Khaled Abdulkareem Salih Altwijri,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+80,سالم عبدالله عوض العمري الحربي,Salim Abdullah Awad Alharbi,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+81,سعيد محمد سعيد السكافي,Said Mohamed Said Alskafi,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+82,سلمان أمين سلمان آل قريش,Slman Amin Salman Al qrish,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+83,طالب مسلم سليمان الحربي,Taleb Mslim Soliman Alharbi,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+84,طاهر مسلم سليمان الحربي,Tahir Mslim Soliman Alharbi,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+85,عباس حجي أحمد الحسن,Abas Haji Ahmed Alhasan,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+86,عبدالعزيز حسن علي آل سهوي,Abdulaziz Hasan Ali Alsehiwi,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+87,عبدالكريم محمد الحواج,Abudalkareem Mohammed Alhawaj,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+88,عبدالله سلمان صالح آل اسريح,Abdulah Salman Al Asreh,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+89,عبدالله عادل حسن العوجان,Abdullah Adil Hasan Alojan,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+90,عبدالله هاني عبدالله آل طريف,Abdullah Hati Abdullah Altrif,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+91,عزيز مهدي عبدالله آل رافع العمري,Aziz Mahdi Abdullah Alomari,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+92,علي حسين علي العاشور,Ali Hossin Ali Ashoor,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+93,علي حسين علي المهناء,Ali Hossin Ali Almohana,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+94,فاضل حسن عبدالكريم لباد,Fadil Hasan Abudalkreem Labad,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+95,مجتبى نادر عبدالله السويكت,Mogtaba Nadir Abdullah Alswikit,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+96,محمد حسين علي العاشور,Mohamed Hessin Ali Alashoor,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+97,محمد سعيد عبدرب الرسول آل خاتم,Mohamed Said Abdrab,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+98,محمد عايض محمد النملان القحطاني,Mohamed Ayid Alqahtani,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+99,محمد عبدالغني محمد عطية,Mohammed abdulgani Atiya,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+100,محمد منصور أحمد آل ناصر,Mohamed Monsor Ahmed Al Nasir,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+101,مصطفى أحمد عبداللطيف درويش,Mustafa Ahmed Abdulatif Darwish,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+102,منتظر علي صالح السبيتي,Montader Ali Saleh Alsabti,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+103,منير عبدالله أحمد آل آدم,Moonir Abdullah Ahmed Adam,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+104,هادي يوسف رضى آل هزيم,Hadi Yousef Redah Al Hazim,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+105,يوسف عبدالله عوض العمري,Yousef Abdullah Awad Alomari,2019-04-23,,Saudi,"""Terrorism"" charges (politically motivated)"
+106,علي صغير محمد,Ali Sager Mohammed,2019-04-23,Jazan,Yemeni,Murder
+107,علي علي محمد عبدالله,Ali Ali Mohammed Abdullah,2019-04-23,Jazan,Yemeni,Murder
+108,مصطفى علي عثمان,Mustafa Ali Othman,2019-04-28,Jeddah,Nigerian,Drug trafficking
+109,خالد خان أكبر خان,Khald Khan Akbar Khan,2019-04-28,Jeddah,Pakistani,Drug trafficking
+110,طارق بن خميس بن محمد آل سوسان,Tariq Khmes Mohammed,2019-05-01,Najran,Saudi,Murder
+111,عبدالرحمن بن سالم بن محمد,Abudalrehman Salim Mohammad,2019-05-01,Abha,Saudi,Murder
+112,ظفار حياة محمد نواز,Dafarah Hayat Mohammed,2019-06-12,Medina,Pakistani,Drug trafficking
+113,منظور دين اقبال دين,Mondoor Deend Eqbal,2019-06-12,Medina,Pakistani,Drug trafficking
+114,محمد الله أخو نزاد قل,Mohammed Allah Ako Nizad Ghol,2019-06-13,Dammam,Pakistani,Drug trafficking
+115,عبدالرحمن بن عبدالله بن هادي العنزي,Abudalrehman Abdullah Hadi,2019-06-18,Al Qassim,Saudi,Rape
+116,عبدالرحمن بن سلطان بن عبدالرحمن الدويش,Abudalrehman Sultan Aldwish,2019-06-18,hafar al batin,Saudi,Murder
+117,عبلان علي عبدالله اليماني,Ablan Ali Abdullah Alyamani,2019-06-18,hafar al batin,Yemeni,Murder
+118,أحمد حسن بشير العدواني,Ahmed Hasan Basheer,2019-06-18,hafar al batin,Unknown,Murder
+119,علي بن نادر بن صالح آل الحارث,Ali Nadir Saleh Al Hareth,2019-06-19,Najran,Saudi,Murder
+120,فاطمة علي حسين السالمي,Fatima Ali Hossen Alsalimi,2019-06-19,Najran,Yemeni F,Murder
+121,صالح محمود بركات,Saleh Mahmood Barakat,2019-06-25,Al Jowf,Syrian,Drug trafficking
+122,صقر بن نويزل بن عواد الرويلي,Sager Awad Alrwaily,2019-06-25,Al Jowf,Saudi,Drug trafficking
+123,عبدالله خان كشميري,Abdullah Khan Kashmiri,2019-07-01,Jeddah,Afghanistan,Drug trafficking
+124,أليف زادا انزار,Elyaf Zada Anzar,2019-07-01,Jeddah,Pakistani,Drug trafficking
+125,محمد محمد نذير,Mohammed Mohammed Nadir,2019-07-03,Medina,Pakistani,Murder
+126,سالم بن عبدالله بن مبارك الكربي,Salim Abdullah Mobarak Alkrbi,2019-07-09,Dammam,Saudi,Murder
+127,فهيد بن جربوع بن نخيلان الرويلي,Fahad Jarboo Alrwili,2019-07-09,Al Jowf,Saudi,Drug trafficking
+128,دورو جاي أولايمي,Doro Jay Awlaymi,2019-07-10,Medina,Nigerian,Drug trafficking
+129,مسلم خان ارسلا خان,Muslim Khan Arsela Khan,2019-07-15,Jeddah,Pakistani,Drug trafficking
+130,مزمل شاه قلندر شاه,Mosmil Shah Qlinder Shah,2019-07-15,Jeddah,Pakistani,Drug trafficking
+131,علي بن محمد بن علي آل سعد,Ali Mohammed Ali Al Saad,2019-07-15,Assir,Saudi,Murder
+132,هتان بن سراج بن سلطان الحربي,Hatan Seraj Sultan Alharbi,2019-07-18,Jeddah,Saudi,Rape
+133,سلطان بن سراج بن سلطان الحربي,Sultan Seraj Sultan Alharbi,2019-07-18,Jeddah,Saudi,Rape
+134,محمد عمر محمد ليق جمالي,Mohammed Omar Jamali,2019-07-18,Jeddah,Pakistani,Rape
+135,محمد بن أحمد صغير حكمي,Mohammed Ahmed Sager Hakmi,2019-07-22,Jeddah,Saudi,Murder
+136,عبدالعزيز بن سلامة بن محسن الحويطي,Abdulaziz Salama Mohsen Alhiwity,2019-07-23,Tabuk,Saudi,Drug trafficking
+137,فهد بن سامر بن مرزوق الكثيري,Fahad Samir Alkithiri,2019-07-25,Riyadh,Saudi,Murder
+138,محمد نعمان فازع العقيل,Mohammed Noman Fazaa,2019-07-25,Riyadh,Yemen,Murder
+139,ضياء بن عبد الرحمن بن هليل العنزي,Diya Abdulrahman Alenazi,2019-07-29,Assir,Saudi,Murder
+140,توران أحمد تاشتان,Towran Ahmed Tashtan,2019-07-30,Al Jouf,Turki,Drug trafficking
+141,نواف بن مناحي بن دحمان الشهراني,Nawaf Monahi Alshahrani,2019-08-22,Riyadh,Saudi,Murder
+142,عبدالعزيز بن عفنان بن عواد العطوي,Abdulaziz Afan Al atawi,2019-08-28,Tabuk,Saudi,Murder
+143,سفر بن امبارك بن سعيد الغامدي,Safar Embarak Alqhamidi,2019-09-02,Albaha,Saudi,Murder
+144,عائض بن امبارك بن سعيد الغامدي,Ayed Embarak Alqhamidi,2019-09-02,Albaha,Saudi,Murder
+145,عطا لله بن سلامة بن قبلان العمراني,Atallah Salama Alomrani,2019-09-03,Tabuk,Saudi,Drug trafficking
+146,محمد عبدالله محمد آدم,Mohammad Abdullah Adam,2019-09-05,Jeddah,Nigerian,Drug trafficking
+147,محمد بن مطلق بن سليمان العطوي,Mohammad Mutliq Alatawi,2019-09-11,Tabuk,Saudi,Drug trafficking
+148,محمد عمران محمد شافي,Mohammad Omran Mohammed,2019-09-12,Jeddah,Pakistani,Drug trafficking
+149,عبدالرحمن بن علي بن هادي المري,Abdulrahman Ali Almeri,2019-09-12,Hafar Al Batin,Saudi,Murder
+150,عبد حسن جاسم عميان,Abd hasan Jasim Amyan,2019-09-16,al ahsa,Syria,Murder
+151,مسعد عوض عوض اللبان,Msod Awad Awad Al laban,2019-09-16,Tabuk,Egypt,Drug trafficking
+152,محمود عبدالعزيز محمود,Mohmoud Abdulaziz Mohmoud,2019-09-16,Tabuk,Egypt,Drug trafficking
+153,ضيف الله بن عطا الله بن عطية السفياني,Daif Allah Ata Alsofyani,2019-09-16,Al taif,Saudi,Murder
+154,علي بن ناجي بن أحمد العبد رب الرضا,Ali Naji Ahmed Alrida,2019-09-19,Al qatif,Saudi,Murder
+155,مثل خان نسيم شاه,Mthal Khan Shah,2019-09-19,Jeddah,Pakistani,Drug trafficking
+156,بندر بن جهيم بن لافي العصيمي,Bandar Jahiem Lafi Alassimi,2019-09-19,Riyadh,Saudi,Murder
+157,سكينة عبده براقو,Skina Abdal Brago,2019-09-22,Jeddah,Ethiopia F,Murder
+158,عمار عبدالعزيز منصور علي حسن,Ammar Abdulaziz Ali Hsan,2019-09-25,Dammam,Bahrain,Drug trafficking
+159,ماجد علي الطويل,Majed Ali Altawil,2019-09-25,Al Jowf,Syrian,Drug trafficking
+160,يوسف بن جمعان بن سعيد العمري,Yousef Jaman Alomary,2019-09-30,Dammam,Saudi,Drug trafficking
+161,محمد بن علي فواز الصبيحات,Mohammad Ali Alsabihat,2019-10-01,Al Jowf,Jorden,Drug trafficking
+162,موسى بن عايض بن معوض المسعودي,Mosa Ayad Mowad Almsody,2019-10-03,Mecca,Saudi,Murder
+163,محمد أكبر محمد رمضان,Mohammad Akbar Ramadan,2019-10-07,Jeddah,Pakistani,Drug trafficking
+164,غلام قمر غلام حسين,Golam Gamar Golam Hsen,2019-10-07,Jeddah,Pakistani,Drug trafficking
+165,ريان بن أحمد بن مناور الغدير,Rayan Ahmed Alqarir,2019-10-15,Al Jowf,Saudi,Murder
+166,خالد بن أحمد بن عبدالمحسن العنزي,Khald Ahmed Alanazi,2019-10-16,Al Qassem,Saudi,Murder
+167,سلطان علي يحيي زهير,Sultan Ali Yahya,2019-10-17,Jeddah,Yemeni,Drug trafficking
+168,عيسى محمد,Essa Mohammed,2019-10-17,Jeddah,Nigerian,Drug trafficking
+169,سيد غفور خان,Sayd Ghafor Khan,2019-10-17,Riyadh,Pakistani,Drug trafficking
+170,جراح بن شاوي بن عشبان الظفيري,Jarah Shawi Aldfiry,2019-10-23,Hafar Al Batin,Saudi,Murder
+171,محمد خدا بخش قريشي,Mohammad Khda Qrayshi,2019-10-25,Riyadh,Pakistani,Drug trafficking
+172,إدريس أبكر إبراهيم حاج,Edris Abkar Haaj,2019-10-27,Jeddah,Yemen,Drug trafficking
+173,عطية بركات بركات الكثيري,Atya Barakat Alkthiry,2019-10-27,Jeddah,Yemen,Drug trafficking
+174,محمد علي عبد العبابسة,Mohammad Ali Alababisa,2019-10-29,Tabuk,Jorden,Drug trafficking
+175,معن أحمد محمد الفساطلة,Maen Ahmed Alfasata,2019-10-29,Tabuk,Jorden,Drug trafficking
+176,جميل حميدي الحمد,Jamil Hmidy Alhamad,2019-10-29,Al Jowf,Syrian,Drug trafficking
+177,علي بن مستور بن مسعود بن شامخ,Ali Masod Shamik,2019-11-05,Al Jowf,Saudi,Drug trafficking
+178,عبدالله بن دخيل الله بن فريح العنزي,Abdullah Dakhil Alanazi,2019-11-07,Jeddah,Saudi,Drug trafficking
+179,علي محسن كاظم حسن,Ali Mohsen Hasan,2019-11-12,Al Jowf,bahraini,Drug trafficking
+180,هايل بن سعيد بن عفنان الأرينبي الحويطي,Hail Saed Alhwiti,2019-11-13,Tabuk,Saudi,Drug trafficking
+181,عادل خليف الصامل,Adil Khalif Alsamil,2019-11-19,Al Jowf,Syrian,Drug trafficking
+182,محمد حمود الصوين,Mohammad Alsween,2019-11-19,Al Jowf,Syrian,Drug trafficking
+183,رشاد أحمد قايد النمر,Rashad Ahmed Qayed Alnimir,2019-11-20,Almadinah,Yemen,Murder
+184,حصين بن محمد حسيان الدوسري,Hasen Mohammad Aldwsiri,2019-11-21,Riyadh,Saudi,Murder
+185,خيال الدين رحمن الدين,Khayal Aldeen Rehmen,2019-11-22,Riyadh,Pakistani,Drug trafficking
