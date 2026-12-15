@@ -216,6 +216,7 @@ var hidden = {};                                // field -> {index: true} switch
 F.forEach(function(f){ hidden[f] = {}; });
 var off = {};                                   // whole layers switched off
 var colorBy = 'offense';
+function filtered(){ for(var f in hidden){ if(Object.keys(hidden[f]).length){ return true; } } return false; }
 function passes(p){ for(var f in hidden){ if(hidden[f][p.v[f]]){ return false; } } return true; }
 function colorOf(p){ var k = p.v[colorBy]; return k < MAX_COLORS ? PALETTE[k] : REST; }
 function catName(f, k){ return L[f][k]; }
@@ -350,7 +351,16 @@ $('map').appendChild(hl);
 var lastNow = now;
 function crosshair(){
   // A mass execution day just passed: pulse over its place.
-  massDays.forEach(function(m){ if(lastNow < m.t && now >= m.t && playing){ hlMass = m; hlFrom = performance.now(); hl.querySelector('b').textContent = DAYF.format(m.t) + ': ' + m.n + ' executed'; } });
+  // Only the people the filters show count toward it.
+  massDays.forEach(function(m){
+    if(!(lastNow < m.t && now >= m.t && playing)){ return; }
+    var ps = byDay[m.date].filter(passes), counts = {};
+    if(ps.length < MASS){ return; }
+    ps.forEach(function(p){ counts[p.place] = (counts[p.place] || 0) + 1; });
+    var top = Object.keys(counts).sort(function(a, b){ return counts[b] - counts[a]; })[0];
+    if(!D.places[top]){ return; }
+    hlMass = {at:D.places[top]}; hlFrom = performance.now(); hl.querySelector('b').textContent = DAYF.format(m.t) + ': ' + ps.length + ' executed';
+  });
   lastNow = now;
   var on = hlMass && performance.now() - hlFrom < HL_PULSES * HL_MS;
   hl.style.display = on ? 'block' : 'none';
@@ -368,6 +378,12 @@ var row = {};                                   // year -> person count, from th
 people.forEach(function(p){ row[p.y] = (row[p.y] || 0) + 1; });
 var PAD_L = 34, PAD_R = 8, PAD_T = 6, PAD_B = 16;
 function chartMax(){
+  // Filtered: scaled to the people shown, so a few still show.
+  if(filtered()){
+    var n = {}, top = 4;
+    people.forEach(function(p){ if(passes(p)){ n[p.y] = (n[p.y] || 0) + 1; top = Math.max(top, n[p.y]); } });
+    return Math.ceil(top / 4) * 4;
+  }
   var m = 50;
   for(var y = FIRST; y <= LAST; y++){ m = Math.max(m, row[y] || 0, annual[y] || 0, ngo[y] || 0); }
   return Math.ceil(m / 50) * 50;
@@ -390,6 +406,8 @@ function drawChart(){
 
   // Bars. Years with records stack by the grouping, filtered; earlier years are Amnesty's totals, in gray.
   var nowY = new Date(now).getUTCFullYear();
+  // Totals can't be split by the groupings: a filtered chart shows the records alone.
+  var isF = filtered();
   for(y = FIRST; y <= LAST; y++){
     var x = xOf(y) + 1, w = Math.max(1, bw - 2);
     cx.globalAlpha = y <= nowY ? 1 : 0.25;
@@ -403,19 +421,20 @@ function drawChart(){
         cx.fillRect(x, at - h, w, h); at -= h;
       });
       // Counted, but not in the archive: the gap up to a full-year count, in gray.
-      var gap = fullCount(y) - row[y];
+      // Not when filtered: the count can't be split by the groupings.
+      var gap = isF ? 0 : fullCount(y) - row[y];
       if(gap > 0){ var gh = gap / max * (base - PAD_T); cx.fillStyle = '#5b6068'; cx.fillRect(x, at - gh, w, gh); }
-    } else if(annual[y]){
+    } else if(annual[y] && !isF){
       cx.fillStyle = '#5b6068';
       cx.fillRect(x, yOf(annual[y]), w, base - yOf(annual[y]));
     }
     // Rights groups' totals: a white tick.
-    if(ngo[y]){ cx.fillStyle = '#fff'; cx.fillRect(x - 1, yOf(ngo[y]) - 1, w + 2, 2); }
+    if(ngo[y] && !isF){ cx.fillStyle = '#fff'; cx.fillRect(x - 1, yOf(ngo[y]) - 1, w + 2, 2); }
   }
   cx.globalAlpha = 1;
 
   // Death row cases known to ESOHR: gold diamonds.
-  if(!off.deathrow){
+  if(!off.deathrow && !isF){
     D.deathrow.forEach(function(d){
       var x = xOf(+d.year) + bw / 2, yy = yOf(+d.count);
       cx.fillStyle = '#ffb703'; cx.beginPath(); cx.moveTo(x, yy - 5); cx.lineTo(x + 5, yy); cx.lineTo(x, yy + 5); cx.lineTo(x - 5, yy); cx.fill();
