@@ -117,6 +117,8 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
 #tabPlaces .chips{display:flex;align-items:center;gap:3px;flex:none}
 #tabPlaces .chips i{font-style:normal;font-size:11px;color:var(--muted)}
 #detIn .say{border-left:3px dashed;padding:2px 0 2px 8px;margin:6px 0;font-size:12px}
+#detIn .say.on{background:rgba(255,255,255,.08)}
+#detIn ol.who{list-style:none;margin:4px 0;padding:0;font-size:12px}#detIn ol.who li{border-top:1px solid var(--line);padding:3px 0}
 #hsplit{flex:none;height:12px;margin:2px 0;cursor:row-resize;touch-action:none;background:linear-gradient(var(--line),var(--line)) center/40px 4px no-repeat}
 #hsplit:hover,#hsplit:focus-visible{background-color:rgba(255,255,255,.06)}
 #legendPane{flex:1;min-height:0;overflow:auto}
@@ -215,7 +217,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
   <div id="feed" aria-live="polite"></div>
   </div>
   <div id="tabDet" class="tab" role="tabpanel" hidden>
-  <div id="details"><div class="hd"><span class="l">Details: point at the map</span></div><div id="detIn"><p class="lbl">Point at a circle, a dot, an arc or a place in the list to see more.</p></div></div>
+  <div id="details"><div class="hd"><span class="l">Details: point at the map</span></div><div id="detIn"><p class="lbl">Point at a circle, a dot, an arc or a place in the list to see more. Click one to keep it here while you read.</p></div></div>
   </div>
 </div>
 <div id="side">
@@ -622,11 +624,14 @@ function placeHomes(){
   });
 }
 scene.postRender.addEventListener(placeHomes);
+// Details, written only when what is pointed at changes.
+var detKey = '';
+function det(key, html){ if(key !== detKey){ detKey = key; $('detIn').innerHTML = html(); } }
 function pieInfo(pie, ev){
   var g = pie.g;
   if(!g){ return; }
   tip('<b>' + esc(pie.name) + '</b>: ' + g.n.toLocaleString('en-US') + ' executed to ' + (byMonth ? MON : YEARF).format(new Date(now)), ev.clientX, ev.clientY);
-  if(detOn && !pinned){ $('detIn').innerHTML = placeHtml(pie.name); }
+  if(detOn && !pinned){ det('pl:' + pie.name + now, function(){ return placeHtml(pie.name); }); }
 }
 
 // --- Arcs: protests and appeals, to the Royal Court ----------------------------
@@ -1101,12 +1106,12 @@ function placeList(){
   $('origList').innerHTML = g;
 }
 // Everything sent from one place, to the date on the clock, newest first.
-function originHtml(name){
+function originHtml(name, mark){
   var list = arcs.filter(function(a){ return a.from === name && a.live() && (a.f > 0 || showing(a)); }).reverse();
   if(!list.length){ return '<h3>' + esc(name) + '</h3><p>Nothing sent yet.</p>'; }
   return '<h3>' + esc(name) + '</h3><p><b>' + list.length + '</b> protest' + (list.length > 1 ? 's and appeals' : ' or appeal') + ' sent to the Saudi government, ' + DAYF.format(list[list.length - 1].t) + ' to ' + DAYF.format(list[0].t) + '.</p>'
     + list.map(function(a){
-      return '<div class="say" style="border-color:' + a.hue + '"><b style="color:' + a.hue + '">' + esc(a.d.who) + '</b> <span class="lbl">' + DAYF.format(a.t) + ' · ' + esc(a.d.place) + ' · ' + esc((KIND[a.d.kind] || KIND.ngo)[0]) + '</span><br>' + esc(a.d.about) + ' <a href="' + esc(a.d.url) + '" target="_blank" rel="noopener">Source</a></div>';
+      return '<div class="say' + (a === mark ? ' on' : '') + '" style="border-color:' + a.hue + '"><b style="color:' + a.hue + '">' + esc(a.d.who) + '</b> <span class="lbl">' + DAYF.format(a.t) + ' · ' + esc(a.d.place) + ' · ' + esc((KIND[a.d.kind] || KIND.ngo)[0]) + '</span><br>' + esc(a.d.about) + ' <a href="' + esc(a.d.url) + '" target="_blank" rel="noopener">Source</a></div>';
     }).join('');
 }
 // What happened at one place, to the date on the clock.
@@ -1126,12 +1131,16 @@ function placeHtml(name){
     + '<p>' + foreign + ' were foreigners.' + (days[big] > 1 ? ' The most in one day: ' + days[big] + ', on ' + DAYF.format(day(big)) + '.' : '') + '</p>'
     + (kids.length ? '<p>' + kids.length + ' named by rights groups as children when accused.</p>' : '')
     + '<p class="lbl">Crimes, as the government stated them</p><dl>' + top('offense', 6) + '</dl>'
-    + '<p class="lbl">Nationalities</p><dl>' + top('nationality', 6) + '</dl>';
+    + '<p class="lbl">Nationalities</p><dl>' + top('nationality', 6) + '</dl>'
+    + '<p class="lbl">Each person, newest first</p><ol class="who">' + ps.slice().reverse().map(function(p){
+      return '<li><span class="lbl">' + DAYF.format(p.t) + '</span> <b dir="auto">' + esc(p.name || 'Name not given') + '</b> · ' + esc(catName('nationality', p.v.nationality)) + ' · ' + esc(catName('offense', p.v.offense))
+        + (p.kid ? ' · <b>child when accused</b>' : '') + (p.link ? ' · <a href="' + esc(p.link) + '" target="_blank" rel="noopener">statement</a>' : '') + '</li>';
+    }).join('') + '</ol>';
 }
 $('tabPlaces').addEventListener('mouseover', function(ev){
   var b = ev.target.closest('[data-place],[data-origin]');
   hot = b && b.dataset.origin || null;
-  if(b && detOn && !pinned){ $('detIn').innerHTML = b.dataset.origin ? originHtml(b.dataset.origin) : placeHtml(b.dataset.place); }
+  if(b && detOn && !pinned){ detKey = ''; $('detIn').innerHTML = b.dataset.origin ? originHtml(b.dataset.origin) : placeHtml(b.dataset.place); }
 });
 $('tabPlaces').addEventListener('mouseleave', function(){ hot = null; });
 $('tabPlaces').addEventListener('click', function(ev){
@@ -1141,20 +1150,20 @@ $('tabPlaces').addEventListener('click', function(ev){
   pinPlace(b.dataset.place);
 });
 // A click on a place protests came from: the camera takes in it and Riyadh; its list stays until Play.
-function pinOrigin(n){
+function pinOrigin(n, mark){
   var a = arcs.filter(function(o){ return o.from === n; }).pop();
   if(!a){ return; }
-  pinned = 'o:' + n; listKey = '';
+  pinned = 'o:' + n; listKey = ''; detKey = '';
   setPlaying(false); setFollow(false);
   fly(arcView(a));
   showTab('tabDet');
-  $('detIn').innerHTML = originHtml(n) + '<p><button type="button" id="unpin">&#9654; Back to story</button></p>';
+  $('detIn').innerHTML = originHtml(n, mark) + '<p><button type="button" id="unpin">&#9654; Back to story</button></p>';
   $('unpin').onclick = function(){ unpin(); showTab('tabNow'); setFollow(true); setPlaying(true); };
   placeList();
 }
 // A click pins a place: the story pauses, the camera goes there, its summary stays until Play.
 function pinPlace(n){
-  pinned = n; listKey = '';
+  pinned = n; listKey = ''; detKey = '';
   setPlaying(false); setFollow(false);
   var at = D.places[n] || NOWHERE;
   fly({lon:at[1], lat:at[0], km:900, pitch:-75});
@@ -1163,7 +1172,15 @@ function pinPlace(n){
   $('unpin').onclick = function(){ unpin(); showTab('tabNow'); setFollow(true); setPlaying(true); };
   placeList();
 }
-function unpin(){ if(pinned){ pinned = null; listKey = ''; placeList(); } }
+function unpin(){ detKey = ''; if(pinned){ pinned = null; listKey = ''; placeList(); } }
+// A click on a dot pins that person's details until Play.
+function pinPerson(i){
+  pinned = 'p:' + i; listKey = ''; detKey = '';
+  setPlaying(false); setFollow(false);
+  showTab('tabDet');
+  $('detIn').innerHTML = personHtml(people[i]) + '<p><button type="button" id="unpin">&#9654; Back to story</button></p>';
+  $('unpin').onclick = function(){ unpin(); showTab('tabNow'); setFollow(true); setPlaying(true); };
+}
 // The captions on show: this year's, or by month the last few weeks'.
 var capKey = '';
 function caption(){
@@ -1226,18 +1243,25 @@ new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){
   if(hit.id && hit.id.person != null){
     var p = people[hit.id.person];
     tip(esc(p.place) + ', ' + DAYF.format(p.t), x, y);
-    if(detOn && !pinned){ $('detIn').innerHTML = personHtml(p); }
+    if(detOn && !pinned){ det('p:' + hit.id.person, function(){ return personHtml(p); }); }
     return;
   }
   if(hit.id && hit.id.demand != null){
     var d = D.demands[hit.id.demand];
-    tip(esc(d.who) + ' → Royal Court, ' + DAYF.format(day(d.date)), x, y);
-    if(detOn && !pinned){ $('detIn').innerHTML = demandHtml(d); }
+    tip(esc(d.who) + ' → Royal Court, ' + DAYF.format(day(d.date)) + '<br><span class="lbl">Click to keep the list</span>', x, y);
+    if(detOn && !pinned){ var a = arcs[hit.id.demand]; det('o:' + a.from + now + hit.id.demand, function(){ return originHtml(a.from, a); }); }
     return;
   }
   if(hit.id && hit.id.court){ tip('Royal Court, al-Yamamah Palace', x, y); return; }
   $('tip').hidden = true;
 }, C.ScreenSpaceEventType.MOUSE_MOVE);
+// A click keeps it: an arc pins its sender's list, a dot its person.
+new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){
+  var hit = scene.pick(m.position);
+  if(!hit || !hit.id){ return; }
+  if(hit.id.demand != null){ var a = arcs[hit.id.demand]; pinOrigin(a.from, a); return; }
+  if(hit.id.person != null){ pinPerson(hit.id.person); }
+}, C.ScreenSpaceEventType.LEFT_CLICK);
 
 // --- Playback ----------------------------------------------------------------------
 
