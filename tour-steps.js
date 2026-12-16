@@ -14,7 +14,7 @@ var STEPS = [
   {at:'#caption', say:'At key moments a short caption explains what happened, with a link to its source.'},
   {at:'#chart', say:'The timeline. Executions hang down from the middle line, colored by crime; protests and appeals rise above it. Gray means counted by rights groups but missing from the government\'s records. Click a year to go there.'},
   {at:'#chartKey', say:'The key: gray bars are counted but not in the records, the white line is rights groups\' total, diamonds are known death-row cases.'},
-  {at:'#map', say:'Each colored line is a protest or appeal, drawn from where it was sent to the Royal Court in Riyadh, because a royal order is the last step before every execution. Blue: the UN. Yellow: governments. Green: rights groups. Purple: parties and religious bodies. Pink: crowds. This is 2016, the year Nimr al-Nimr was executed.',
+  {at:'#map', say:'Each white line is a protest or appeal, drawn from where it was sent to the Royal Court in Riyadh, because a royal order is the last step before every execution. Its label says who sent it: the UN, a government, a rights group, a party or religious body, or a crowd. This is 2016, the year Nimr al-Nimr was executed.',
     act:function(){ APP.year(2016, true); }},
   {at:'#map', say:'By 2019, earlier years\' lines have turned gray and lost their labels, so the new year\'s stand out. Point at any line to see only those from the same sender.',
     act:function(){ APP.year(2019, true); }},

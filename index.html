@@ -71,7 +71,7 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 #card .stats .tot{color:#fff}
 #card .stats p{margin:3px 0 0;font-size:12px;line-height:1.3}
 #card .says{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
-#card .says .big{font-size:30px;color:#3dff8f}
+#card .says .big{font-size:30px;color:#fff}
 #card .bars div{display:flex;align-items:center;gap:6px;font-size:12px;margin:2px 0}
 #card .bars i{display:block;height:8px;border-radius:2px}
 #card .bars span{flex:none;width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -115,7 +115,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
 #tabPlaces li b.ex{color:#ff6b60}
 #tabPlaces li.sec{padding:6px 8px 2px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0;background:var(--bg)}
 #tabPlaces .chips{display:flex;align-items:center;gap:3px;flex:none}
-#tabPlaces .chips i{display:inline-block;width:8px;height:8px;border-radius:2px}
+#tabPlaces .chips i{font-style:normal;font-size:11px;color:var(--muted)}
 #detIn .say{border-left:3px solid;padding:2px 0 2px 8px;margin:6px 0;font-size:12px}
 #hsplit{flex:none;height:12px;margin:2px 0;cursor:row-resize;touch-action:none;background:linear-gradient(var(--line),var(--line)) center/40px 4px no-repeat}
 #hsplit:hover,#hsplit:focus-visible{background-color:rgba(255,255,255,.06)}
@@ -223,7 +223,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
   <p class="sub">Every execution Saudi Arabia announced, as its Interior Ministry told it, and the protests and appeals that tried to stop them. Content warning: executions.</p>
   <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="legendPane" aria-selected="true">Legend</button><button type="button" role="tab" data-tab="tabPlaces" aria-selected="false">Places <span id="placesN"></span></button></div>
   <div id="tabPlaces" class="tab" role="tabpanel" hidden>
-  <div id="places"><div class="l">Protests and appeals, by who sent them</div><ol id="origList"></ol></div>
+  <div id="places"><div class="l">Protests and appeals, by who sent them <span class="lbl" style="text-transform:none;letter-spacing:0">· red dot: this year</span></div><ol id="origList"></ol></div>
   <div id="hsplit" role="separator" aria-orientation="horizontal" aria-label="Drag to share space between the two lists" tabindex="0"></div>
   <div id="saudi"><div class="l">Executions in Saudi Arabia <span class="lbl" style="text-transform:none;letter-spacing:0">· red dot: this year</span></div><ol id="placeList"></ol></div>
   </div>
@@ -243,7 +243,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
   <p>This map shows where each happened, what the government said the crime was, and who around the world protested.</p>
   <ul>
     <li><b>Circles</b> grow as more people are executed in a place. Their slices show the crimes.</li>
-    <li><b>Colored lines</b> are protests and appeals from governments, the UN and rights groups.</li>
+    <li><b>White lines</b> are protests and appeals from governments, the UN and rights groups.</li>
     <li>The <b>chart</b> at the bottom counts each year.</li>
   </ul>
   <p class="lbl">Content warning: executions, including of people who were children when accused.</p>
@@ -255,7 +255,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
   <ul>
     <li><b>Circles</b> sit where executions happened. A circle grows with every person executed there, from 2004 to the date at the top right. The list at the top left ranks the places; point at one for its story. Its slices show the crimes the government named. Switch to <b>a dot per person</b> to see each one.</li>
     <li><b>White circles</b> outside Saudi Arabia are the home countries of foreigners executed, by the nationality the statement gives.</li>
-    <li><b>Colored lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. Blue: the UN. Yellow: governments and the EU. Green: rights groups. Purple: political parties and religious bodies. Pink: crowds. Playing by year, everything said in a year is shown at once; by month, everything said on a day. Lines from earlier years turn gray and lose their labels; point at a line, or at a place in the Places list, to see only what was sent from there. The list is a start, not complete; each entry links to its source.</li>
+    <li><b>White lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. They are all white, so they cannot be mistaken for the colors of the dots. The legend switches them off by who sent them: the UN, governments and the EU, rights groups, political parties and religious bodies, or crowds. Playing by year, everything said in a year is shown at once; by month, everything said on a day. Lines from earlier years turn gray and lose their labels; point at a line, or at a place in the Places list, to see only what was sent from there. The list is a start, not complete; each entry links to its source.</li>
     <li>The <b>chart</b> counts each year: protests and appeals rise above the line, executions hang below it.</li>
     <li>The story moves <b>a year at a time</b>. Switch to <b>by month</b> for day-by-day detail.</li>
   </ul>
@@ -321,7 +321,10 @@ var MIN_KM = 3000, MAX_KM = 22000;              // camera range while showing an
 var PHONE_PX = 700, SNAPS = [0.3, 0.52, 0.8], MAP_MIN = 0.15, MAP_MAX = 0.9, TAP_PX = 6;
 var ZOOM_FACTOR = 30, MOVE_RATIO = 0.6;          // Cesium's default felt six times too slow on trackpads
 var DAY_MS = 864e5;
-var KIND = {un:['UN', '#29c8ff'], government:['Government', '#ffd60a'], ngo:['Rights group', '#3dff8f'], party:['Party or religious body', '#c792ff'], protest:['Protest', '#ff4fa8']};
+// Who spoke. Every kind is white, so no arc can be read as a crime or nationality color;
+// the kind is told in words.
+var SAY = '#ffffff';
+var KIND = {un:['UN', SAY], government:['Government', SAY], ngo:['Rights group', SAY], party:['Party or religious body', SAY], protest:['Protest', SAY]};
 // Up to ten colors for the color-by grouping; the rest share gray.
 var PALETTE = ['#ff3b30', '#ffb703', '#4cc9f0', '#80ed99', '#f72585', '#b388ff', '#ff9e6b', '#ffffff', '#2ec4b6', '#e9d8a6'];
 var REST = '#8a8f96', MAX_COLORS = PALETTE.length;
@@ -857,7 +860,7 @@ function drawChart(){
   for(var g = max / 2; g <= max; g += max / 2){ cx.beginPath(); cx.moveTo(PAD_L, yOf(g)); cx.lineTo(W - PAD_R, yOf(g)); cx.stroke(); cx.fillText(Math.round(g), 4, yOf(g) + 3); }
   cx.fillText(sayMax, 4, upOf(sayMax) + 3);
   cx.strokeStyle = '#6b7078'; cx.beginPath(); cx.moveTo(PAD_L, mid); cx.lineTo(W - PAD_R, mid); cx.stroke();
-  cx.fillStyle = '#3dff8f'; cx.fillText('protests ▲', PAD_L + 2, PAD_T + 16);
+  cx.fillStyle = SAY; cx.fillText('protests ▲', PAD_L + 2, PAD_T + 16);
   cx.fillStyle = '#ff6b60'; cx.fillText('executions ▼', PAD_L + 2, base - 3);
   cx.fillStyle = '#a3a7ad';
   for(var y = FIRST; y <= LAST; y += 5){ cx.fillText(y, xOf(y), H - 3); }
@@ -1044,8 +1047,8 @@ function placeList(){
   $('placeList').innerHTML = h;
   g = origins.length ? origins.map(function(n){
     var o = from[n], main = Object.keys(o.k).sort(function(a, b){ return o.k[b] - o.k[a]; })[0];
-    var chips = Object.keys(KIND).filter(function(k){ return o.k[k]; }).map(function(k){ return '<i style="background:' + KIND[k][1] + '" title="' + esc(KIND[k][0]) + ': ' + o.k[k] + '"></i>'; }).join('');
-    return '<li' + (o.fresh ? ' class="new"' : '') + '><button type="button" data-origin="' + esc(n) + '"' + (pinned === 'o:' + n ? ' class="on"' : '') + '><span style="color:' + KIND[main][1] + '">' + esc(n) + '</span><span class="chips">' + chips + '<b>' + o.n + '</b></span></button></li>';
+    var chips = Object.keys(KIND).filter(function(k){ return o.k[k]; }).map(function(k){ return '<i>' + esc(KIND[k][0]) + '</i>'; }).join(', ');
+    return '<li' + (o.fresh ? ' class="new"' : '') + '><button type="button" data-origin="' + esc(n) + '"' + (pinned === 'o:' + n ? ' class="on"' : '') + '><span>' + esc(n) + '</span><span class="chips">' + chips + '<b>' + o.n + '</b></span></button></li>';
   }).join('') : '<li class="lbl" style="padding:4px 8px">None yet. They appear as the story reaches them.</li>';
   $('origList').innerHTML = g;
 }
