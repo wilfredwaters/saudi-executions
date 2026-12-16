@@ -24,8 +24,8 @@ a{color:#8fc1ff}
 .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .lbl{color:var(--muted)}
 /* Timeline under the map: controls, then the chart of executions by year. */
-#panel{position:absolute;left:0;right:0;bottom:0;height:var(--panelH);box-sizing:border-box;background:var(--bg);border-top:1px solid var(--line);padding:6px 12px;z-index:6;display:flex;flex-direction:column}
-#row{display:flex;align-items:center;gap:8px}
+#panel{position:absolute;left:var(--dock-left-at,0px);right:var(--dock-right-at,0px);bottom:0;height:var(--panelH);box-sizing:border-box;background:var(--bg);border-top:1px solid var(--line);padding:6px 12px;z-index:6;display:flex;flex-direction:column}
+#row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 #row .lbl{font-size:12px;margin-left:auto}
 #chart{flex:1;min-height:0;width:100%;display:block;cursor:pointer;touch-action:none}
 /* The date, top of the right panel. */
@@ -74,7 +74,7 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 #card .bars i{display:block;height:8px;border-radius:2px}
 #card .bars span{flex:none;width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #card p{margin:6px 0;font-size:13px}
-#details{flex:none;max-height:32%;overflow:auto;padding:8px 16px 10px;font-size:13px}
+#details{flex:none;padding:8px 16px 10px;font-size:13px}
 #details .hd{display:flex;justify-content:space-between;align-items:center}
 #details button{padding:2px 8px;font-size:12px}
 #details.min #detIn{display:none}
@@ -89,7 +89,7 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 #about table.chk td,#about table.chk th{border:1px solid var(--line);padding:3px 8px;text-align:left}
 /* Captions for key moments, low on the map. */
 /* Captions for key moments: in the timeline's row, small. */
-#caption{flex:1;min-width:0;display:none;font:600 12px/1.3 -apple-system,'Segoe UI',Arial,sans-serif;color:#fff;max-height:2.7em;overflow:hidden}
+#caption{order:5;flex:1 1 100%;min-width:0;display:none;font:600 12px/1.3 -apple-system,'Segoe UI',Arial,sans-serif;color:#fff;max-height:2.7em;overflow:hidden}
 #caption p{margin:0;display:inline}
 #caption p+p:before{content:' · '}
 #caption a{font:11px sans-serif;color:#9cc7ff;white-space:nowrap}
@@ -105,19 +105,28 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
 #side>.esj,#side>h1,#side>.sub{flex:none}
 #places{flex:none;height:var(--placesH,45%);min-height:60px;display:flex;flex-direction:column;font-size:12px}
 #places ol{list-style:none;margin:4px 0 0;padding:0;overflow:auto;flex:1;min-height:0;border:1px solid var(--line);border-radius:6px}
-#places li button{display:flex;width:100%;justify-content:space-between;gap:6px;background:none;border:0;border-radius:4px;padding:2px 8px;color:inherit;font:inherit;text-align:left;cursor:pointer}
-#places li button:hover,#places li button.on{background:rgba(255,255,255,.12)}
-#places li b{font-variant-numeric:tabular-nums}
-#places li.new button>span:first-child{font-weight:700}
-#places li.new button>span:first-child:before{content:'';display:inline-block;width:6px;height:6px;margin:0 5px 1px 0;border-radius:50%;background:#ff6b60}
-#places li b.ex{color:#ff6b60}
-#places li.sec{padding:6px 8px 2px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0;background:var(--bg)}
-#places .chips{display:flex;align-items:center;gap:3px;flex:none}
-#places .chips i{display:inline-block;width:8px;height:8px;border-radius:2px}
+#tabPlaces li button{display:flex;width:100%;justify-content:space-between;gap:6px;background:none;border:0;border-radius:4px;padding:2px 8px;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#tabPlaces li button:hover,#tabPlaces li button.on{background:rgba(255,255,255,.12)}
+#tabPlaces li b{font-variant-numeric:tabular-nums}
+#tabPlaces li.new button>span:first-child{font-weight:700}
+#tabPlaces li.new button>span:first-child:before{content:'';display:inline-block;width:6px;height:6px;margin:0 5px 1px 0;border-radius:50%;background:#ff6b60}
+#tabPlaces li b.ex{color:#ff6b60}
+#tabPlaces li.sec{padding:6px 8px 2px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0;background:var(--bg)}
+#tabPlaces .chips{display:flex;align-items:center;gap:3px;flex:none}
+#tabPlaces .chips i{display:inline-block;width:8px;height:8px;border-radius:2px}
 #detIn .say{border-left:3px solid;padding:2px 0 2px 8px;margin:6px 0;font-size:12px}
 #hsplit{flex:none;height:12px;margin:2px 0;cursor:row-resize;touch-action:none;background:linear-gradient(var(--line),var(--line)) center/40px 4px no-repeat}
 #hsplit:hover,#hsplit:focus-visible{background-color:rgba(255,255,255,.06)}
 #legendPane{flex:1;min-height:0;overflow:auto}
+.tabs{flex:none;display:flex;gap:4px;margin:0 0 6px;border-bottom:1px solid var(--line)}
+#right .tabs{margin:0;padding:8px 12px 0}
+.tabs button{flex:1;padding:6px 4px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--muted);font-size:13px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--gold)}
+.tab{flex:1;min-height:0;display:flex;flex-direction:column}
+.tab[hidden]{display:none}
+#tabDet{overflow:auto}
+#saudi{flex:1;min-height:60px;display:flex;flex-direction:column;font-size:12px}
+#places ol,#saudi ol{list-style:none;margin:4px 0 0;padding:0;overflow:auto;flex:1;min-height:0;border:1px solid var(--line);border-radius:6px}
 
 /* Home countries of foreigners executed. */
 #homes{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
@@ -158,7 +167,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
   #sheet{display:block;flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain}
   #panel{position:static;height:190px;border:0}
   #right,#side{position:static;width:auto;border:0}
-  #places{height:auto;max-height:200px} #hsplit{display:none} body #side{display:block}
+  #places,#saudi{height:auto;max-height:240px;flex:none} #hsplit{display:none} body #side{display:block} .tab{display:block}
   #tools{top:6px;right:6px;width:96px;gap:3px}
   #tools button{font-size:11px;padding:4px 2px}
   #nav{bottom:26px;right:6px;grid-template-columns:repeat(3,30px)}
@@ -196,18 +205,27 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
   <canvas id="chart" aria-label="Executions by year. Click to go to a year."></canvas>
 </div>
 <div id="right">
+  <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="tabNow" aria-selected="true">Counts and appeals</button><button type="button" role="tab" data-tab="tabDet" aria-selected="false">Details</button></div>
+  <div id="tabNow" class="tab" role="tabpanel">
   <div id="clock" role="timer"></div>
   <div id="card" aria-live="polite"></div>
   <div id="feed" aria-live="polite"></div>
-  <div id="details"><div class="hd"><span class="l">Details: point at the map</span><button id="detMin" type="button" aria-expanded="true">Hide</button></div><div id="detIn"><p class="lbl">Point at a circle, a dot or an arc to see more.</p></div></div>
+  </div>
+  <div id="tabDet" class="tab" role="tabpanel" hidden>
+  <div id="details"><div class="hd"><span class="l">Details: point at the map</span></div><div id="detIn"><p class="lbl">Point at a circle, a dot, an arc or a place in the list to see more.</p></div></div>
+  </div>
 </div>
 <div id="side">
   <a class="esj" href="https://wilfredwaters.github.io/gis-for-equity/">&larr; Other ESJ Apps</a>
   <h1>Put to Death</h1>
   <p class="sub">Every execution Saudi Arabia announced, as its Interior Ministry told it, and the protests and appeals that tried to stop them. Content warning: executions.</p>
-  <div id="places"><div class="l">Places <span id="placesN"></span> <span class="lbl" style="text-transform:none;letter-spacing:0">· red dot: this year</span></div><ol id="placeList"></ol></div>
-  <div id="hsplit" role="separator" aria-orientation="horizontal" aria-label="Drag to share space between the places and the legend" tabindex="0"></div>
-  <div id="legendPane">
+  <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="legendPane" aria-selected="true">Legend</button><button type="button" role="tab" data-tab="tabPlaces" aria-selected="false">Places <span id="placesN"></span></button></div>
+  <div id="tabPlaces" class="tab" role="tabpanel" hidden>
+  <div id="places"><div class="l">Protests and appeals, sent from</div><ol id="origList"></ol></div>
+  <div id="hsplit" role="separator" aria-orientation="horizontal" aria-label="Drag to share space between the two lists" tabindex="0"></div>
+  <div id="saudi"><div class="l">Executions in Saudi Arabia <span class="lbl" style="text-transform:none;letter-spacing:0">· red dot: this year</span></div><ol id="placeList"></ol></div>
+  </div>
+  <div id="legendPane" class="tab" role="tabpanel">
     <div class="l">Color dots and chart by</div>
     <select id="colorBy" aria-label="Color by"></select>
     <div class="l">Map layers and filters</div>
@@ -284,8 +302,8 @@ var DOT_PX = 7, NEW_PX = 13, NEW_DAYS = 120;     // dot size; recent dots are bi
 var SPREAD_M = 1600;                             // dots around one place sit this far apart
 var MASS = 10;                                   // a day this big gets the crosshair
 var ARC_RISE = 0.18, STEPS = 96, FLY_S = 2.2;
-var ARC_PX = 7, HALO_PX = 2.5, ARROW_PX = 30;    // the arcs' line and arrowhead
-var LANE = 0.045;                               // arcs sharing a corridor sit this share of its length apart
+var ARC_PX = 3.5, HALO_PX = 1.25, ARROW_PX = 20;    // the arcs' line and arrowhead
+var LANE = 0.0225;                              // arcs sharing a corridor sit this share of its length apart
 var LANE_MAX_M = 4.5e6;                         // long arcs' lanes no wider than a 4,500 km arc's
 var CORRIDOR_DEG = 14;                          // origins this close in bearing from Riyadh share a corridor
 var LABEL_WORDS = 3;                            // words per line in an origin label
@@ -997,17 +1015,17 @@ function placeList(){
   if(key === listKey){ return; }
   listKey = key;
   $('placesN').textContent = names.length + origins.length ? '(' + (names.length + origins.length) + ')' : '';
-  var h = '<li class="sec">Executions, by place in Saudi Arabia</li>';
-  h += names.length ? names.map(function(n){
+  var g;
+  var h = names.length ? names.map(function(n){
     return '<li' + (by[n].fresh ? ' class="new"' : '') + '><button type="button" data-place="' + esc(n) + '"' + (pinned === n ? ' class="on"' : '') + '><span>' + esc(n) + '</span><b class="ex">' + by[n].n.toLocaleString('en-US') + '</b></button></li>';
   }).join('') : '<li class="lbl" style="padding:4px 8px">Named from 2004, when the government\'s online records start.</li>';
-  h += '<li class="sec">Protests and appeals, sent from</li>';
-  h += origins.length ? origins.map(function(n){
+  $('placeList').innerHTML = h;
+  g = origins.length ? origins.map(function(n){
     var o = from[n], main = Object.keys(o.k).sort(function(a, b){ return o.k[b] - o.k[a]; })[0];
     var chips = Object.keys(KIND).filter(function(k){ return o.k[k]; }).map(function(k){ return '<i style="background:' + KIND[k][1] + '" title="' + esc(KIND[k][0]) + ': ' + o.k[k] + '"></i>'; }).join('');
     return '<li' + (o.fresh ? ' class="new"' : '') + '><button type="button" data-origin="' + esc(n) + '"' + (pinned === 'o:' + n ? ' class="on"' : '') + '><span style="color:' + KIND[main][1] + '">' + esc(n) + '</span><span class="chips">' + chips + '<b>' + o.n + '</b></span></button></li>';
   }).join('') : '<li class="lbl" style="padding:4px 8px">None yet. They appear as the story reaches them.</li>';
-  $('placeList').innerHTML = h;
+  $('origList').innerHTML = g;
 }
 // Everything sent from one place, to the date on the clock, newest first.
 function originHtml(name){
@@ -1037,11 +1055,11 @@ function placeHtml(name){
     + '<p class="lbl">Crimes, as the government stated them</p><dl>' + top('offense', 6) + '</dl>'
     + '<p class="lbl">Nationalities</p><dl>' + top('nationality', 6) + '</dl>';
 }
-$('placeList').addEventListener('mouseover', function(ev){
+$('tabPlaces').addEventListener('mouseover', function(ev){
   var b = ev.target.closest('[data-place],[data-origin]');
   if(b && detOn && !pinned){ $('detIn').innerHTML = b.dataset.origin ? originHtml(b.dataset.origin) : placeHtml(b.dataset.place); }
 });
-$('placeList').addEventListener('click', function(ev){
+$('tabPlaces').addEventListener('click', function(ev){
   var b = ev.target.closest('[data-place],[data-origin]');
   if(!b){ return; }
   if(b.dataset.origin){ pinOrigin(b.dataset.origin); return; }
@@ -1054,9 +1072,9 @@ function pinOrigin(n){
   pinned = 'o:' + n; listKey = '';
   setPlaying(false); setFollow(false);
   fly(arcView(a));
-  if(!detOn){ $('detMin').click(); }
+  showTab('tabDet');
   $('detIn').innerHTML = originHtml(n) + '<p><button type="button" id="unpin">&#9654; Back to story</button></p>';
-  $('unpin').onclick = function(){ unpin(); setFollow(true); setPlaying(true); };
+  $('unpin').onclick = function(){ unpin(); showTab('tabNow'); setFollow(true); setPlaying(true); };
   placeList();
 }
 // A click pins a place: the story pauses, the camera goes there, its summary stays until Play.
@@ -1065,9 +1083,9 @@ function pinPlace(n){
   setPlaying(false); setFollow(false);
   var at = D.places[n] || NOWHERE;
   fly({lon:at[1], lat:at[0], km:900, pitch:-75});
-  if(!detOn){ $('detMin').click(); }
+  showTab('tabDet');
   $('detIn').innerHTML = placeHtml(n) + '<p><button type="button" id="unpin">&#9654; Back to story</button></p>';
-  $('unpin').onclick = function(){ unpin(); setFollow(true); setPlaying(true); };
+  $('unpin').onclick = function(){ unpin(); showTab('tabNow'); setFollow(true); setPlaying(true); };
   placeList();
 }
 function unpin(){ if(pinned){ pinned = null; listKey = ''; placeList(); } }
@@ -1099,7 +1117,12 @@ function feed(){
 
 function tip(html, x, y){ var t = $('tip'); t.innerHTML = html; t.hidden = false; t.style.left = (x + 14) + 'px'; t.style.top = (y + 12) + 'px'; }
 var detOn = true;
-$('detMin').onclick = function(){ detOn = !detOn; $('details').classList.toggle('min', !detOn); this.textContent = detOn ? 'Hide' : 'Show'; this.setAttribute('aria-expanded', detOn); };
+// Tabs in the side panels: a click shows its pane and hides its siblings.
+function showTab(id){
+  var bar = document.querySelector('[data-tab="' + id + '"]').parentNode;
+  bar.querySelectorAll('[data-tab]').forEach(function(b){ var on = b.dataset.tab === id; b.setAttribute('aria-selected', on); $(b.dataset.tab).hidden = !on; });
+}
+document.querySelectorAll('[data-tab]').forEach(function(b){ b.addEventListener('click', function(){ showTab(b.dataset.tab); }); });
 function personHtml(p){
   var rows = [['Date', DAYF.format(p.t)], ['Place', p.place], ['Nationality', catName('nationality', p.v.nationality)], ['Sex', catName('sex', p.v.sex)],
     ['Offense', catName('offense', p.v.offense)], ['Legal basis', catName('basis', p.v.basis)], ['Method', catName('method', p.v.method)],
@@ -1326,11 +1349,11 @@ $('aboutBtn').onclick = function(){ $('about').style.display = 'flex'; $('closeA
 $('closeAbout').onclick = function(){ $('about').style.display = 'none'; };
 $('about').onclick = function(ev){ if(ev.target === this){ this.style.display = 'none'; } };
 
-dock.panel({id:'side', side:'left', width:280, bottom:'var(--panelH)'});
+dock.panel({id:'side', side:'left', width:280, bottom:'0px'});
 // The bar between the places and the legend: drag, or arrow keys, to share the panel.
 (function(){
   var bar = $('hsplit'), from = null, MIN_PX = 60, STEP_PX = 24;
-  function set(px){ var max = $('side').clientHeight - 160; $('side').style.setProperty('--placesH', Math.max(MIN_PX, Math.min(max, px)) + 'px'); }
+  function set(px){ var max = $('tabPlaces').clientHeight - 80; $('side').style.setProperty('--placesH', Math.max(MIN_PX, Math.min(max, px)) + 'px'); }
   bar.addEventListener('pointerdown', function(ev){ bar.setPointerCapture(ev.pointerId); from = {y:ev.clientY, h:$('places').offsetHeight}; });
   bar.addEventListener('pointermove', function(ev){ if(from){ set(from.h + ev.clientY - from.y); } });
   ['pointerup', 'pointercancel'].forEach(function(t){ bar.addEventListener(t, function(){ from = null; }); });
@@ -1339,7 +1362,7 @@ dock.panel({id:'side', side:'left', width:280, bottom:'var(--panelH)'});
     if(d){ ev.preventDefault(); ev.stopPropagation(); set($('places').offsetHeight + d); }
   });
 })();
-dock.panel({id:'right', side:'right', width:330, bottom:'var(--panelH)'});
+dock.panel({id:'right', side:'right', width:330, bottom:'0px'});
 (function(){
   var g = $('grab'), from = null, moved = false;
   function set(f){ document.documentElement.style.setProperty('--mapH', Math.round(Math.max(MAP_MIN, Math.min(MAP_MAX, f)) * window.innerHeight) + 'px'); window.dispatchEvent(new Event('resize')); }
