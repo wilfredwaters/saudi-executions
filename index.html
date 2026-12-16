@@ -253,7 +253,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
   <ul>
     <li><b>Circles</b> sit where executions happened. A circle grows with every person executed there, from 2004 to the date at the top right. The list at the top left ranks the places; point at one for its story. Its slices show the crimes the government named. Switch to <b>a dot per person</b> to see each one.</li>
     <li><b>White circles</b> outside Saudi Arabia are the home countries of foreigners executed, by the nationality the statement gives.</li>
-    <li><b>Colored lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. Blue: the UN. Yellow: governments and the EU. Green: rights groups. Purple: political parties and religious bodies. Pink: crowds. Playing by year, everything said in a year is shown at once; by month, everything said on a day. The list is a start, not complete; each entry links to its source.</li>
+    <li><b>Colored lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. Blue: the UN. Yellow: governments and the EU. Green: rights groups. Purple: political parties and religious bodies. Pink: crowds. Playing by year, everything said in a year is shown at once; by month, everything said on a day. Lines from earlier years turn gray and lose their labels; point at a line, or at a place in the Places list, to see only what was sent from there. The list is a start, not complete; each entry links to its source.</li>
     <li>The <b>chart</b> counts each year: protests and appeals rise above the line, executions hang below it.</li>
     <li>The story moves <b>a year at a time</b>. Switch to <b>by month</b> for day-by-day detail.</li>
   </ul>
@@ -625,6 +625,12 @@ var sameRoute = {};
 var occNow = null;
 scene.preRender.addEventListener(function(){ occNow = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, viewer.camera.positionWC); });
 function seen(p){ return !occNow || occNow.isPointVisible(p); }
+// One origin in focus: the one under the pointer, else a pinned one. Only its arcs show.
+var hot = null;
+function focusPlace(){ return hot || (pinned && pinned.indexOf('o:') === 0 ? pinned.slice(2) : null); }
+// Arcs from before the story's year turn gray, so this year's hold the stage.
+var OLD_COL = C.Color.fromCssColorString('#8a8d92').withAlpha(0.45);
+function fresh(a){ return +a.d.date.slice(0, 4) === new Date(now).getUTCFullYear() || !!hold && hold.arcs.indexOf(a) >= 0; }
 var arcs = D.demands.map(function(d, i){
   var a = C.Cartographic.fromDegrees(+d.lon, +d.lat), b = C.Cartographic.fromDegrees(D.court.lon, D.court.lat);
   var g = new C.EllipsoidGeodesic(a, b), len = g.surfaceDistance, pts = [];
@@ -645,13 +651,16 @@ var arcs = D.demands.map(function(d, i){
   }
   var t = day(d.date), hue = (KIND[d.kind] || KIND.ngo)[1], col = C.Color.fromCssColorString(hue);
   var arc = {d:d, t:t, f:0, len:len, mid:g.interpolateUsingFraction(0.5), route:route, pts:pts, hue:hue,
-    on:function(){ return !off.arcs && !off['arc-' + d.kind] && now >= t; }};
+    live:function(){ return !off.arcs && !off['arc-' + d.kind] && now >= t; },
+    on:function(){ var f = focusPlace(); return arc.live() && (!f || f === d.place); }};
+  // Its own color this year or in focus; gray after.
+  var tint = new C.CallbackProperty(function(){ return fresh(arc) || focusPlace() ? col : OLD_COL; }, false);
   function drawn(){ return Math.max(2, Math.round(arc.f * STEPS) + 1); }
   // A bright line with a black halo.
   viewer.entities.add({polyline:{positions:new C.CallbackProperty(function(){
       return arc.f <= 0 ? [] : pts.slice(0, drawn());                    // arc.f: how much is drawn
     }, false), width:ARC_PX, arcType:C.ArcType.NONE,
-    material:new C.PolylineOutlineMaterialProperty({color:col, outlineColor:C.Color.BLACK, outlineWidth:HALO_PX}),
+    material:new C.PolylineOutlineMaterialProperty({color:tint, outlineColor:C.Color.BLACK, outlineWidth:HALO_PX}),
     show:new C.CallbackProperty(function(){ return arc.on() && arc.f > 0; }, false)}}).demand = i;
   // The arrowhead at the tip, turned along the line as it travels.
   viewer.entities.add({position:new C.CallbackProperty(function(){ return pts[drawn() - 1]; }, false),
@@ -663,7 +672,7 @@ var arcs = D.demands.map(function(d, i){
       // On the billboard, not the entity: an entity's show takes no callback, so it was always on.
       show:new C.CallbackProperty(function(){ return arc.on() && arc.f > 0 && seen(pts[drawn() - 1]); }, false)}}).demand = i;
   var home = C.Cartesian3.fromDegrees(+d.lon, +d.lat, 100);
-  viewer.entities.add({position:home, point:{pixelSize:9, color:col, outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity,
+  viewer.entities.add({position:home, point:{pixelSize:9, color:tint, outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity,
     show:new C.CallbackProperty(function(){ return arc.on() && seen(home); }, false)}}).demand = i;
   return arc;
 });
@@ -698,7 +707,7 @@ arcs.forEach(function(a){
 function placeLabels(){
   var occ = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, viewer.camera.positionWC), boxes = screenBoxes, groups = {};
   arcs.forEach(function(a){
-    var on = a.on() && a.f > 0;
+    var on = a.on() && a.f > 0 && (fresh(a) || focusPlace() === a.d.place);
     if(!on){ a.lab.style.display = 'none'; return; }
     (groups[a.route] = groups[a.route] || []).push(a);
   });
@@ -1005,7 +1014,7 @@ function placeList(){
   // Where protests and appeals came from, so far, by who spoke.
   var from = {};
   arcs.forEach(function(a){
-    if(!a.on() || a.f <= 0 && !showing(a)){ return; }
+    if(!a.live() || a.f <= 0 && !showing(a)){ return; }
     var o = from[a.d.place] = from[a.d.place] || {n:0, k:{}, fresh:0};
     o.n++; o.k[a.d.kind] = (o.k[a.d.kind] || 0) + 1;
     if(byMonth ? now - a.t < NEW_DAYS * DAY_MS : +a.d.date.slice(0, 4) === y){ o.fresh++; }
@@ -1029,7 +1038,7 @@ function placeList(){
 }
 // Everything sent from one place, to the date on the clock, newest first.
 function originHtml(name){
-  var list = arcs.filter(function(a){ return a.d.place === name && a.on() && (a.f > 0 || showing(a)); }).reverse();
+  var list = arcs.filter(function(a){ return a.d.place === name && a.live() && (a.f > 0 || showing(a)); }).reverse();
   if(!list.length){ return '<h3>' + esc(name) + '</h3><p>Nothing sent from here yet.</p>'; }
   return '<h3>' + esc(name) + '</h3><p><b>' + list.length + '</b> protest' + (list.length > 1 ? 's and appeals' : ' or appeal') + ' sent from here to the Saudi government, ' + DAYF.format(list[list.length - 1].t) + ' to ' + DAYF.format(list[0].t) + '.</p>'
     + list.map(function(a){
@@ -1057,8 +1066,10 @@ function placeHtml(name){
 }
 $('tabPlaces').addEventListener('mouseover', function(ev){
   var b = ev.target.closest('[data-place],[data-origin]');
+  hot = b && b.dataset.origin || null;
   if(b && detOn && !pinned){ $('detIn').innerHTML = b.dataset.origin ? originHtml(b.dataset.origin) : placeHtml(b.dataset.place); }
 });
+$('tabPlaces').addEventListener('mouseleave', function(){ hot = null; });
 $('tabPlaces').addEventListener('click', function(ev){
   var b = ev.target.closest('[data-place],[data-origin]');
   if(!b){ return; }
@@ -1103,7 +1114,7 @@ function caption(){
 // The appeals and protests so far, newest first; the one on show is lit.
 var fedKey = '';
 function feed(){
-  var shown = arcs.filter(function(a){ return a.on() && (a.f > 0 || showing(a)); }).reverse().slice(0, FEED_N);
+  var shown = arcs.filter(function(a){ return a.live() && (a.f > 0 || showing(a)); }).reverse().slice(0, FEED_N);
   var key = shown.map(function(a){ return a.d.date + a.d.who; }).join('|') + (hold ? hold.arc.d.date + hold.arcs.length : '');
   if(key === fedKey){ return; }
   fedKey = key;
@@ -1134,8 +1145,10 @@ function personHtml(p){
 function demandHtml(d){
   return '<h3>' + esc(d.who) + '</h3><p class="lbl">' + DAYF.format(day(d.date)) + ' · ' + esc(d.place) + ' · ' + (KIND[d.kind] || KIND.ngo)[0] + '</p><p>' + esc(d.about) + '</p><p><a href="' + esc(d.url) + '" target="_blank" rel="noopener">Source</a></p>';
 }
+scene.canvas.addEventListener('mouseleave', function(){ hot = null; });
 new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){
   var hit = scene.pick(m.endPosition), e = m.endPosition, r = scene.canvas.getBoundingClientRect();
+  hot = hit && hit.id && hit.id.demand != null ? D.demands[hit.id.demand].place : null;
   if(!hit){ $('tip').hidden = true; return; }
   var x = r.left + e.x, y = r.top + e.y;
   if(hit.id && hit.id.person != null){
