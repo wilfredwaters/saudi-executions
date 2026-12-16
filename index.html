@@ -627,9 +627,31 @@ function pieInfo(pie, ev){
 
 var court = C.Cartesian3.fromDegrees(D.court.lon, D.court.lat);
 var queue = [], hold = null, glide = null;      // appeals waiting, the one on show, the camera's flight
-// Arcs of one year from the same direction share a corridor: each bows out to its own side,
-// so they lie side by side instead of on top of one another.
-var sameRoute = {};
+// Lanes: within a year, arcs whose directions from Riyadh lie close together (a chain of
+// gaps under CORRIDOR_DEG) form one corridor. Its arcs are spread evenly across it, in
+// direction order, spaced by its longest arc, so no two of a year ever share a path.
+// Past years turn gray, so they may overlap.
+var LANES = (function(){
+  var b = C.Cartographic.fromDegrees(D.court.lon, D.court.lat), byYear = {}, out = [];
+  D.demands.forEach(function(d, i){
+    var g = new C.EllipsoidGeodesic(b, C.Cartographic.fromDegrees(+d.lon, +d.lat));
+    (byYear[d.date.slice(0, 4)] = byYear[d.date.slice(0, 4)] || []).push({i:i, deg:C.Math.toDegrees(g.startHeading), len:g.surfaceDistance});
+  });
+  Object.keys(byYear).forEach(function(y){
+    var list = byYear[y].sort(function(a, b){ return a.deg - b.deg || a.i - b.i; }), groups = [];
+    list.forEach(function(o, n){
+      if(!n || o.deg - list[n - 1].deg >= CORRIDOR_DEG){ groups.push([]); }
+      groups[groups.length - 1].push(o);
+    });
+    // Headings wrap at ±180°: join the last corridor to the first if they meet.
+    if(groups.length > 1 && list[0].deg + 360 - list[list.length - 1].deg < CORRIDOR_DEG){ groups[0] = groups.pop().concat(groups[0]); }
+    groups.forEach(function(gr){
+      var span = Math.min(LANE_MAX_M, Math.max.apply(null, gr.map(function(o){ return o.len; })));
+      gr.forEach(function(o, n){ out[o.i] = (n - (gr.length - 1) / 2) * LANE * span; });
+    });
+  });
+  return out;
+})();
 // Symbols drawn over everything must still hide behind the globe.
 var occNow = null;
 scene.preRender.addEventListener(function(){ occNow = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, viewer.camera.positionWC); });
@@ -655,10 +677,7 @@ var arcs = D.demands.map(function(d, i){
   var a = C.Cartographic.fromDegrees(+d.lon, +d.lat), b = C.Cartographic.fromDegrees(D.court.lon, D.court.lat);
   var g = new C.EllipsoidGeodesic(a, b), len = g.surfaceDistance, pts = [];
   var route = (+d.lat).toFixed(1) + ',' + (+d.lon).toFixed(1);
-  var bearing = C.Math.toDegrees(new C.EllipsoidGeodesic(b, a).startHeading), lane = Math.round(bearing / CORRIDOR_DEG);
-  // Lanes are shared only within a year: past years turn gray, so they may overlap.
-  var key = lane + '|' + d.date.slice(0, 4), k = sameRoute[key] = (sameRoute[key] || 0) + 1;
-  var side = (k % 2 ? 1 : -1) * Math.floor(k / 2) * LANE * Math.min(len, LANE_MAX_M);   // 0, +1, -1, +2, -2 ... lanes
+  var side = LANES[i];
   for(var n = 0; n <= STEPS; n++){
     var f = n / STEPS, c = g.interpolateUsingFraction(f), lift = Math.sin(Math.PI * f);
     var p = C.Cartesian3.fromRadians(c.longitude, c.latitude, ARC_RISE * len * lift);    // rises with its own length
