@@ -57,7 +57,7 @@ a{color:#8fc1ff}
 .cats .n{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;padding-left:6px}
 .cats .more{color:var(--muted)}
 .dot{flex:none;width:9px;height:9px;border-radius:50%}
-.sw{flex:none;width:18px;height:3px;border-radius:2px}
+.sw{flex:none;width:22px;height:4px;border-radius:1px}
 details.grp{margin:2px 0}
 details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-position:outside}
 /* Right panel: the year in numbers, and details of what the pointer is on. */
@@ -116,7 +116,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
 #tabPlaces li.sec{padding:6px 8px 2px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0;background:var(--bg)}
 #tabPlaces .chips{display:flex;align-items:center;gap:3px;flex:none}
 #tabPlaces .chips i{font-style:normal;font-size:11px;color:var(--muted)}
-#detIn .say{border-left:3px solid;padding:2px 0 2px 8px;margin:6px 0;font-size:12px}
+#detIn .say{border-left:3px dashed;padding:2px 0 2px 8px;margin:6px 0;font-size:12px}
 #hsplit{flex:none;height:12px;margin:2px 0;cursor:row-resize;touch-action:none;background:linear-gradient(var(--line),var(--line)) center/40px 4px no-repeat}
 #hsplit:hover,#hsplit:focus-visible{background-color:rgba(255,255,255,.06)}
 #legendPane{flex:1;min-height:0;overflow:auto}
@@ -151,7 +151,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
 .pie b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 11px sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 2px #000}
 /* Right panel: the appeals and protests, as they come. */
 #feed{flex:1;min-height:0;overflow:auto;padding:8px 16px;border-bottom:1px solid var(--line)}
-#feed .it{border-left:4px solid;padding:2px 0 4px 8px;margin:0 0 8px;font-size:13px;opacity:.7}
+#feed .it{border-left:4px dashed;padding:2px 0 4px 8px;margin:0 0 8px;font-size:13px;opacity:.7}
 #feed .it.now{opacity:1;background:rgba(255,255,255,.05)}
 #feed .it h4{margin:0;font-size:14px}
 #feed .it p{margin:2px 0}
@@ -243,7 +243,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
   <p>This map shows where each happened, what the government said the crime was, and who around the world protested.</p>
   <ul>
     <li><b>Circles</b> grow as more people are executed in a place. Their slices show the crimes.</li>
-    <li><b>White lines</b> are protests and appeals from governments, the UN and rights groups.</li>
+    <li><b>Dashed lines</b> are protests and appeals from governments, the UN, rights groups and crowds. Anything solid is an execution; anything dashed or striped is a protest.</li>
     <li>The <b>chart</b> at the bottom counts each year.</li>
   </ul>
   <p class="lbl">Content warning: executions, including of people who were children when accused.</p>
@@ -256,7 +256,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
     <li><b>Circles</b> sit where executions happened. A circle grows with every person executed there, from 2004 to the date at the top right. The list at the top left ranks the places; point at one for its story. Its slices show the crimes the government named. Switch to <b>a dot per person</b> to see each one.</li>
     <li><b>White circles</b> outside Saudi Arabia are the home countries of foreigners executed, by the nationality the statement gives.</li>
     <li><b>Executed since 1985</b>, top right, adds each year at the higher of two numbers: the people in the government's own statements, or a rights group's count where there is one (Amnesty's to 2014; ALQST, ESOHR and others from 2019). So it is a floor: at least this many. Before 2004, and in 2010 to 2013 when the government's archive is almost empty, it rests on Amnesty's counts, read from its charts. With a filter on, it counts only the statements, from 2004.</li>
-    <li><b>White lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. They are all white, so they cannot be mistaken for the colors of the dots. The legend switches them off by who sent them: the UN, governments and the EU, rights groups, political parties and religious bodies, or crowds. Playing by year, everything said in a year is shown at once; by month, everything said on a day. Lines from earlier years turn gray and lose their labels; point at a line, or at a place in the Places list, to see only what was sent from there. The list is a start, not complete; each entry links to its source.</li>
+    <li><b>Dashed lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. Their color says who sent them: blue the UN, lime governments and the EU, violet rights groups, green political parties and religious bodies, white crowds. A hollow ring marks where each was sent from. On the chart they are the striped bars rising above the line. Playing by year, everything said in a year is shown at once; by month, everything said on a day. Lines from earlier years turn gray and lose their labels; point at a line, or at a place in the Places list, to see only what was sent from there. The list is a start, not complete; each entry links to its source.</li>
     <li>The <b>chart</b> counts each year: protests and appeals rise above the line, executions hang below it.</li>
     <li>The story moves <b>a year at a time</b>. Switch to <b>by month</b> for day-by-day detail.</li>
   </ul>
@@ -282,7 +282,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
     <li><b>Legal basis</b>: <i>qisas</i> is retribution for a killing, which the victim's family can waive; <i>hadd</i> a penalty fixed by scripture (such as armed robbery); <i>ta'zir</i> a judge's discretion, which covers most drug and terrorism cases.</li>
     <li><b>Method</b> is rarely stated. Beheading by sword is the usual method, according to Amnesty International, but statements do not say so for each person. On 2 January 2016 the government said it used the sword in some places and firing squads in others. The UN reported seven men shot by firing squad in Abha in March 2013. About 16 people are marked "crucified": the statement says the body was displayed after execution, as the court ordered.</li>
     <li><b>Child at the time</b>: 16 people on the map are named by Human Rights Watch, Amnesty, Reprieve or ESOHR as children when accused. Statements never say so. With Abdul Mohsen al-Ghamdi (2020), whose statement was removed from the government's site, that makes 17 since 2016, the number ESOHR counts. Others on the map may be children too. Rizana Nafeek (2013) and al-Ghamdi have no statement, so they have no dot.</li>
-    <li><b>Death row</b>: there is no public total. The gold diamonds are the cases ESOHR knows of, with different scopes in different years.</li>
+    <li><b>Death row</b>: there is no public total. The hollow white diamonds are the cases ESOHR knows of, with different scopes in different years.</li>
   </ul>
   <h3>Sources</h3><ul id="srcList"></ul>
   <p>Imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics). Built on CesiumJS.</p>
@@ -305,7 +305,7 @@ var DOT_PX = 7, NEW_PX = 13, NEW_DAYS = 120;     // dot size; recent dots are bi
 var SPREAD_M = 1600;                             // dots around one place sit this far apart
 var MASS = 10;                                   // a day this big gets the crosshair
 var ARC_RISE = 0.18, STEPS = 96, FLY_S = 2.2;
-var ARC_PX = 3.5, HALO_PX = 1.25, ARROW_PX = 20;    // the arcs' line and arrowhead
+var ARC_PX = 4, ARROW_PX = 20;    // the arcs' line and arrowhead
 var LANE = 0.0225;                              // arcs sharing a corridor sit this share of its length apart
 var LANE_MAX_M = 4.5e6;                         // long arcs' lanes no wider than a 4,500 km arc's
 var CORRIDOR_DEG = 14;                          // origins this close in bearing from Riyadh share a corridor
@@ -322,10 +322,13 @@ var MIN_KM = 3000, MAX_KM = 22000;              // camera range while showing an
 var PHONE_PX = 700, SNAPS = [0.3, 0.52, 0.8], MAP_MIN = 0.15, MAP_MAX = 0.9, TAP_PX = 6;
 var ZOOM_FACTOR = 30, MOVE_RATIO = 0.6;          // Cesium's default felt six times too slow on trackpads
 var DAY_MS = 864e5;
-// Who spoke. Every kind is white, so no arc can be read as a crime or nationality color;
-// the kind is told in words.
-var SAY = '#ffffff';
-var KIND = {un:['UN', SAY], government:['Government', SAY], ngo:['Rights group', SAY], party:['Party or religious body', SAY], protest:['Protest', SAY]};
+// Two visual languages. Executions are solid: filled dots, pie slices, bars hanging down.
+// Protests are dashed: dashed lines, hollow rings where they started, striped bars rising.
+// Their colors sit between the crime colors; the dashes keep them apart where hues are near.
+var SAY = '#ffffff', DASH_PX = 14, GAP = 'rgba(0,0,0,.6)';
+var KIND = {un:['UN', '#5c9dff'], government:['Government', '#d4ff3a'], ngo:['Rights group', '#c04dff'], party:['Party or religious body', '#00f5a0'], protest:['Crowd', '#ffffff']};
+// A dashed swatch, as the lines are drawn.
+function dashCss(hue){ return 'repeating-linear-gradient(90deg,' + hue + ' 0 6px,' + GAP + ' 6px 9px)'; }
 // Up to ten colors for the color-by grouping; the rest share gray.
 var PALETTE = ['#ff3b30', '#ffb703', '#4cc9f0', '#80ed99', '#f72585', '#b388ff', '#ff9e6b', '#ffffff', '#2ec4b6', '#e9d8a6'];
 var REST = '#8a8f96', MAX_COLORS = PALETTE.length;
@@ -646,7 +649,7 @@ function sender(d){
 }
 function focusPlace(){ return hot || (pinned && pinned.indexOf('o:') === 0 ? pinned.slice(2) : null); }
 // Arcs from before the story's year turn gray, so this year's hold the stage.
-var OLD_COL = C.Color.fromCssColorString('#8a8d92').withAlpha(0.45);
+var OLD_COL = C.Color.fromCssColorString('#8a8d92').withAlpha(0.45), NEW_GAP = C.Color.BLACK.withAlpha(0.6);
 function fresh(a){ return +a.d.date.slice(0, 4) === new Date(now).getUTCFullYear() || !!hold && hold.arcs.indexOf(a) >= 0; }
 var arcs = D.demands.map(function(d, i){
   var a = C.Cartographic.fromDegrees(+d.lon, +d.lat), b = C.Cartographic.fromDegrees(D.court.lon, D.court.lat);
@@ -672,12 +675,14 @@ var arcs = D.demands.map(function(d, i){
     on:function(){ var f = focusPlace(); return arc.live() && (!f || f === arc.from); }};
   // Its own color this year or in focus; gray after.
   var tint = new C.CallbackProperty(function(){ return fresh(arc) || focusPlace() ? col : OLD_COL; }, false);
+  // Dark gaps make this year's dashes stand out; past years' dashes are faint, with clear gaps.
+  var gap = new C.CallbackProperty(function(){ return fresh(arc) || focusPlace() ? NEW_GAP : C.Color.TRANSPARENT; }, false);
   function drawn(){ return Math.max(2, Math.round(arc.f * STEPS) + 1); }
   // A bright line with a black halo.
   viewer.entities.add({polyline:{positions:new C.CallbackProperty(function(){
       return arc.f <= 0 ? [] : pts.slice(0, drawn());                    // arc.f: how much is drawn
     }, false), width:ARC_PX, arcType:C.ArcType.NONE,
-    material:new C.PolylineOutlineMaterialProperty({color:tint, outlineColor:C.Color.BLACK, outlineWidth:HALO_PX}),
+    material:new C.PolylineDashMaterialProperty({color:tint, gapColor:gap, dashLength:DASH_PX}),
     show:new C.CallbackProperty(function(){ return arc.on() && arc.f > 0; }, false)}}).demand = i;
   // The arrowhead at the tip, turned along the line as it travels.
   viewer.entities.add({position:new C.CallbackProperty(function(){ return pts[drawn() - 1]; }, false),
@@ -689,7 +694,7 @@ var arcs = D.demands.map(function(d, i){
       // On the billboard, not the entity: an entity's show takes no callback, so it was always on.
       show:new C.CallbackProperty(function(){ return arc.on() && arc.f > 0 && seen(pts[drawn() - 1]); }, false)}}).demand = i;
   var home = C.Cartesian3.fromDegrees(+d.lon, +d.lat, 100);
-  viewer.entities.add({position:home, point:{pixelSize:9, color:tint, outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity,
+  viewer.entities.add({position:home, point:{pixelSize:10, color:C.Color.BLACK.withAlpha(0.55), outlineColor:tint, outlineWidth:3, disableDepthTestDistance:Infinity,
     show:new C.CallbackProperty(function(){ return arc.on() && seen(home); }, false)}}).demand = i;
   return arc;
 });
@@ -833,6 +838,15 @@ function chartMax(){
 // The best full-year count for a year: a rights group's, else Amnesty's (not a half-year).
 function fullCount(y){ return ngo[y] || (partial[y] ? 0 : annual[y] || 0); }
 function xOf(y){ return PAD_L + (y - FIRST) / (LAST - FIRST + 1) * (cv.clientWidth - PAD_L - PAD_R); }
+// Diagonal stripes in one color, cached: the protest bars' fill.
+var stripeCache = {};
+function stripes(hue){
+  if(stripeCache[hue]){ return stripeCache[hue]; }
+  var c = document.createElement('canvas'); c.width = c.height = 6;
+  var x = c.getContext('2d'); x.strokeStyle = hue; x.lineWidth = 2.2;
+  x.beginPath(); x.moveTo(-1, 7); x.lineTo(7, -1); x.moveTo(-1, 1); x.lineTo(1, -1); x.moveTo(5, 7); x.lineTo(7, 5); x.stroke();
+  return stripeCache[hue] = cx.createPattern(c, 'repeat');
+}
 function drawChart(){
   var W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
   if(cv.width !== W * dpr || cv.height !== H * dpr){ cv.width = W * dpr; cv.height = H * dpr; }
@@ -897,7 +911,7 @@ function drawChart(){
       var up = mid;
       Object.keys(says[y].k).sort().forEach(function(k){
         var hh = says[y].k[k] / sayMax * (mid - PAD_T - 8);
-        cx.fillStyle = KIND[Object.keys(KIND)[k]][1];
+        cx.fillStyle = stripes(KIND[Object.keys(KIND)[k]][1]);
         cx.fillRect(x, up - hh, w, hh); up -= hh;
       });
     }
@@ -906,11 +920,11 @@ function drawChart(){
 
   // Captions: a small white dot above their year.
   moments.forEach(function(m){ cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(xOf(m.y) + bw / 2, PAD_T + 3, 2.5, 0, 2 * Math.PI); cx.fill(); });
-  // Death row cases known to ESOHR: gold diamonds.
+  // Death row cases known to ESOHR: hollow white diamonds.
   if(!off.deathrow && !isF){
     D.deathrow.forEach(function(d){
       var x = xOf(+d.year) + bw / 2, yy = yOf(+d.count);
-      cx.fillStyle = '#ffb703'; cx.beginPath(); cx.moveTo(x, yy - 5); cx.lineTo(x + 5, yy); cx.lineTo(x, yy + 5); cx.lineTo(x - 5, yy); cx.fill();
+      cx.strokeStyle = '#fff'; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(x, yy - 5); cx.lineTo(x + 5, yy); cx.lineTo(x, yy + 5); cx.lineTo(x - 5, yy); cx.closePath(); cx.stroke();
     });
   }
 
@@ -918,7 +932,7 @@ function drawChart(){
   var px = PAD_L + (sAt(now) / total) * 0 + xOf(FIRST) - PAD_L + ((now - Date.UTC(FIRST, 0, 1)) / (Date.UTC(LAST + 1, 0, 1) - Date.UTC(FIRST, 0, 1))) * (W - PAD_L - PAD_R);
   cx.strokeStyle = '#ffb703'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(px, PAD_T); cx.lineTo(px, base); cx.stroke();
 }
-$('chartKey').innerHTML = '<span style="color:#9ca1a8">&#9632;</span> counted, not in the records &nbsp; <span style="color:#fff">&#9644;</span> rights groups\' total &nbsp; <span style="color:#ffb703">&#9670;</span> known death-row cases';
+$('chartKey').innerHTML = '<span style="color:#9ca1a8">&#9632;</span> counted, not in the records &nbsp; <span style="color:#fff">&#9644;</span> rights groups\' total &nbsp; <span style="color:#fff">&#9671;</span> known death-row cases';
 // Click or drag on the chart: go to that date.
 function chartSeek(ev){
   var r = cv.getBoundingClientRect(), f = (ev.clientX - r.left - PAD_L) / (r.width - PAD_L - PAD_R);
@@ -995,7 +1009,7 @@ function legend(){
   var counts = {};
   F.forEach(function(f){ counts[f] = {}; });
   people.forEach(function(p){ F.forEach(function(f){ counts[f][p.v[f]] = (counts[f][p.v[f]] || 0) + 1; }); });
-  var h = '<label><input type="checkbox" data-layer="dots"' + (off.dots ? '' : ' checked') + '> People executed</label>'
+  var h = '<label><input type="checkbox" data-layer="dots"' + (off.dots ? '' : ' checked') + '> People executed <span class="lbl">(solid circles)</span></label>'
     + '<div class="cats"><button type="button" data-shape="pie" aria-pressed="' + pieMode + '">Pies by place</button><button type="button" data-shape="dot" aria-pressed="' + !pieMode + '">A dot per person</button></div><div class="cats">';
   GROUPS.forEach(function(f){
     var ks = L[f].map(function(_, k){ return k; });
@@ -1004,8 +1018,8 @@ function legend(){
       + (ks.length > SHOW_CATS ? '<details><summary class="more">' + (ks.length - SHOW_CATS) + ' more</summary>' + ks.slice(SHOW_CATS).map(function(k){ return catButton(f, k, counts[f][k] || 0); }).join('') + '</details>' : '')
       + '</div></details>';
   });
-  h += '</div><label><input type="checkbox" data-layer="arcs"' + (off.arcs ? '' : ' checked') + '> Protests and appeals (arcs)</label><div class="cats">'
-    + Object.keys(KIND).map(function(k){ return '<button type="button" data-arc="' + k + '" aria-pressed="' + !off['arc-' + k] + '"><span class="sw" style="background:' + KIND[k][1] + '"></span>' + KIND[k][0] + '</button>'; }).join('')
+  h += '</div><label><input type="checkbox" data-layer="arcs"' + (off.arcs ? '' : ' checked') + '> Protests and appeals <span class="lbl">(dashed lines, by who sent them)</span></label><div class="cats">'
+    + Object.keys(KIND).map(function(k){ return '<button type="button" data-arc="' + k + '" aria-pressed="' + !off['arc-' + k] + '"><span class="sw" style="background:' + dashCss(KIND[k][1]) + '"></span>' + KIND[k][0] + '</button>'; }).join('')
     + '</div><label><input type="checkbox" data-layer="homes"' + (off.homes ? '' : ' checked') + '> Home countries of foreigners executed</label>'
     + '<label><input type="checkbox" data-layer="deathrow"' + (off.deathrow ? '' : ' checked') + '> Known death-row cases (chart)</label>';
   $('key').innerHTML = h;
@@ -1056,7 +1070,7 @@ function placeList(){
   g = origins.length ? origins.map(function(n){
     var o = from[n], main = Object.keys(o.k).sort(function(a, b){ return o.k[b] - o.k[a]; })[0];
     var chips = Object.keys(KIND).filter(function(k){ return o.k[k]; }).map(function(k){ return '<i>' + esc(KIND[k][0]) + '</i>'; }).join(', ');
-    return '<li' + (o.fresh ? ' class="new"' : '') + '><button type="button" data-origin="' + esc(n) + '"' + (pinned === 'o:' + n ? ' class="on"' : '') + '><span>' + esc(n) + '</span><span class="chips">' + chips + '<b>' + o.n + '</b></span></button></li>';
+    return '<li' + (o.fresh ? ' class="new"' : '') + '><button type="button" data-origin="' + esc(n) + '"' + (pinned === 'o:' + n ? ' class="on"' : '') + '><span style="color:' + KIND[main][1] + '">' + esc(n) + '</span><span class="chips">' + chips + '<b>' + o.n + '</b></span></button></li>';
   }).join('') : '<li class="lbl" style="padding:4px 8px">None yet. They appear as the story reaches them.</li>';
   $('origList').innerHTML = g;
 }
