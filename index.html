@@ -1142,7 +1142,15 @@ function feed(){
 
 // --- Pointing at the map: a name at the pointer, details on the right ------------
 
-function tip(html, x, y){ var t = $('tip'); t.innerHTML = html; t.hidden = false; t.style.left = (x + 14) + 'px'; t.style.top = (y + 12) + 'px'; }
+// Below and right of the pointer; flipped above or left where it would leave the window.
+var TIP_DX = 14, TIP_DY = 12, TIP_EDGE = 6;
+function tip(html, x, y){
+  var t = $('tip'); t.innerHTML = html; t.hidden = false;
+  var w = t.offsetWidth, h = t.offsetHeight, left = x + TIP_DX, top = y + TIP_DY;
+  if(top + h > window.innerHeight - TIP_EDGE){ top = y - TIP_DY - h; }
+  if(left + w > window.innerWidth - TIP_EDGE){ left = x - TIP_DX - w; }
+  t.style.left = Math.max(TIP_EDGE, left) + 'px'; t.style.top = Math.max(TIP_EDGE, top) + 'px';
+}
 var detOn = true;
 // Tabs in the side panels: a click shows its pane and hides its siblings.
 function showTab(id){
@@ -1336,18 +1344,35 @@ document.addEventListener('keydown', function(ev){
   var what = map[ev.key];
   if(!what){ return; }
   ev.preventDefault();
-  nudge(what, ev.repeat ? 0.35 : 1, true);      // at once: quick presses add up instead of cutting each other short
+  // As the buttons do: one smooth step, then while held, small steps every frame or so. The
+  // keyboard's own repeats are ignored; letting go stops.
+  if(ev.repeat){ return; }
+  drive(what);
 });
-var HOLD_WAIT_MS = 350, HOLD_EVERY_MS = 40, HOLD_K = 0.12, holdTimer = null;
-function letGo(){ clearTimeout(holdTimer); clearInterval(holdTimer); holdTimer = null; }
+document.addEventListener('keyup', letGo);
+window.addEventListener('blur', letGo);
+// Keys and buttons move the camera the same way: at a steady speed, a little every frame.
+// A tap moves one step; holding keeps going; letting go stops once that step is done.
+var DRIVE_STEPS_S = 3, driving = null;          // steps a second
+function drive(what){
+  if(what === 'north'){ driving = null; nudge(what); return; }
+  var t0 = performance.now(), d = driving = {what:what, held:true, got:0};
+  function frame(t){
+    if(driving !== d){ return; }
+    var want = (t - t0) / 1000 * DRIVE_STEPS_S;
+    if(!d.held){ want = Math.min(want, Math.max(1, d.got)); }
+    if(want > d.got){ nudge(what, want - d.got, true); d.got = want; }
+    if(!d.held && d.got >= 1){ driving = null; return; }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+function letGo(){ if(driving){ driving.held = false; } }
 $('nav').addEventListener('pointerdown', function(ev){
   var b = ev.target.closest('[data-nav]');
   if(!b){ return; }
   ev.preventDefault();
-  letGo();
-  nudge(b.dataset.nav);
-  if(b.dataset.nav === 'north'){ return; }
-  holdTimer = setTimeout(function(){ holdTimer = setInterval(function(){ nudge(b.dataset.nav, HOLD_K); }, HOLD_EVERY_MS); }, HOLD_WAIT_MS);
+  drive(b.dataset.nav);
 });
 ['pointerup', 'pointerleave', 'pointercancel'].forEach(function(n){ $('nav').addEventListener(n, letGo); });
 $('nav').addEventListener('click', function(ev){ var b = ev.target.closest('[data-nav]'); if(b && ev.detail === 0){ nudge(b.dataset.nav); } });
