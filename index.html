@@ -600,7 +600,7 @@ function paintHomes(){
     var amn = !off.homes && !filtered() && now >= AMN_NAT_AT ? AMN_NAT[h[0]] || 0 : 0;
     o.n = n || amn;
     o.r = o.n ? PIE_MIN + HOME_K * Math.sqrt(n || 1) : 0;
-    o.el.lastChild.innerHTML = esc(h[0]) + ' · ' + n.toLocaleString('en-US') + (amn ? ' (Saudi, since 2004)<small>Amnesty: about ' + amn + ' (1985 to May 2008)</small>' : '');
+    o.el.lastChild.innerHTML = esc(h[0]) + ' · ' + n.toLocaleString('en-US') + (amn ? ' (SPA, since 2004)<small>Amnesty: about ' + amn + ' (1985 to May 2008)</small>' : '');
     if(!o.n){ o.el.style.display = 'none'; }
   });
 }
