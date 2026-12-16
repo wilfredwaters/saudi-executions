@@ -11,7 +11,7 @@
 <script src="dock.js"></script>
 <script src="data.js"></script>
 <style>
-:root{--bg:#0f1114;--fg:#eceae4;--muted:#a3a7ad;--line:#33373d;--panel:rgba(15,17,20,.9);--gold:#ffb703;--panelH:178px;--mapH:52svh}
+:root{--bg:#0f1114;--fg:#eceae4;--muted:#a3a7ad;--line:#33373d;--panel:rgba(15,17,20,.9);--gold:#ffb703;--panelH:230px;--mapH:52svh}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,"Segoe UI",Arial,sans-serif}
 #map{position:absolute;top:0;left:0;right:0;bottom:var(--panelH)}
 #map .cesium-viewer-bottom{font-size:10px}
@@ -68,6 +68,8 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 #card .stats .big{font-size:40px}
 #card .stats .tot{color:#fff}
 #card .stats p{margin:3px 0 0;font-size:12px;line-height:1.3}
+#card .says{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+#card .says .big{font-size:30px;color:#3dff8f}
 #card .bars div{display:flex;align-items:center;gap:6px;font-size:12px;margin:2px 0}
 #card .bars i{display:block;height:8px;border-radius:2px}
 #card .bars span{flex:none;width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -227,7 +229,8 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
   <ul>
     <li><b>Circles</b> sit where executions happened. A circle grows with every person executed there, from 2004 to the date at the top right. The list at the top left ranks the places; point at one for its story. Its slices show the crimes the government named. Switch to <b>a dot per person</b> to see each one.</li>
     <li><b>White circles</b> outside Saudi Arabia are the home countries of foreigners executed, by the nationality the statement gives.</li>
-    <li><b>Colored lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. Blue: the UN. Yellow: governments and the EU. Green: rights groups. Pink: crowds. The list is a start, not complete.</li>
+    <li><b>Colored lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. Blue: the UN. Yellow: governments and the EU. Green: rights groups. Purple: political parties and religious bodies. Pink: crowds. Everything said on the same day is shown at once. The list is a start, not complete; each entry links to its source.</li>
+    <li>The <b>chart</b> counts each year: protests and appeals rise above the line, executions hang below it.</li>
     <li>The story moves <b>a year at a time</b>. Switch to <b>by month</b> for day-by-day detail.</li>
   </ul>
   <h3>Where the records come from</h3>
@@ -292,7 +295,7 @@ var MIN_KM = 3000, MAX_KM = 22000;              // camera range while showing an
 var PHONE_PX = 700, SNAPS = [0.3, 0.52, 0.8], MAP_MIN = 0.15, MAP_MAX = 0.9, TAP_PX = 6;
 var ZOOM_FACTOR = 30, MOVE_RATIO = 0.6;          // Cesium's default felt six times too slow on trackpads
 var DAY_MS = 864e5;
-var KIND = {un:['UN', '#29c8ff'], government:['Government', '#ffd60a'], ngo:['Rights group', '#3dff8f'], protest:['Protest', '#ff4fa8']};
+var KIND = {un:['UN', '#29c8ff'], government:['Government', '#ffd60a'], ngo:['Rights group', '#3dff8f'], party:['Party or religious body', '#c792ff'], protest:['Protest', '#ff4fa8']};
 // Up to ten colors for the color-by grouping; the rest share gray.
 var PALETTE = ['#ff3b30', '#ffb703', '#4cc9f0', '#80ed99', '#f72585', '#b388ff', '#ff9e6b', '#ffffff', '#2ec4b6', '#e9d8a6'];
 var REST = '#8a8f96', MAX_COLORS = PALETTE.length;
@@ -401,7 +404,7 @@ var VIEWS = {
   world:{lon:30, lat:22, km:16000, pitch:-90}};
 var follow = true;
 function setFollow(on){ follow = on; $('follow').setAttribute('aria-pressed', on); }
-$('follow').onclick = function(){ setFollow(!follow); if(follow){ glideTo(hold ? arcView(hold.arc) : viewNow()); } };
+$('follow').onclick = function(){ setFollow(!follow); if(follow){ glideTo(hold ? groupView(hold.arcs) : viewNow()); } };
 function fly(v, dur){
   var c = C.Cartesian3.fromDegrees(v.lon, v.lat);
   viewer.camera.flyToBoundingSphere(new C.BoundingSphere(c, 0), {offset:new C.HeadingPitchRange(0, C.Math.toRadians(v.pitch), v.km * 1000), duration:dur == null ? FLY_S : dur});
@@ -703,7 +706,7 @@ function placeLabels(){
     spot = spot || [w.x + 12, w.y - bh / 2, w.x + 12 + bw, w.y + bh / 2];
     boxes.push(spot);
     var y = spot[1];
-    g.forEach(function(a){ a.lab.style.transform = 'translate(' + Math.round(spot[0]) + 'px,' + Math.round(y) + 'px)'; a.lab.classList.toggle('now', !!(hold && bywho[hold.arc.d.who] && hold.arc.route === a.route && hold.arc.d.who === a.d.who)); y += a.size[1] + 3; });
+    g.forEach(function(a){ a.lab.style.transform = 'translate(' + Math.round(spot[0]) + 'px,' + Math.round(y) + 'px)'; a.lab.classList.toggle('now', !!hold && hold.arcs.some(function(o){ return o.route === a.route && o.d.who === a.d.who; })); y += a.size[1] + 3; });
   });
 }
 scene.postRender.addEventListener(placeLabels);
@@ -765,6 +768,7 @@ D.annual.forEach(function(a){ if(a.kind === 'ngo total'){ ngo[a.year] = +a.count
 var row = {};                                   // year -> person count, from the records
 people.forEach(function(p){ row[p.y] = (row[p.y] || 0) + 1; });
 var PAD_L = 34, PAD_R = 8, PAD_T = 6, PAD_B = 16;
+var UP_SHARE = 0.38;                            // the chart's top share: protests rising; executions hang below
 function chartMax(){
   // Filtered: scaled to the people shown, so a few still show.
   if(filtered()){
@@ -785,11 +789,31 @@ function drawChart(){
   cx.setTransform(dpr, 0, 0, dpr, 0, 0);
   cx.clearRect(0, 0, W, H);
   var max = chartMax(), bw = (W - PAD_L - PAD_R) / (LAST - FIRST + 1), base = H - PAD_B;
-  function yOf(v){ return base - v / max * (base - PAD_T); }
+  // Protests and appeals rise above the middle line; executions hang below it.
+  var mid = PAD_T + Math.round((base - PAD_T) * UP_SHARE);
+  function yOf(v){ return mid + v / max * (base - mid); }
+  var says = {}, sayMax = 4;
+  arcs.forEach(function(a){
+    var y = +a.d.date.slice(0, 4), k = Object.keys(KIND).indexOf(a.d.kind);
+    if(off['arc-' + a.d.kind]){ return; }
+    // This year's bar grows as each is shown; years to come show whole, faint.
+    if(y <= new Date(now).getUTCFullYear() && (a.t > now || queue.indexOf(a) >= 0)){ return; }
+    says[y] = says[y] || {n:0, k:{}};
+    says[y].n++; says[y].k[k] = (says[y].k[k] || 0) + 1;
+  });
+  // The scale holds still: set by every year's full count.
+  var full = {};
+  arcs.forEach(function(a){ if(!off['arc-' + a.d.kind]){ var y = a.d.date.slice(0, 4); full[y] = (full[y] || 0) + 1; sayMax = Math.max(sayMax, full[y]); } });
+  function upOf(v){ return mid - v / sayMax * (mid - PAD_T - 8); }
 
   // Grid and axis labels.
   cx.font = '10px sans-serif'; cx.fillStyle = '#a3a7ad'; cx.strokeStyle = '#33373d'; cx.lineWidth = 1;
-  for(var g = 0; g <= max; g += max / 4){ cx.beginPath(); cx.moveTo(PAD_L, yOf(g)); cx.lineTo(W - PAD_R, yOf(g)); cx.stroke(); cx.fillText(Math.round(g), 4, yOf(g) + 3); }
+  for(var g = max / 2; g <= max; g += max / 2){ cx.beginPath(); cx.moveTo(PAD_L, yOf(g)); cx.lineTo(W - PAD_R, yOf(g)); cx.stroke(); cx.fillText(Math.round(g), 4, yOf(g) + 3); }
+  cx.fillText(sayMax, 4, upOf(sayMax) + 3);
+  cx.strokeStyle = '#6b7078'; cx.beginPath(); cx.moveTo(PAD_L, mid); cx.lineTo(W - PAD_R, mid); cx.stroke();
+  cx.fillStyle = '#3dff8f'; cx.fillText('protests ▲', PAD_L + 2, PAD_T + 16);
+  cx.fillStyle = '#ff6b60'; cx.fillText('executions ▼', PAD_L + 2, base - 3);
+  cx.fillStyle = '#a3a7ad';
   for(var y = FIRST; y <= LAST; y += 5){ cx.fillText(y, xOf(y), H - 3); }
 
   // Bars. Years with records stack by the grouping, filtered; earlier years are Amnesty's totals, in gray.
@@ -802,22 +826,31 @@ function drawChart(){
     if(row[y]){
       var stack = {};
       people.forEach(function(p){ if(p.y === y && passes(p)){ var k = Math.min(p.v[colorBy], MAX_COLORS); stack[k] = (stack[k] || 0) + 1; } });
-      var at = base;
+      var at = mid;
       Object.keys(stack).sort(function(a, b){ return a - b; }).forEach(function(k){
-        var h = stack[k] / max * (base - PAD_T);
+        var h = stack[k] / max * (base - mid);
         cx.fillStyle = k < MAX_COLORS ? PALETTE[k] : REST;
-        cx.fillRect(x, at - h, w, h); at -= h;
+        cx.fillRect(x, at, w, h); at += h;
       });
       // Counted, but not in the archive: the gap up to a full-year count, in gray.
       // Not when filtered: the count can't be split by the groupings.
       var gap = isF ? 0 : fullCount(y) - row[y];
-      if(gap > 0){ var gh = gap / max * (base - PAD_T); cx.fillStyle = '#5b6068'; cx.fillRect(x, at - gh, w, gh); }
+      if(gap > 0){ var gh = gap / max * (base - mid); cx.fillStyle = '#5b6068'; cx.fillRect(x, at, w, gh); }
     } else if(annual[y] && !isF){
       cx.fillStyle = '#5b6068';
-      cx.fillRect(x, yOf(annual[y]), w, base - yOf(annual[y]));
+      cx.fillRect(x, mid, w, yOf(annual[y]) - mid);
     }
     // Rights groups' totals: a white tick.
     if(ngo[y] && !isF){ cx.fillStyle = '#fff'; cx.fillRect(x - 1, yOf(ngo[y]) - 1, w + 2, 2); }
+    // Protests and appeals that year, stacked by who spoke.
+    if(says[y]){
+      var up = mid;
+      Object.keys(says[y].k).sort().forEach(function(k){
+        var hh = says[y].k[k] / sayMax * (mid - PAD_T - 8);
+        cx.fillStyle = KIND[Object.keys(KIND)[k]][1];
+        cx.fillRect(x, up - hh, w, hh); up -= hh;
+      });
+    }
   }
   cx.globalAlpha = 1;
 
@@ -857,6 +890,8 @@ function chartTip(ev){
   if(row[y]){ bits.push(shown + ' of ' + row[y] + ' in the records' + (shown < row[y] ? ' (filtered)' : '')); }
   if(annual[y]){ bits.push(annual[y] + ' recorded by Amnesty' + (partial[y] ? ', ' + partial[y] : '')); }
   if(!row[y] && !annual[y]){ bits.push('No records'); }
+  var nSay = arcs.filter(function(a){ return +a.d.date.slice(0, 4) === y && !off['arc-' + a.d.kind]; }).length;
+  if(nSay){ bits.push(nSay + ' protest' + (nSay > 1 ? 's and appeals' : ' or appeal') + ' on the map'); }
   moments.forEach(function(m){ if(m.y === y){ bits.push('<i>' + esc(momentText(m)) + '</i>'); } });
   if(ngo[y]){ bits.push(ngo[y] + ' counted by rights groups'); }
   D.deathrow.forEach(function(d){ if(+d.year === y){ bits.push(d.count + ' known on death row (' + d.scope + ')'); } });
@@ -884,6 +919,12 @@ function card(){
       return '<div><span>' + esc(catName(colorBy, +k)) + '</span><i style="width:' + Math.round(counts[k] / mx * 120) + 'px;background:' + (k < MAX_COLORS ? PALETTE[k] : REST) + '"></i>' + counts[k] + '</div>';
     }).join('') + '</div>';
   }
+  // Protests and appeals: this year and all so far, as the arc filters show them.
+  var said = arcs.filter(function(a){ return !off['arc-' + a.d.kind] && a.t <= now && queue.indexOf(a) < 0; });   // not those still waiting their turn
+  var sayY = said.filter(function(a){ return +a.d.date.slice(0, 4) === y; }).length;
+  var says = '<div class="stats says"><div><div class="big">' + sayY + '</div><p>protests and appeals in ' + y + '</p></div><div><div class="big">' + said.length + '</div><p>protests and appeals so far</p></div></div>';
+  var cut = h.indexOf('<div class="l">By');
+  h = cut < 0 ? h + says : h.slice(0, cut) + says + h.slice(cut);
   $('card').innerHTML = h;
 }
 
@@ -917,7 +958,7 @@ $('key').addEventListener('click', function(ev){
   var b = ev.target.closest('button');
   if(!b){ return; }
   if(b.dataset.shape){ pieMode = b.dataset.shape === 'pie'; legend(); refresh(); return; }
-  if(b.dataset.arc){ off['arc-' + b.dataset.arc] = !off['arc-' + b.dataset.arc]; b.setAttribute('aria-pressed', !off['arc-' + b.dataset.arc]); return; }
+  if(b.dataset.arc){ off['arc-' + b.dataset.arc] = !off['arc-' + b.dataset.arc]; b.setAttribute('aria-pressed', !off['arc-' + b.dataset.arc]); refresh(); return; }
   var f = b.dataset.f, k = +b.dataset.k;
   if(hidden[f][k]){ delete hidden[f][k]; } else { hidden[f][k] = true; }
   b.setAttribute('aria-pressed', !hidden[f][k]);
@@ -1001,12 +1042,12 @@ function caption(){
 // The appeals and protests so far, newest first; the one on show is lit.
 var fedKey = '';
 function feed(){
-  var shown = arcs.filter(function(a){ return a.on() && (a.f > 0 || (hold && hold.arc === a)); }).reverse().slice(0, FEED_N);
-  var key = shown.map(function(a){ return a.d.date + a.d.who; }).join('|') + (hold ? hold.arc.d.who + hold.arc.d.date : '');
+  var shown = arcs.filter(function(a){ return a.on() && (a.f > 0 || showing(a)); }).reverse().slice(0, FEED_N);
+  var key = shown.map(function(a){ return a.d.date + a.d.who; }).join('|') + (hold ? hold.arc.d.date + hold.arcs.length : '');
   if(key === fedKey){ return; }
   fedKey = key;
   $('feed').innerHTML = '<div class="l">Appeals and protests</div>' + (shown.length ? shown.map(function(a){
-    return '<div class="it' + (hold && hold.arc === a ? ' now' : '') + '" style="border-color:' + a.hue + '"><h4 style="color:' + a.hue + '">' + esc(a.d.who) + '</h4><p class="lbl">'
+    return '<div class="it' + (showing(a) ? ' now' : '') + '" style="border-color:' + a.hue + '"><h4 style="color:' + a.hue + '">' + esc(a.d.who) + '</h4><p class="lbl">'
       + DAYF.format(a.t) + ' · ' + esc(a.d.place) + ' · ' + (KIND[a.d.kind] || KIND.ngo)[0] + '</p><p>' + esc(a.d.about) + '</p><p><a href="' + esc(a.d.url) + '" target="_blank" rel="noopener">Source</a></p></div>';
   }).join('') : '<p class="lbl">None yet. They appear here as the story reaches them.</p>');
 }
@@ -1069,7 +1110,7 @@ function seek(x){
   var t = new Date(now);
   $('clock').textContent = (byMonth ? MON : YEARF).format(t);
   // Arcs already passed are drawn whole, those to come not at all; the one on show draws itself.
-  arcs.forEach(function(a){ if(!hold || hold.arc !== a){ a.f = now >= a.t && queue.indexOf(a) < 0 ? 1 : 0; } });
+  arcs.forEach(function(a){ if(!showing(a)){ a.f = now >= a.t && queue.indexOf(a) < 0 ? 1 : 0; } });
   refresh();
 }
 var last = performance.now();
@@ -1094,17 +1135,19 @@ scene.preRender.addEventListener(function(){
 
 function stepHold(t){
   if(!hold){
-    var a = queue.shift();
-    hold = {arc:a, phase:'out', from:t};
-    feed();
-    $('clock').innerHTML = DAYF.format(new Date(a.t)) + '<small>' + esc((KIND[a.d.kind] || KIND.ngo)[0]) + ': ' + esc(a.d.who) + '</small>';
-    if(follow){ glideTo(arcView(a)); }
+    // Everyone who spoke on the same day is shown together, in one view.
+    var a = queue.shift(), all = [a].concat(queue.filter(function(o){ return o.d.date === a.d.date; }));
+    queue = queue.filter(function(o){ return all.indexOf(o) < 0; });
+    hold = {arc:a, arcs:all, phase:'out', from:t};
+    feed(); card(); drawChart();
+    $('clock').innerHTML = DAYF.format(new Date(a.t)) + '<small>' + (all.length > 1 ? all.length + ' protests and appeals this day' : esc((KIND[a.d.kind] || KIND.ngo)[0]) + ': ' + esc(a.d.who)) + '</small>';
+    if(follow){ glideTo(groupView(all)); }
   }
   feed();
   var h = hold, el = (t - h.from) / 1000;
   if(h.phase === 'out' && el >= (follow ? GLIDE_S : 0)){ h.phase = 'draw'; h.from = t; return; }
   if(h.phase === 'draw'){
-    h.arc.f = Math.min(1, el / DRAW_S);
+    h.arcs.forEach(function(o){ o.f = Math.min(1, el / DRAW_S); });
     if(el >= DRAW_S){ h.phase = 'stay'; h.from = t; }
     return;
   }
@@ -1113,6 +1156,15 @@ function stepHold(t){
     // Turn back only when no other appeal is waiting.
     if(!queue.length){ if(follow){ glideTo(VIEWS.kingdom); } seek(s); }
   }
+}
+function showing(a){ return !!hold && hold.arcs.indexOf(a) >= 0; }
+// A view taking in every arc of the day: one arc's own view, or the widest.
+function groupView(list){
+  if(list.length === 1){ return arcView(list[0]); }
+  var far = list.reduce(function(m, a){ return a.len > m.len ? a : m; });
+  var v = arcView(far);
+  v.km = Math.min(MAX_KM, v.km * 1.25);
+  return v;
 }
 function arcView(a){
   // Centered between the two ends, far enough out to see both.
