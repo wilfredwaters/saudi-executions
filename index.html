@@ -28,12 +28,9 @@ a{color:#8fc1ff}
 #row{display:flex;align-items:center;gap:8px}
 #row .lbl{font-size:12px;margin-left:auto}
 #chart{flex:1;min-height:0;width:100%;display:block;cursor:pointer;touch-action:none}
-/* Top left, one column: the date, the places, the caption; none covers another. */
-#lefty{position:absolute;top:10px;left:10px;bottom:30px;z-index:5;width:min(250px,40%);display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
-#lefty>*{pointer-events:auto}
-#clock{flex:none;padding:5px 12px;border-radius:6px;background:var(--panel);white-space:nowrap;pointer-events:none;font:700 20px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
-#clock small{font-size:11px}
-#clock small{display:block;font:12px sans-serif;color:var(--muted)}
+/* The date, top of the right panel. */
+#clock{flex:none;padding:10px 16px 0;font:700 24px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+#clock small{display:block;font:12px sans-serif;color:var(--muted);margin-top:2px}
 #tools{position:absolute;top:10px;right:10px;z-index:5;display:grid;gap:5px;width:122px}
 #tools button{width:100%;padding:6px 4px}
 #follow[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -66,6 +63,11 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 #card{flex:none;padding:12px 16px;border-bottom:1px solid var(--line)}
 #card h2{font:700 22px/1.15 Georgia,serif;margin:2px 0 6px}
 #card .big{font:700 34px/1 Georgia,serif;color:#ff6b60;font-variant-numeric:tabular-nums}
+#card .stats{display:flex;gap:16px;margin:4px 0 8px}
+#card .stats>div{flex:1}
+#card .stats .big{font-size:40px}
+#card .stats .tot{color:#fff}
+#card .stats p{margin:3px 0 0;font-size:12px;line-height:1.3}
 #card .bars div{display:flex;align-items:center;gap:6px;font-size:12px;margin:2px 0}
 #card .bars i{display:block;height:8px;border-radius:2px}
 #card .bars span{flex:none;width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -84,8 +86,10 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 #about table.chk{border-collapse:collapse;font-size:13px;margin:4px 0 8px}
 #about table.chk td,#about table.chk th{border:1px solid var(--line);padding:3px 8px;text-align:left}
 /* Captions for key moments, low on the map. */
-#caption{flex:none;margin-top:auto;width:100%;box-sizing:border-box;background:rgba(15,17,20,.88);border:1px solid var(--line);border-radius:6px;padding:6px 10px;display:none}
-#caption p{margin:2px 0;font:600 13px/1.35 -apple-system,'Segoe UI',Arial,sans-serif;color:#fff}
+/* Captions for key moments: in the timeline's row, small. */
+#caption{flex:1;min-width:0;display:none;font:600 12px/1.3 -apple-system,'Segoe UI',Arial,sans-serif;color:#fff;max-height:2.7em;overflow:hidden}
+#caption p{margin:0;display:inline}
+#caption p+p:before{content:' · '}
 #caption a{font:11px sans-serif;color:#9cc7ff;white-space:nowrap}
 /* The opening card. */
 #intro{position:fixed;inset:0;z-index:2500;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px}
@@ -94,15 +98,19 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 #intro .big{font:700 46px/1 Georgia,serif;color:#ff6b60}
 #intro ul{padding-left:20px}
 #intro .go{font-size:17px;padding:8px 18px;background:#ffb703;color:#111;border:0;border-radius:6px;font-weight:700;cursor:pointer}
-/* Places reached so far, most executions first. */
-#places{flex:0 1 auto;min-height:0;width:180px;display:flex;flex-direction:column;background:rgba(15,17,20,.88);border:1px solid var(--line);border-radius:6px;font-size:12px}
-#places summary{padding:5px 10px;cursor:pointer;font-weight:700}
-#places ol{list-style:none;margin:0;padding:0 4px 4px;overflow:auto;min-height:0;flex:1}
-#places li button{display:flex;width:100%;justify-content:space-between;gap:6px;background:none;border:0;border-radius:4px;padding:2px 6px;color:inherit;font:inherit;text-align:left;cursor:pointer}
+/* Left panel: the places on top, the legend below; the bar between them moves. */
+body #side{display:flex;flex-direction:column;overflow:hidden}
+#side>.esj,#side>h1,#side>.sub{flex:none}
+#places{flex:none;height:var(--placesH,34%);min-height:60px;display:flex;flex-direction:column;font-size:12px}
+#places ol{list-style:none;margin:4px 0 0;padding:0;overflow:auto;flex:1;min-height:0;border:1px solid var(--line);border-radius:6px}
+#places li button{display:flex;width:100%;justify-content:space-between;gap:6px;background:none;border:0;border-radius:4px;padding:2px 8px;color:inherit;font:inherit;text-align:left;cursor:pointer}
 #places li button:hover,#places li button.on{background:rgba(255,255,255,.12)}
 #places li b{font-variant-numeric:tabular-nums}
 #places li.new button{color:#ffd166}
-@media (max-width:700px){ #places{width:150px} #lefty{top:6px;left:6px;bottom:6px} }
+#hsplit{flex:none;height:12px;margin:2px 0;cursor:row-resize;touch-action:none;background:linear-gradient(var(--line),var(--line)) center/40px 4px no-repeat}
+#hsplit:hover,#hsplit:focus-visible{background-color:rgba(255,255,255,.06)}
+#legendPane{flex:1;min-height:0;overflow:auto}
+
 /* Home countries of foreigners executed. */
 #homes{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .home{position:absolute;left:0;top:0;pointer-events:auto}
@@ -142,7 +150,7 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
   #sheet{display:block;flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain}
   #panel{position:static;height:190px;border:0}
   #right,#side{position:static;width:auto;border:0}
-  #clock{font-size:16px;padding:3px 9px}
+  #places{height:auto;max-height:200px} #hsplit{display:none} body #side{display:block}
   #tools{top:6px;right:6px;width:96px;gap:3px}
   #tools button{font-size:11px;padding:4px 2px}
   #nav{bottom:26px;right:6px;grid-template-columns:repeat(3,30px)}
@@ -165,11 +173,6 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
     <button type="button" data-nav="tiltup" title="Tilt toward the horizon" aria-label="Tilt up">&#8599;</button><span></span><button type="button" data-nav="tiltdown" title="Look straight down" aria-label="Tilt down">&#8601;</button>
   </div>
   <div id="note" role="status" hidden></div>
-  <div id="lefty">
-    <div id="clock" role="timer"></div>
-    <details id="places" open><summary>Places <span id="placesN"></span></summary><ol id="placeList"></ol></details>
-    <div id="caption" aria-live="polite"></div>
-  </div>
 </div>
 <div id="tip" hidden></div>
 <button id="grab" type="button" aria-label="Drag or tap to resize the map"><span></span></button>
@@ -179,11 +182,13 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
     <button id="play" type="button">&#9654; Play</button>
     <button id="restart" type="button" aria-label="Start again" title="Start again">&#8634;</button>
     <button id="step" type="button" title="Step by year or by month">By year</button>
+    <div id="caption" aria-live="polite"></div>
     <span class="lbl" id="chartKey"></span>
   </div>
   <canvas id="chart" aria-label="Executions by year. Click to go to a year."></canvas>
 </div>
 <div id="right">
+  <div id="clock" role="timer"></div>
   <div id="card" aria-live="polite"></div>
   <div id="feed" aria-live="polite"></div>
   <div id="details"><div class="hd"><span class="l">Details: point at the map</span><button id="detMin" type="button" aria-expanded="true">Hide</button></div><div id="detIn"><p class="lbl">Point at a circle, a dot or an arc to see more.</p></div></div>
@@ -192,11 +197,15 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
   <a class="esj" href="https://wilfredwaters.github.io/gis-for-equity/">&larr; Other ESJ Apps</a>
   <h1>Put to Death</h1>
   <p class="sub">Every execution Saudi Arabia announced, as its Interior Ministry told it, and the protests and appeals that tried to stop them. Content warning: executions.</p>
-  <div class="l">Color dots and chart by</div>
-  <select id="colorBy" aria-label="Color by"></select>
-  <div class="l">Map layers and filters</div>
-  <div id="key" class="lay"></div>
-  <p><button id="aboutBtn" type="button">About and sources</button></p>
+  <div id="places"><div class="l">Places, most executions first <span id="placesN"></span></div><ol id="placeList"></ol></div>
+  <div id="hsplit" role="separator" aria-orientation="horizontal" aria-label="Drag to share space between the places and the legend" tabindex="0"></div>
+  <div id="legendPane">
+    <div class="l">Color dots and chart by</div>
+    <select id="colorBy" aria-label="Color by"></select>
+    <div class="l">Map layers and filters</div>
+    <div id="key" class="lay"></div>
+    <p><button id="aboutBtn" type="button">About and sources</button></p>
+  </div>
 </div>
 </div>
 
@@ -216,7 +225,7 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
   <h2 id="aboutH">About this map</h2>
   <h3>What you are looking at</h3>
   <ul>
-    <li><b>Circles</b> sit where executions happened. A circle grows with every person executed there, from 2004 to the date on the clock. Its slices show the crimes the government named. Switch to <b>a dot per person</b> to see each one.</li>
+    <li><b>Circles</b> sit where executions happened. A circle grows with every person executed there, from 2004 to the date at the top right. The list at the top left ranks the places; point at one for its story. Its slices show the crimes the government named. Switch to <b>a dot per person</b> to see each one.</li>
     <li><b>White circles</b> outside Saudi Arabia are the home countries of foreigners executed, by the nationality the statement gives.</li>
     <li><b>Colored lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. Blue: the UN. Yellow: governments and the EU. Green: rights groups. Pink: crowds. The list is a start, not complete.</li>
     <li>The story moves <b>a year at a time</b>. Switch to <b>by month</b> for day-by-day detail.</li>
@@ -388,7 +397,7 @@ var names = viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProv
 names.alpha = 0.85;
 
 var VIEWS = {
-  kingdom:{lon:42.6, lat:23.4, km:2900, pitch:-80},   // west of center: the left-hand lists keep clear of the country
+  kingdom:{lon:44.5, lat:23.2, km:2600, pitch:-80},
   world:{lon:30, lat:22, km:16000, pitch:-90}};
 var follow = true;
 function setFollow(on){ follow = on; $('follow').setAttribute('aria-pressed', on); }
@@ -858,19 +867,22 @@ function chartTip(ev){
 function card(){
   var y = new Date(now).getUTCFullYear(), shown = people.filter(function(p){ return p.y === y && p.t <= now && passes(p); });
   var all = people.filter(function(p){ return p.t <= now && passes(p); }).length;
-  var h = '<div class="l">' + y + ', so far</div>';
+  var flt = filtered() ? ', as filtered' : '';
+  var total2 = y >= SLOW_FROM
+    ? '<div><div class="big tot">' + all.toLocaleString('en-US') + '</div><p>executed since 2004' + flt + '</p></div>'
+    : '<div><div class="big tot">–</div><p>Records of each person start in 2004</p></div>';
+  var h = '';
   if(!row[y]){
-    h += '<div class="big">' + (annual[y] != null ? annual[y] : '–') + '</div><p>' + (annual[y] != null ? 'executions recorded by Amnesty International' + (partial[y] ? ' (' + partial[y] + ')' : '') + '. The archive starts in 2004.' : 'No count.') + '</p>';
+    h += '<div class="stats"><div><div class="big">' + (annual[y] != null ? annual[y] : '–') + '</div><p>' + (annual[y] != null ? 'executed in ' + y + ', counted by Amnesty International' + (partial[y] ? ' (' + partial[y] + ')' : '') : 'no count for ' + y) + '</p></div>' + total2 + '</div>';
   } else {
     var counts = {};
     shown.forEach(function(p){ counts[p.v[colorBy]] = (counts[p.v[colorBy]] || 0) + 1; });
     var top = Object.keys(counts).sort(function(a, b){ return counts[b] - counts[a]; }).slice(0, 6), mx = Math.max.apply(null, top.map(function(k){ return counts[k]; }).concat(1));
-    h += '<div class="big">' + shown.length + '</div><p>people executed' + (ngo[y] ? '; rights groups count ' + ngo[y] + ' for the year' : '') + '.</p>';
+    h += '<div class="stats"><div><div class="big">' + shown.length + '</div><p>executed in ' + y + (now < Date.UTC(y, 11, 31) ? ' so far' : '') + flt + (ngo[y] ? '<br><span class="lbl">rights groups count ' + ngo[y] + '</span>' : '') + '</p></div>' + total2 + '</div>';
     h += '<div class="l">By ' + LABELS[colorBy].toLowerCase() + '</div><div class="bars">' + top.map(function(k){
       return '<div><span>' + esc(catName(colorBy, +k)) + '</span><i style="width:' + Math.round(counts[k] / mx * 120) + 'px;background:' + (k < MAX_COLORS ? PALETTE[k] : REST) + '"></i>' + counts[k] + '</div>';
     }).join('') + '</div>';
   }
-  h += '<p class="lbl">' + all.toLocaleString('en-US') + ' named in the records since 2004, as filtered.</p>';
   $('card').innerHTML = h;
 }
 
@@ -915,7 +927,6 @@ $('colorBy').onchange = function(){ colorBy = this.value; legend(); refresh(); }
 function refresh(){ paint(); paintHomes(); drawChart(); card(); feed(); caption(); placeList(); }
 // The places the story has reached, most executions first; a place new this year in gold.
 var listKey = '', pinned = null;
-if(matchMedia('(max-width:700px)').matches){ $('places').open = false; }   // folded on phones
 function placeList(){
   var by = {}, y = new Date(now).getUTCFullYear();
   people.forEach(function(p){
@@ -1053,8 +1064,7 @@ function seek(x){
   s = Math.max(0, Math.min(total, x));
   now = timeAt(s);
   var t = new Date(now);
-  var sofar = people.filter(function(p){ return p.t <= now; }).length;
-  $('clock').innerHTML = (byMonth ? MON : YEARF).format(t) + '<small>' + (t.getUTCFullYear() >= SLOW_FROM ? sofar.toLocaleString('en-US') + ' executions announced since 2004' : 'Amnesty International\'s yearly count') + '</small>';
+  $('clock').textContent = (byMonth ? MON : YEARF).format(t);
   // Arcs already passed are drawn whole, those to come not at all; the one on show draws itself.
   arcs.forEach(function(a){ if(!hold || hold.arc !== a){ a.f = now >= a.t && queue.indexOf(a) < 0 ? 1 : 0; } });
   refresh();
@@ -1160,7 +1170,7 @@ function nudge(what, k, instant){
 }
 // Arrow keys spin the globe; with Shift they turn and tilt; + and - zoom.
 document.addEventListener('keydown', function(ev){
-  if(ev.target.closest('input,select,textarea') || ev.metaKey || ev.ctrlKey || ev.altKey){ return; }
+  if(ev.target.closest('input,select,textarea,[role=separator]') || ev.metaKey || ev.ctrlKey || ev.altKey){ return; }
   var map = ev.shiftKey ? {ArrowLeft:'left', ArrowRight:'right', ArrowUp:'tiltup', ArrowDown:'tiltdown'} : {ArrowLeft:'west', ArrowRight:'east', ArrowUp:'up', ArrowDown:'down', '+':'in', '=':'in', '-':'out'};
   var what = map[ev.key];
   if(!what){ return; }
@@ -1211,6 +1221,18 @@ $('closeAbout').onclick = function(){ $('about').style.display = 'none'; };
 $('about').onclick = function(ev){ if(ev.target === this){ this.style.display = 'none'; } };
 
 dock.panel({id:'side', side:'left', width:280, bottom:'var(--panelH)'});
+// The bar between the places and the legend: drag, or arrow keys, to share the panel.
+(function(){
+  var bar = $('hsplit'), from = null, MIN_PX = 60, STEP_PX = 24;
+  function set(px){ var max = $('side').clientHeight - 160; $('side').style.setProperty('--placesH', Math.max(MIN_PX, Math.min(max, px)) + 'px'); }
+  bar.addEventListener('pointerdown', function(ev){ bar.setPointerCapture(ev.pointerId); from = {y:ev.clientY, h:$('places').offsetHeight}; });
+  bar.addEventListener('pointermove', function(ev){ if(from){ set(from.h + ev.clientY - from.y); } });
+  ['pointerup', 'pointercancel'].forEach(function(t){ bar.addEventListener(t, function(){ from = null; }); });
+  bar.addEventListener('keydown', function(ev){
+    var d = {ArrowDown:STEP_PX, ArrowUp:-STEP_PX}[ev.key];
+    if(d){ ev.preventDefault(); ev.stopPropagation(); set($('places').offsetHeight + d); }
+  });
+})();
 dock.panel({id:'right', side:'right', width:330, bottom:'var(--panelH)'});
 (function(){
   var g = $('grab'), from = null, moved = false;
