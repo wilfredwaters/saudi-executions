@@ -28,7 +28,11 @@ a{color:#8fc1ff}
 #row{display:flex;align-items:center;gap:8px}
 #row .lbl{font-size:12px;margin-left:auto}
 #chart{flex:1;min-height:0;width:100%;display:block;cursor:pointer;touch-action:none}
-#clock{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:5;padding:6px 16px;border-radius:6px;background:var(--panel);text-align:center;white-space:nowrap;pointer-events:none;font:700 24px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+/* Top left, one column: the date, the places, the caption; none covers another. */
+#lefty{position:absolute;top:10px;left:10px;bottom:30px;z-index:5;width:min(250px,40%);display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
+#lefty>*{pointer-events:auto}
+#clock{flex:none;padding:5px 12px;border-radius:6px;background:var(--panel);white-space:nowrap;pointer-events:none;font:700 20px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+#clock small{font-size:11px}
 #clock small{display:block;font:12px sans-serif;color:var(--muted)}
 #tools{position:absolute;top:10px;right:10px;z-index:5;display:grid;gap:5px;width:122px}
 #tools button{width:100%;padding:6px 4px}
@@ -80,9 +84,9 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 #about table.chk{border-collapse:collapse;font-size:13px;margin:4px 0 8px}
 #about table.chk td,#about table.chk th{border:1px solid var(--line);padding:3px 8px;text-align:left}
 /* Captions for key moments, low on the map. */
-#caption{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;width:min(620px,78%);box-sizing:border-box;background:rgba(15,17,20,.9);border:1px solid var(--line);border-radius:8px;padding:10px 16px;display:none;text-align:center}
-#caption p{margin:2px 0;font:600 16px/1.35 -apple-system,'Segoe UI',Arial,sans-serif;color:#fff}
-#caption a{font:12px sans-serif;color:#9cc7ff;white-space:nowrap}
+#caption{flex:none;margin-top:auto;width:100%;box-sizing:border-box;background:rgba(15,17,20,.88);border:1px solid var(--line);border-radius:6px;padding:6px 10px;display:none}
+#caption p{margin:2px 0;font:600 13px/1.35 -apple-system,'Segoe UI',Arial,sans-serif;color:#fff}
+#caption a{font:11px sans-serif;color:#9cc7ff;white-space:nowrap}
 /* The opening card. */
 #intro{position:fixed;inset:0;z-index:2500;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px}
 #intro .box{max-width:540px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px 26px;font-size:16px;line-height:1.45}
@@ -90,6 +94,15 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 #intro .big{font:700 46px/1 Georgia,serif;color:#ff6b60}
 #intro ul{padding-left:20px}
 #intro .go{font-size:17px;padding:8px 18px;background:#ffb703;color:#111;border:0;border-radius:6px;font-weight:700;cursor:pointer}
+/* Places reached so far, most executions first. */
+#places{flex:0 1 auto;min-height:0;width:180px;display:flex;flex-direction:column;background:rgba(15,17,20,.88);border:1px solid var(--line);border-radius:6px;font-size:12px}
+#places summary{padding:5px 10px;cursor:pointer;font-weight:700}
+#places ol{list-style:none;margin:0;padding:0 4px 4px;overflow:auto;min-height:0;flex:1}
+#places li button{display:flex;width:100%;justify-content:space-between;gap:6px;background:none;border:0;border-radius:4px;padding:2px 6px;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#places li button:hover,#places li button.on{background:rgba(255,255,255,.12)}
+#places li b{font-variant-numeric:tabular-nums}
+#places li.new button{color:#ffd166}
+@media (max-width:700px){ #places{width:150px} #lefty{top:6px;left:6px;bottom:6px} }
 /* Home countries of foreigners executed. */
 #homes{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .home{position:absolute;left:0;top:0;pointer-events:auto}
@@ -129,7 +142,7 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
   #sheet{display:block;flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain}
   #panel{position:static;height:190px;border:0}
   #right,#side{position:static;width:auto;border:0}
-  #clock{top:6px;font-size:16px;padding:3px 9px}
+  #clock{font-size:16px;padding:3px 9px}
   #tools{top:6px;right:6px;width:96px;gap:3px}
   #tools button{font-size:11px;padding:4px 2px}
   #nav{bottom:26px;right:6px;grid-template-columns:repeat(3,30px)}
@@ -141,7 +154,6 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 </head>
 <body>
 <div id="map">
-  <div id="clock" role="timer"></div>
   <div id="tools">
     <button id="follow" type="button" aria-pressed="true">Follow</button>
     <button id="me" type="button" title="Show my location">&#8982; My location</button>
@@ -153,7 +165,11 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
     <button type="button" data-nav="tiltup" title="Tilt toward the horizon" aria-label="Tilt up">&#8599;</button><span></span><button type="button" data-nav="tiltdown" title="Look straight down" aria-label="Tilt down">&#8601;</button>
   </div>
   <div id="note" role="status" hidden></div>
-  <div id="caption" aria-live="polite"></div>
+  <div id="lefty">
+    <div id="clock" role="timer"></div>
+    <details id="places" open><summary>Places <span id="placesN"></span></summary><ol id="placeList"></ol></details>
+    <div id="caption" aria-live="polite"></div>
+  </div>
 </div>
 <div id="tip" hidden></div>
 <button id="grab" type="button" aria-label="Drag or tap to resize the map"><span></span></button>
@@ -251,13 +267,16 @@ var SPREAD_M = 1600;                             // dots around one place sit th
 var MASS = 10;                                   // a day this big gets the crosshair
 var ARC_RISE = 0.18, STEPS = 96, FLY_S = 2.2;
 var ARC_PX = 7, HALO_PX = 2.5, ARROW_PX = 30;    // the arcs' line and arrowhead
-var LANE = 0.03;                                // arcs sharing a route sit this share of its length apart
+var LANE = 0.045;                               // arcs sharing a corridor sit this share of its length apart
+var LANE_MAX_M = 4.5e6;                         // long arcs' lanes no wider than a 4,500 km arc's
+var CORRIDOR_DEG = 14;                          // origins this close in bearing from Riyadh share a corridor
 var LABEL_WORDS = 3;                            // words per line in an origin label
 var FEED_N = 6;                                  // appeals listed in the right panel
 var PIE_MIN = 5, PIE_K = 2.3;                   // a pie's radius in px: PIE_MIN + PIE_K * sqrt(people), area grows with the count
 var STEP_S = 3;                                 // seconds a year takes at 1x when stepping by year
 var MOMENT_S = 4;                               // and this much more for each caption in it
 var MOMENT_DAYS = 75;                           // by month, a caption stays this long
+var NOWHERE = [19.6, 49.2];                     // records with no place: in the empty desert, labeled as such, clear of Riyadh
 var HOME_K = 1.6;                               // home-country circles: radius PIE_MIN + HOME_K * sqrt(people)
 var GLIDE_S = 3, DRAW_S = 3, STAY_S = 2;        // an appeal: turn to it, draw its arc, hold, turn back (real seconds)
 var MIN_KM = 3000, MAX_KM = 22000;              // camera range while showing an arc
@@ -369,7 +388,7 @@ var names = viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProv
 names.alpha = 0.85;
 
 var VIEWS = {
-  kingdom:{lon:44.5, lat:23.2, km:2600, pitch:-80},
+  kingdom:{lon:42.6, lat:23.4, km:2900, pitch:-80},   // west of center: the left-hand lists keep clear of the country
   world:{lon:30, lat:22, km:16000, pitch:-90}};
 var follow = true;
 function setFollow(on){ follow = on; $('follow').setAttribute('aria-pressed', on); }
@@ -387,7 +406,9 @@ people.forEach(function(p, i){
   var city = catName('city', p.v.city), region = catName('region', p.v.region);
   var at = D.places[city] || D.places[region];
   p.place = D.places[city] ? city : region;
-  if(!at){ p.place = 'Place not stated'; at = [23.6, 45.0]; }
+  // Dammam is where Eastern Province's region-only records sit: one circle, not two on top of each other.
+  if(D.places[city] && D.places[region] && D.places[city].join() === D.places[region].join()){ p.place = region; }
+  if(!at){ p.place = 'Place not stated'; at = NOWHERE; }
   // A sunflower spiral around the place: the k-th dot there sits sqrt(k) out.
   var k = placeCount[p.place] = (placeCount[p.place] || 0) + 1;
   var r = SPREAD_M * Math.sqrt(k), a = k * 2.39996;
@@ -433,7 +454,7 @@ function paintPies(){
   }
   Object.keys(pies).forEach(function(n){ if(!by[n]){ pies[n].el.style.display = 'none'; pies[n].g = null; } });
   Object.keys(by).forEach(function(n){
-    var at = D.places[n] || [23.6, 45.0], pie = pies[n];
+    var at = D.places[n] || NOWHERE, pie = pies[n];
     if(!pie){
       pie = pies[n] = {el:document.createElement('div'), at:C.Cartesian3.fromDegrees(at[1], at[0]), name:n};
       pie.el.className = 'pie';
@@ -441,6 +462,7 @@ function paintPies(){
       pie.el.onmouseenter = function(ev){ pieInfo(pie, ev); };
       pie.el.onmousemove = function(ev){ pieInfo(pie, ev); };
       pie.el.onmouseleave = function(){ $('tip').hidden = true; };
+      pie.el.onclick = function(){ pinPlace(n); };
       pieLayer.appendChild(pie.el);
     }
     var g = by[n], a = 0, stops = [];
@@ -552,12 +574,8 @@ scene.postRender.addEventListener(placeHomes);
 function pieInfo(pie, ev){
   var g = pie.g;
   if(!g){ return; }
-  var ks = Object.keys(g.k).sort(function(a, b){ return g.k[b] - g.k[a]; });
   tip('<b>' + esc(pie.name) + '</b>: ' + g.n.toLocaleString('en-US') + ' executed to ' + (byMonth ? MON : YEARF).format(new Date(now)), ev.clientX, ev.clientY);
-  if(detOn){
-    $('detIn').innerHTML = '<h3>' + esc(pie.name) + '</h3><p>' + g.n.toLocaleString('en-US') + ' people executed here to ' + (byMonth ? MON : YEARF).format(new Date(now)) + ', as filtered. By ' + LABELS[colorBy].toLowerCase() + ':</p><dl>'
-      + ks.map(function(k){ return '<dt><span class="dot" style="display:inline-block;background:' + (k < MAX_COLORS ? PALETTE[k] : REST) + '"></span> ' + esc(+k < MAX_COLORS ? catName(colorBy, +k) : 'Others') + '</dt><dd>' + g.k[k] + ' (' + Math.round(g.k[k] / g.n * 100) + '%)</dd>'; }).join('') + '</dl>';
-  }
+  if(detOn && !pinned){ $('detIn').innerHTML = placeHtml(pie.name); }
 }
 
 // --- Arcs: protests and appeals, to the Royal Court ----------------------------
@@ -567,11 +585,17 @@ var queue = [], hold = null, glide = null;      // appeals waiting, the one on s
 // Arcs from the same origin share a corridor: each bows out to its own side, so they
 // pile up side by side instead of on top of one another.
 var sameRoute = {};
+// Symbols drawn over everything must still hide behind the globe.
+var occNow = null;
+scene.preRender.addEventListener(function(){ occNow = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, viewer.camera.positionWC); });
+function seen(p){ return !occNow || occNow.isPointVisible(p); }
 var arcs = D.demands.map(function(d, i){
   var a = C.Cartographic.fromDegrees(+d.lon, +d.lat), b = C.Cartographic.fromDegrees(D.court.lon, D.court.lat);
   var g = new C.EllipsoidGeodesic(a, b), len = g.surfaceDistance, pts = [];
-  var route = (+d.lat).toFixed(1) + ',' + (+d.lon).toFixed(1), k = sameRoute[route] = (sameRoute[route] || 0) + 1;
-  var side = (k % 2 ? 1 : -1) * Math.floor(k / 2) * LANE * len;   // 0, +1, -1, +2, -2 ... lanes
+  var route = (+d.lat).toFixed(1) + ',' + (+d.lon).toFixed(1);
+  var bearing = C.Math.toDegrees(new C.EllipsoidGeodesic(b, a).startHeading), lane = Math.round(bearing / CORRIDOR_DEG);
+  var k = sameRoute[lane] = (sameRoute[lane] || 0) + 1;
+  var side = (k % 2 ? 1 : -1) * Math.floor(k / 2) * LANE * Math.min(len, LANE_MAX_M);   // 0, +1, -1, +2, -2 ... lanes
   for(var n = 0; n <= STEPS; n++){
     var f = n / STEPS, c = g.interpolateUsingFraction(f), lift = Math.sin(Math.PI * f);
     var p = C.Cartesian3.fromRadians(c.longitude, c.latitude, ARC_RISE * len * lift);    // rises with its own length
@@ -579,7 +603,7 @@ var arcs = D.demands.map(function(d, i){
       var c2 = g.interpolateUsingFraction(Math.min(1, f + 0.01)), c1 = g.interpolateUsingFraction(Math.max(0, f - 0.01));
       var dir = C.Cartesian3.subtract(C.Cartesian3.fromRadians(c2.longitude, c2.latitude), C.Cartesian3.fromRadians(c1.longitude, c1.latitude), new C.Cartesian3());
       var out = C.Cartesian3.normalize(C.Cartesian3.cross(C.Cartesian3.normalize(p, new C.Cartesian3()), dir, new C.Cartesian3()), new C.Cartesian3());
-      p = C.Cartesian3.add(p, C.Cartesian3.multiplyByScalar(out, side * lift, out), p);
+      p = C.Cartesian3.add(p, C.Cartesian3.multiplyByScalar(out, side * Math.sqrt(lift), out), p);   // opens fast: lanes part seen from above
     }
     pts.push(p);
   }
@@ -600,9 +624,10 @@ var arcs = D.demands.map(function(d, i){
         var n = drawn() - 1, w1 = C.SceneTransforms.worldToWindowCoordinates(scene, pts[n]), w0 = C.SceneTransforms.worldToWindowCoordinates(scene, pts[Math.max(0, n - 2)]);
         return w0 && w1 ? Math.atan2(-(w1.y - w0.y), w1.x - w0.x) : 0;
       }, false)},
-    show:new C.CallbackProperty(function(){ return arc.on() && arc.f > 0; }, false)}).demand = i;
-  viewer.entities.add({position:C.Cartesian3.fromDegrees(+d.lon, +d.lat, 100), point:{pixelSize:9, color:col, outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity},
-    show:new C.CallbackProperty(function(){ return arc.on(); }, false)}).demand = i;
+    show:new C.CallbackProperty(function(){ return arc.on() && arc.f > 0 && seen(pts[drawn() - 1]); }, false)}).demand = i;
+  var home = C.Cartesian3.fromDegrees(+d.lon, +d.lat, 100);
+  viewer.entities.add({position:home, point:{pixelSize:9, color:col, outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity},
+    show:new C.CallbackProperty(function(){ return arc.on() && seen(home); }, false)}).demand = i;
   return arc;
 });
 function arrowImage(hue){
@@ -627,7 +652,8 @@ arcs.forEach(function(a){
   el.style.color = a.hue;
   var w = a.d.who.split(/\s+/), lines = [];
   for(var n = 0; n < w.length; n += LABEL_WORDS){ lines.push(w.slice(n, n + LABEL_WORDS).join(' ')); }
-  el.innerHTML = lines.map(esc).join('<br>');
+  a.html = lines.map(esc).join('<br>');
+  el.innerHTML = a.html;
   el.style.display = 'none';
   labLayer.appendChild(el);
   a.lab = el;
@@ -640,7 +666,16 @@ function placeLabels(){
     (groups[a.route] = groups[a.route] || []).push(a);
   });
   Object.keys(groups).forEach(function(r){
-    var g = groups[r], at = C.Cartesian3.fromDegrees(+g[0].d.lon, +g[0].d.lat);
+    // One label per speaker: the newest, with how many times they spoke.
+    var bywho = {};
+    groups[r].forEach(function(a){ (bywho[a.d.who] = bywho[a.d.who] || []).push(a); });
+    var g = Object.keys(bywho).map(function(w){
+      var list = bywho[w], a = list[list.length - 1];
+      list.slice(0, -1).forEach(function(o){ o.lab.style.display = 'none'; });
+      if(a.times !== list.length){ a.times = list.length; a.lab.innerHTML = a.html + (list.length > 1 ? ' <b>×' + list.length + '</b>' : ''); a.size = null; }
+      return a;
+    });
+    var at = C.Cartesian3.fromDegrees(+g[0].d.lon, +g[0].d.lat);
     var w = occ.isPointVisible(at) ? C.SceneTransforms.worldToWindowCoordinates(scene, at) : null;
     if(!w){ g.forEach(function(a){ a.lab.style.display = 'none'; }); return; }
     // The stack's size: its labels, one under another, newest at the bottom.
@@ -658,7 +693,7 @@ function placeLabels(){
     spot = spot || [w.x + 12, w.y - bh / 2, w.x + 12 + bw, w.y + bh / 2];
     boxes.push(spot);
     var y = spot[1];
-    g.forEach(function(a){ a.lab.style.transform = 'translate(' + Math.round(spot[0]) + 'px,' + Math.round(y) + 'px)'; a.lab.classList.toggle('now', !!(hold && hold.arc === a)); y += a.size[1] + 3; });
+    g.forEach(function(a){ a.lab.style.transform = 'translate(' + Math.round(spot[0]) + 'px,' + Math.round(y) + 'px)'; a.lab.classList.toggle('now', !!(hold && bywho[hold.arc.d.who] && hold.arc.route === a.route && hold.arc.d.who === a.d.who)); y += a.size[1] + 3; });
   });
 }
 scene.postRender.addEventListener(placeLabels);
@@ -877,7 +912,67 @@ $('key').addEventListener('click', function(ev){
 });
 $('colorBy').innerHTML = GROUPS.map(function(f){ return '<option value="' + f + '">' + LABELS[f] + '</option>'; }).join('');
 $('colorBy').onchange = function(){ colorBy = this.value; legend(); refresh(); };
-function refresh(){ paint(); paintHomes(); drawChart(); card(); feed(); caption(); }
+function refresh(){ paint(); paintHomes(); drawChart(); card(); feed(); caption(); placeList(); }
+// The places the story has reached, most executions first; a place new this year in gold.
+var listKey = '', pinned = null;
+if(matchMedia('(max-width:700px)').matches){ $('places').open = false; }   // folded on phones
+function placeList(){
+  var by = {}, y = new Date(now).getUTCFullYear();
+  people.forEach(function(p){
+    if(p.t > now || !passes(p) || p.y < SLOW_FROM){ return; }
+    var g = by[p.place] = by[p.place] || {n:0, fresh:0};
+    g.n++;
+    if(byMonth ? now - p.t < NEW_DAYS * DAY_MS : p.y === y){ g.fresh++; }
+  });
+  var names = Object.keys(by).sort(function(a, b){ return by[b].n - by[a].n; });
+  var key = names.map(function(n){ return n + by[n].n + (by[n].fresh ? '*' : ''); }).join();
+  if(key === listKey){ return; }
+  listKey = key;
+  $('placesN').textContent = names.length ? '(' + names.length + ')' : '';
+  $('placeList').innerHTML = names.map(function(n){
+    return '<li' + (by[n].fresh ? ' class="new"' : '') + '><button type="button" data-place="' + esc(n) + '"' + (pinned === n ? ' class="on"' : '') + '><span>' + esc(n) + '</span><b>' + by[n].n.toLocaleString('en-US') + '</b></button></li>';
+  }).join('');
+}
+// What happened at one place, to the date on the clock.
+function placeHtml(name){
+  var ps = people.filter(function(p){ return p.place === name && p.t <= now && passes(p) && p.y >= SLOW_FROM; });
+  if(!ps.length){ return '<h3>' + esc(name) + '</h3><p>No executions recorded here yet.</p>'; }
+  function top(f, k){
+    var c = {};
+    ps.forEach(function(p){ c[p.v[f]] = (c[p.v[f]] || 0) + 1; });
+    return Object.keys(c).sort(function(a, b){ return c[b] - c[a]; }).slice(0, k).map(function(v){ return '<dt>' + esc(catName(f, +v)) + '</dt><dd>' + c[v] + '</dd>'; }).join('');
+  }
+  var days = {}, big = null, kids = ps.filter(function(p){ return p.kid; });
+  ps.forEach(function(p){ days[p.date] = (days[p.date] || 0) + 1; if(!big || days[p.date] > days[big]){ big = p.date; } });
+  var SAUDI = L.nationality.indexOf('Saudi'), NONE = L.nationality.indexOf('Not stated');
+  var foreign = ps.filter(function(p){ return p.v.nationality !== SAUDI && p.v.nationality !== NONE; }).length;
+  return '<h3>' + esc(name) + '</h3><p><b>' + ps.length.toLocaleString('en-US') + '</b> people executed here, ' + DAYF.format(ps[0].t) + ' to ' + DAYF.format(ps[ps.length - 1].t) + (filtered() ? ', as filtered' : '') + '.</p>'
+    + '<p>' + foreign + ' were foreigners.' + (days[big] > 1 ? ' The most in one day: ' + days[big] + ', on ' + DAYF.format(day(big)) + '.' : '') + '</p>'
+    + (kids.length ? '<p>' + kids.length + ' named by rights groups as children when accused.</p>' : '')
+    + '<p class="lbl">Crimes, as the government stated them</p><dl>' + top('offense', 6) + '</dl>'
+    + '<p class="lbl">Nationalities</p><dl>' + top('nationality', 6) + '</dl>';
+}
+$('placeList').addEventListener('mouseover', function(ev){
+  var b = ev.target.closest('[data-place]');
+  if(b && detOn && !pinned){ $('detIn').innerHTML = placeHtml(b.dataset.place); }
+});
+$('placeList').addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-place]');
+  if(!b){ return; }
+  pinPlace(b.dataset.place);
+});
+// A click pins a place: the story pauses, the camera goes there, its summary stays until Play.
+function pinPlace(n){
+  pinned = n; listKey = '';
+  setPlaying(false); setFollow(false);
+  var at = D.places[n] || NOWHERE;
+  fly({lon:at[1], lat:at[0], km:900, pitch:-75});
+  if(!detOn){ $('detMin').click(); }
+  $('detIn').innerHTML = placeHtml(n) + '<p><button type="button" id="unpin">&#9654; Back to story</button></p>';
+  $('unpin').onclick = function(){ unpin(); setFollow(true); setPlaying(true); };
+  placeList();
+}
+function unpin(){ if(pinned){ pinned = null; listKey = ''; placeList(); } }
 // The captions on show: this year's, or by month the last few weeks'.
 var capKey = '';
 function caption(){
@@ -925,13 +1020,13 @@ new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){
   if(hit.id && hit.id.person != null){
     var p = people[hit.id.person];
     tip(esc(p.place) + ', ' + DAYF.format(p.t), x, y);
-    if(detOn){ $('detIn').innerHTML = personHtml(p); }
+    if(detOn && !pinned){ $('detIn').innerHTML = personHtml(p); }
     return;
   }
   if(hit.id && hit.id.demand != null){
     var d = D.demands[hit.id.demand];
     tip(esc(d.who) + ' → Royal Court, ' + DAYF.format(day(d.date)), x, y);
-    if(detOn){ $('detIn').innerHTML = demandHtml(d); }
+    if(detOn && !pinned){ $('detIn').innerHTML = demandHtml(d); }
     return;
   }
   if(hit.id && hit.id.court){ tip('Royal Court, al-Yamamah Palace', x, y); return; }
@@ -942,7 +1037,7 @@ new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){
 
 var speed = dock.speed($('play'));
 function setPlaying(on){ playing = on; $('play').innerHTML = on ? '&#10074;&#10074; Pause' : '&#9654; Play'; if(on && follow && !hold){ glideTo(viewNow()); } }
-$('play').onclick = function(){ if(!playing && s >= total){ s = 0; } setPlaying(!playing); };
+$('play').onclick = function(){ if(!playing && s >= total){ s = 0; } if(!playing && pinned){ unpin(); setFollow(true); } setPlaying(!playing); };
 $('step').onclick = function(){
   byMonth = !byMonth;
   this.textContent = byMonth ? 'By month' : 'By year';
@@ -1044,7 +1139,7 @@ function middle(){
   var c = scene.canvas, ray = viewer.camera.getPickRay(new C.Cartesian2(c.clientWidth / 2, c.clientHeight / 2));
   return scene.globe.pick(ray, scene) || C.Cartesian3.fromRadians(viewer.camera.positionCartographic.longitude, viewer.camera.positionCartographic.latitude);
 }
-function nudge(what, k){
+function nudge(what, k, instant){
   k = k || 1;
   var cam = viewer.camera, mid = middle(), range = C.Cartesian3.distance(cam.positionWC, mid);
   var h = cam.heading, pitch = cam.pitch;
@@ -1061,8 +1156,17 @@ function nudge(what, k){
     mid = C.Cartesian3.fromRadians(cg.longitude + step * Math.sin(a) / Math.cos(cg.latitude), cg.latitude + step * Math.cos(a));
   }
   setFollow(false);
-  cam.flyToBoundingSphere(new C.BoundingSphere(mid, 0), {offset:new C.HeadingPitchRange(h, pitch, range), duration:k < 1 ? 0 : NAV_S});
+  cam.flyToBoundingSphere(new C.BoundingSphere(mid, 0), {offset:new C.HeadingPitchRange(h, pitch, range), duration:instant || k < 1 ? 0 : NAV_S});
 }
+// Arrow keys spin the globe; with Shift they turn and tilt; + and - zoom.
+document.addEventListener('keydown', function(ev){
+  if(ev.target.closest('input,select,textarea') || ev.metaKey || ev.ctrlKey || ev.altKey){ return; }
+  var map = ev.shiftKey ? {ArrowLeft:'left', ArrowRight:'right', ArrowUp:'tiltup', ArrowDown:'tiltdown'} : {ArrowLeft:'west', ArrowRight:'east', ArrowUp:'up', ArrowDown:'down', '+':'in', '=':'in', '-':'out'};
+  var what = map[ev.key];
+  if(!what){ return; }
+  ev.preventDefault();
+  nudge(what, ev.repeat ? 0.35 : 1, true);      // at once: quick presses add up instead of cutting each other short
+});
 var HOLD_WAIT_MS = 350, HOLD_EVERY_MS = 40, HOLD_K = 0.12, holdTimer = null;
 function letGo(){ clearTimeout(holdTimer); clearInterval(holdTimer); holdTimer = null; }
 $('nav').addEventListener('pointerdown', function(ev){

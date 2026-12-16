@@ -168,6 +168,7 @@ def clean(n):
     if not n:
         return n
     n = re.sub(r'\s*[\u0621-\u064a]+\s*الجن\S*سي[هة].*$|\s+يحمل\s.*$', '', n)
+    n = re.sub(r'^(?:المدعو|الجندي بمرور \S+)\s+', '', n)   # "المدعو X" (one named X), a job title
     return re.sub(r'\s+اليوم$', '', n).strip(' \u200f\u200e') or n
 
 
@@ -191,7 +192,13 @@ def actors(opening):
     # "على" (on) after the nationality, or before the deed; "علي" alone is also the name Ali.
     seg = opening[a:a + 1200]
     m = re.search(r'الجن\S*سي[هة]\s*[-–—)•،,]*\s*علي\s', seg) or re.search(r'\sعلي\s(?=(?:\S+\s){0,2}(?:ارتكاب|قتل|تهريب|ترويج|الاعتداء|اعتداء|خطف|اختطاف|سرق|سلب|اغتصاب|اطلاق|طعن|الانضمام|تمويل|حيازة|جلب|اقتحام|تكوين|السطو|استدراج|خنق|ضرب|حرق|دهس))', seg)
-    return people(seg[:m.end()] if m else re.split(r'\sعلي\s', seg)[0])
+    seg = seg[:m.end()] if m else re.split(r'\sعلي\s', seg)[0]
+    # No slash at all ("أقدم A, وB على"): the names start right after "أقدم".
+    if '/' not in seg and not re.search(r'الجاني|الجنا[هة]|بحق', seg):
+        bare = re.sub(r'\s+علي\s*$', '', re.sub(r'^اقدم(?:\s+كل من)?\s*:?\s*', '', seg))
+        if len(bare.split()) >= 2 and not re.match(r'علي[هة]|ما\s', bare):   # a name, not "عليه المتهمون ..."
+            seg = 'اقدم / ' + bare
+    return people(seg)
 
 
 ADDITION = re.compile(r'\s*/?\s*اضاف[هة]\s+(\S+).*$')       # "/ إضافة أولى": a statement's next part
