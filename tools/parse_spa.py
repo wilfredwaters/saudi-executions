@@ -107,11 +107,11 @@ def people(clause):
     # The names end where the date begins; older clauses with no date end at the
     # weekday, the place or the Ministry's closing words.
     # Inline numbering ("1- A 2- B") and brackets ("(A وB)") mark names, like slashes.
-    clause = re.sub(r'(?:^|\s)\d{1,2}\s*[-.)]\s+(?=[\u0621-\u064a])', ' / ', clause)
+    clause = re.sub(r'(?:^|\s)\d{1,2}\s*[-.)/]\s*(?=[\u0621-\u064a])', ' / ', clause)
     clause = re.sub(r'(الجاني\S*|الجنا[هة])\s*\(', r'\1 / ', clause).replace(')', ' ')
     head = re.split(r'\s(?:اليوم|يوم|وذلك|بتاريخ|الموافق|الاحد|الاثنين|الثلاثاء|الاربعاء|الخميس|الجمعه|السبت)(?=[\s،,])|\d|ووزار|\sبمنطق|\sبمحافظ|\sفي محافظ|\sبمدين|//', clause)[0]
     # The names start after "بالجاني(ين)", "بالجناة", "بحق" or "في الجاني": mark the first with a slash.
-    m = re.search(r'(?:الجاني\S*|الجنا[هة]|بحق)\s*:?', head)
+    m = re.search(r'(?:الجاني[^\s/]*|الجنا[هة]|بحق|بقتل)\s*:?', head)
     if not m and '/' not in head:
         return []
     head = head[m.end():] if m else head
@@ -125,9 +125,16 @@ def people(clause):
         if NAT_ONLY.match(name) or not name or 'المذكور' in name:   # "X / سعودي الجنسية /": the part is X's nationality
             name = ''
         # Two names joined by "و" with no slash: "A بن B وC بن D".
-        words = name.split()
-        cut = next((i for i in range(3, len(words) - 2) if words[i].startswith('و') and len(words) >= 6), None)
-        pending += [' '.join(words[:cut]), ' '.join(words[cut:])[1:].strip()] if cut else [name] if name else []
+        # Names joined by "و" with no slash: "A بن B وC بن D وE بن F".
+        words, found, start = name.split(), [], 0
+        for i in range(3, len(words) - 2):
+            if words[i].startswith('و') and i - start >= 3 and len(words) >= 6:
+                found.append(' '.join(words[start:i])); start = i
+        if found:
+            found.append(' '.join(words[start:]))
+            pending += [found[0]] + [f[1:].strip() if f.startswith('و') else f for f in found[1:]]
+        elif name:
+            pending.append(name)
         if nat:
             out += [(n, nat, fem) for n in pending]
             pending = []
@@ -149,6 +156,15 @@ def headcount(s):
     if m:
         return dict(COUNTS)[m.group(1)]
     return 2 if re.search(r'الجانيين|جانيين|الجانيتين|جانيتين|مهربين|اثنين من|بيانان|مواطنين اقدما|بالمذكورين اثنين', s) else 1
+
+
+def clean(n):
+    # Trim a name's tail: its nationality, "اليوم" (today), "يحمل جواز ..." (carrying a passport).
+    # Not "علي": it is also the name Ali.
+    if not n:
+        return n
+    n = re.sub(r'\s*[\u0621-\u064a]+\s*الجن\S*سي[هة].*$|\s+يحمل\s.*$', '', n)
+    return re.sub(r'\s+اليوم$', '', n).strip(' \u200f\u200e') or n
 
 
 def called(opening):
@@ -178,7 +194,7 @@ ADDITION = re.compile(r'\s*/?\s*اضاف[هة]\s+(\S+).*$')       # "/ إضاف�
 PART_ORDER = ['اولي', 'ثانيه', 'ثانية', 'ثالثه', 'ثالثة', 'رابعه', 'رابعة', 'خامسه', 'خامسة', 'سادسه', 'سادسة']
 NUMBERED = re.compile(r'(?:^|\s)(\d{1,3})\s*(?:[.\-)]|•)\s*([\u0621-\u064a][\u0621-\u064a ]{5,70}?)\s*(?:[.،,(\-]|(?=\s\d)|$)')
 NAT_ONLY = re.compile(r'^[\u0621-\u064a]+\s*الجن[\u0621-\u064a]{0,2}سي[هة]$')   # a nationality, not a name
-JUNK = re.compile(r'^(?:اليوم|الجاني|الجانيه|الجناه|الجانيين|كل من)\W*$|انتهي|(?:^|\s)(?:المنطق\S*|باب|كسر|الفاحش\S*|امراة|امرأة|ملابس\S*|تهديد|السلاح|يفعل|الغرف\S*|بتجريد|منزل\S*|سيارة|بالاعتداء|بقتل\S*|اطلاق)(?:\s|$)|تحذر|الجنسي[هة]$')   # parse debris, not names
+JUNK = re.compile(r'^(?:اليوم|الجاني|الجانيه|الجناه|الجانيين|كل من)\W*$|انتهي|(?:^|\s)(?:المنطق\S*|باب|كسر|الفاحش\S*|امراة|امرأة|ملابس\S*|تهديد|السلاح|يفعل|الغرف\S*|بتجريد|منزل\S*|سيارة|بالاعتداء|بقتل\S*|اطلاق|صدق|الحكم|الورث\S*|محكم\S*|القضاء|مطالبت\S*|القاصرين|المرا[هة]|اسمه|الحقيقي\S*|الامر|السامي|رقم|شقيقت\S*|وفق|مدين[هة]|بمدين[هة])(?:\s|$)|^(?:مقيم|الاول|المدع\S*)$|^\W*$|تحذر|الجنسي[هة]$')   # parse debris, not names
 DEATH = re.compile(r'القتل|الاعدام|بقتل|بقتله|بقتلهم|رجم|حد الحرابه|حد الحرابة|الحكم عليهم بالقتل')
 
 
@@ -311,15 +327,19 @@ def main():
         else:
             who = people(clause) or actors(opening) or called(opening) or [(None, None, None)]
 
-        # Crucifixion: "مع صلب الأخير منهما" (the last of the two named) or "وصلبه".
-        crucified = set()
-        for cm in re.finditer(r'[^.]{0,200}صلب[^.]{0,40}', text):
-            near = re.findall(r'/\s*([\u0621-\u064a ]{5,40}?)\s*(?:و\s*/|مع|$)', cm.group(0))
-            pick = near[-1:] if 'الاخير' in cm.group(0) else near
-            crucified |= {x.split()[0] + ' ' + x.split()[-1] for x in pick if x.split()}
-        whole = not crucified and re.search(r'وصلب|صلبه|صلبهم', clause)
+        # Crucifixion (the body displayed after execution), from the sentence's own words:
+        # "القتل والصلب", "بقتله وصلبه", "بصلبهما", "ثم صلبه". Not the Quran verse ("يصلبوا")
+        # or a surname ("الصلبي"). "مع صلب الأخير منهما": only the last of the two named.
+        crucified, whole = set(), False
+        for cm in re.finditer(r'[^.]{0,300}(?:القتل والصلب|وصلبه|وصلبهما|وصلبهم|بصلبه|بصلبهما|بصلبهم|ثم صلبه|صلبه بعد|قتل وصلب|مع صلب)[^.]{0,40}', text):
+            if 'مع صلب' in cm.group(0) and 'الاخير' in cm.group(0):
+                near = re.findall(r'/\s*([\u0621-\u064a ]{5,60}?)(?=\s*(?:و\s*/|مع|$))', cm.group(0))
+                crucified |= {x.split()[0] + ' ' + x.split()[-1] for x in near[-1:] if x.split()}
+            else:
+                whole = True
+        whole = whole and not crucified
         # Two statements in one item ("بيانان"): each has its own closing clause.
-        ends = [m.start() for m in re.finditer(r'تم تنفيذ|ونفذ حكم|تم انفاذ', text)]
+        ends = [m.start() for m in re.finditer(r'(?:تم تنفيذ|ونفذ)\s+(?:حكم\s+)?(?:القتل|القصاص)', text)]
         if len(ends) >= 2 and not names:
             both, seen_n = [], set()
             for e in ends:
@@ -328,6 +348,8 @@ def main():
                         seen_n.add(w[0]); both.append(w)
             if len(both) > len([w for w in who if w[0]]):
                 who = both
+        # A name runs to its nationality at most: "X فلبينيي الجنسية علي" is X.
+        who = [(clean(n), a, b) for n, a, b in who]
         # Drop debris; a statement with no clean name still counts one person.
         who = [w for w in who if not (w[0] and (JUNK.search(w[0]) or len(w[0].split()) > 12))] or [(None, who[0][1] if who else None, who[0][2] if who else None)]
         # The statement's own headcount ("بالجانيين", "ثلاثة جناة") wins when fewer names were read:
@@ -343,13 +365,14 @@ def main():
             at = text.find(' '.join(name.split()[:2]))
             return (name,) + (nation(text[at:at + len(name) + 40]) if at >= 0 else (nat, fem))
         who = [fill(*w) for w in who]
+        who = [(None if w[0] and JUNK.search(w[0]) else w[0], w[1], w[2]) for w in who]   # debris left: a person, unnamed
         for name, nat, fem in who:
             # The same person announced twice (a re-issued statement) counts once.
             if name and (date, name) in seen:
                 continue
             seen.add((date, name))
             key = name.split()[0] + ' ' + name.split()[-1] if name and name.split() else ''
-            method = 'Crucifixion after beheading' if whole or key in crucified else 'Not stated'
+            method = 'Crucified after execution, as sentenced' if whole or key in crucified else 'Not stated'
             rows.append({'date': date, 'region': region, 'city': city, 'nationality': nat or '', 'sex': 'female' if fem else 'male' if fem is not None else '',
                          'basis': basis, 'offense': offense, 'method': method, 'name_ar': name or '', 'statement': it['uuid'], 'link': LINK + it['uuid']})
     rows.sort(key=lambda r: r['date'])
