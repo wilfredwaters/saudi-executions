@@ -103,12 +103,18 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 /* Left panel: the places on top, the legend below; the bar between them moves. */
 body #side{display:flex;flex-direction:column;overflow:hidden}
 #side>.esj,#side>h1,#side>.sub{flex:none}
-#places{flex:none;height:var(--placesH,34%);min-height:60px;display:flex;flex-direction:column;font-size:12px}
+#places{flex:none;height:var(--placesH,45%);min-height:60px;display:flex;flex-direction:column;font-size:12px}
 #places ol{list-style:none;margin:4px 0 0;padding:0;overflow:auto;flex:1;min-height:0;border:1px solid var(--line);border-radius:6px}
 #places li button{display:flex;width:100%;justify-content:space-between;gap:6px;background:none;border:0;border-radius:4px;padding:2px 8px;color:inherit;font:inherit;text-align:left;cursor:pointer}
 #places li button:hover,#places li button.on{background:rgba(255,255,255,.12)}
 #places li b{font-variant-numeric:tabular-nums}
-#places li.new button{color:#ffd166}
+#places li.new button>span:first-child{font-weight:700}
+#places li.new button>span:first-child:before{content:'';display:inline-block;width:6px;height:6px;margin:0 5px 1px 0;border-radius:50%;background:#ff6b60}
+#places li b.ex{color:#ff6b60}
+#places li.sec{padding:6px 8px 2px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0;background:var(--bg)}
+#places .chips{display:flex;align-items:center;gap:3px;flex:none}
+#places .chips i{display:inline-block;width:8px;height:8px;border-radius:2px}
+#detIn .say{border-left:3px solid;padding:2px 0 2px 8px;margin:6px 0;font-size:12px}
 #hsplit{flex:none;height:12px;margin:2px 0;cursor:row-resize;touch-action:none;background:linear-gradient(var(--line),var(--line)) center/40px 4px no-repeat}
 #hsplit:hover,#hsplit:focus-visible{background-color:rgba(255,255,255,.06)}
 #legendPane{flex:1;min-height:0;overflow:auto}
@@ -199,7 +205,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
   <a class="esj" href="https://wilfredwaters.github.io/gis-for-equity/">&larr; Other ESJ Apps</a>
   <h1>Put to Death</h1>
   <p class="sub">Every execution Saudi Arabia announced, as its Interior Ministry told it, and the protests and appeals that tried to stop them. Content warning: executions.</p>
-  <div id="places"><div class="l">Places, most executions first <span id="placesN"></span></div><ol id="placeList"></ol></div>
+  <div id="places"><div class="l">Places <span id="placesN"></span> <span class="lbl" style="text-transform:none;letter-spacing:0">· red dot: this year</span></div><ol id="placeList"></ol></div>
   <div id="hsplit" role="separator" aria-orientation="horizontal" aria-label="Drag to share space between the places and the legend" tabindex="0"></div>
   <div id="legendPane">
     <div class="l">Color dots and chart by</div>
@@ -978,15 +984,39 @@ function placeList(){
     if(byMonth ? now - p.t < NEW_DAYS * DAY_MS : p.y === y){ g.fresh++; }
   });
   var names = Object.keys(by).sort(function(a, b){ return by[b].n - by[a].n; });
-  var key = names.map(function(n){ return n + by[n].n + (by[n].fresh ? '*' : ''); }).join();
+  // Where protests and appeals came from, so far, by who spoke.
+  var from = {};
+  arcs.forEach(function(a){
+    if(!a.on() || a.f <= 0 && !showing(a)){ return; }
+    var o = from[a.d.place] = from[a.d.place] || {n:0, k:{}, fresh:0};
+    o.n++; o.k[a.d.kind] = (o.k[a.d.kind] || 0) + 1;
+    if(byMonth ? now - a.t < NEW_DAYS * DAY_MS : +a.d.date.slice(0, 4) === y){ o.fresh++; }
+  });
+  var origins = Object.keys(from).sort(function(a, b){ return from[b].n - from[a].n || (a < b ? -1 : 1); });
+  var key = names.map(function(n){ return n + by[n].n + (by[n].fresh ? '*' : ''); }).join() + '|' + origins.map(function(n){ return n + from[n].n + (from[n].fresh ? '*' : ''); }).join() + pinned;
   if(key === listKey){ return; }
   listKey = key;
-  $('placesN').textContent = names.length ? '(' + names.length + ')' : '';
-  $('placeList').innerHTML = names.length ? '' : '<li class="lbl" style="padding:6px 8px">Places are named from 2004, when the government\'s online records start.</li>';
-  if(!names.length){ return; }
-  $('placeList').innerHTML = names.map(function(n){
-    return '<li' + (by[n].fresh ? ' class="new"' : '') + '><button type="button" data-place="' + esc(n) + '"' + (pinned === n ? ' class="on"' : '') + '><span>' + esc(n) + '</span><b>' + by[n].n.toLocaleString('en-US') + '</b></button></li>';
-  }).join('');
+  $('placesN').textContent = names.length + origins.length ? '(' + (names.length + origins.length) + ')' : '';
+  var h = '<li class="sec">Executions, by place in Saudi Arabia</li>';
+  h += names.length ? names.map(function(n){
+    return '<li' + (by[n].fresh ? ' class="new"' : '') + '><button type="button" data-place="' + esc(n) + '"' + (pinned === n ? ' class="on"' : '') + '><span>' + esc(n) + '</span><b class="ex">' + by[n].n.toLocaleString('en-US') + '</b></button></li>';
+  }).join('') : '<li class="lbl" style="padding:4px 8px">Named from 2004, when the government\'s online records start.</li>';
+  h += '<li class="sec">Protests and appeals, sent from</li>';
+  h += origins.length ? origins.map(function(n){
+    var o = from[n], main = Object.keys(o.k).sort(function(a, b){ return o.k[b] - o.k[a]; })[0];
+    var chips = Object.keys(KIND).filter(function(k){ return o.k[k]; }).map(function(k){ return '<i style="background:' + KIND[k][1] + '" title="' + esc(KIND[k][0]) + ': ' + o.k[k] + '"></i>'; }).join('');
+    return '<li' + (o.fresh ? ' class="new"' : '') + '><button type="button" data-origin="' + esc(n) + '"' + (pinned === 'o:' + n ? ' class="on"' : '') + '><span style="color:' + KIND[main][1] + '">' + esc(n) + '</span><span class="chips">' + chips + '<b>' + o.n + '</b></span></button></li>';
+  }).join('') : '<li class="lbl" style="padding:4px 8px">None yet. They appear as the story reaches them.</li>';
+  $('placeList').innerHTML = h;
+}
+// Everything sent from one place, to the date on the clock, newest first.
+function originHtml(name){
+  var list = arcs.filter(function(a){ return a.d.place === name && a.on() && (a.f > 0 || showing(a)); }).reverse();
+  if(!list.length){ return '<h3>' + esc(name) + '</h3><p>Nothing sent from here yet.</p>'; }
+  return '<h3>' + esc(name) + '</h3><p><b>' + list.length + '</b> protest' + (list.length > 1 ? 's and appeals' : ' or appeal') + ' sent from here to the Saudi government, ' + DAYF.format(list[list.length - 1].t) + ' to ' + DAYF.format(list[0].t) + '.</p>'
+    + list.map(function(a){
+      return '<div class="say" style="border-color:' + a.hue + '"><b style="color:' + a.hue + '">' + esc(a.d.who) + '</b> <span class="lbl">' + DAYF.format(a.t) + ' · ' + esc((KIND[a.d.kind] || KIND.ngo)[0]) + '</span><br>' + esc(a.d.about) + ' <a href="' + esc(a.d.url) + '" target="_blank" rel="noopener">Source</a></div>';
+    }).join('');
 }
 // What happened at one place, to the date on the clock.
 function placeHtml(name){
@@ -1008,14 +1038,27 @@ function placeHtml(name){
     + '<p class="lbl">Nationalities</p><dl>' + top('nationality', 6) + '</dl>';
 }
 $('placeList').addEventListener('mouseover', function(ev){
-  var b = ev.target.closest('[data-place]');
-  if(b && detOn && !pinned){ $('detIn').innerHTML = placeHtml(b.dataset.place); }
+  var b = ev.target.closest('[data-place],[data-origin]');
+  if(b && detOn && !pinned){ $('detIn').innerHTML = b.dataset.origin ? originHtml(b.dataset.origin) : placeHtml(b.dataset.place); }
 });
 $('placeList').addEventListener('click', function(ev){
-  var b = ev.target.closest('[data-place]');
+  var b = ev.target.closest('[data-place],[data-origin]');
   if(!b){ return; }
+  if(b.dataset.origin){ pinOrigin(b.dataset.origin); return; }
   pinPlace(b.dataset.place);
 });
+// A click on a place protests came from: the camera takes in it and Riyadh; its list stays until Play.
+function pinOrigin(n){
+  var a = arcs.filter(function(o){ return o.d.place === n; })[0];
+  if(!a){ return; }
+  pinned = 'o:' + n; listKey = '';
+  setPlaying(false); setFollow(false);
+  fly(arcView(a));
+  if(!detOn){ $('detMin').click(); }
+  $('detIn').innerHTML = originHtml(n) + '<p><button type="button" id="unpin">&#9654; Back to story</button></p>';
+  $('unpin').onclick = function(){ unpin(); setFollow(true); setPlaying(true); };
+  placeList();
+}
 // A click pins a place: the story pauses, the camera goes there, its summary stays until Play.
 function pinPlace(n){
   pinned = n; listKey = '';
@@ -1139,7 +1182,7 @@ function stepHold(t){
     var a = queue.shift(), all = [a].concat(queue.filter(function(o){ return o.d.date === a.d.date; }));
     queue = queue.filter(function(o){ return all.indexOf(o) < 0; });
     hold = {arc:a, arcs:all, phase:'out', from:t};
-    feed(); card(); drawChart();
+    feed(); card(); drawChart(); placeList();
     $('clock').innerHTML = DAYF.format(new Date(a.t)) + '<small>' + (all.length > 1 ? all.length + ' protests and appeals this day' : esc((KIND[a.d.kind] || KIND.ngo)[0]) + ': ' + esc(a.d.who)) + '</small>';
     if(follow){ glideTo(groupView(all)); }
   }
