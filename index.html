@@ -235,7 +235,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
   <ul>
     <li><b>Circles</b> sit where executions happened. A circle grows with every person executed there, from 2004 to the date at the top right. The list at the top left ranks the places; point at one for its story. Its slices show the crimes the government named. Switch to <b>a dot per person</b> to see each one.</li>
     <li><b>White circles</b> outside Saudi Arabia are the home countries of foreigners executed, by the nationality the statement gives.</li>
-    <li><b>Colored lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. Blue: the UN. Yellow: governments and the EU. Green: rights groups. Purple: political parties and religious bodies. Pink: crowds. Everything said on the same day is shown at once. The list is a start, not complete; each entry links to its source.</li>
+    <li><b>Colored lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. Blue: the UN. Yellow: governments and the EU. Green: rights groups. Purple: political parties and religious bodies. Pink: crowds. Playing by year, everything said in a year is shown at once; by month, everything said on a day. The list is a start, not complete; each entry links to its source.</li>
     <li>The <b>chart</b> counts each year: protests and appeals rise above the line, executions hang below it.</li>
     <li>The story moves <b>a year at a time</b>. Switch to <b>by month</b> for day-by-day detail.</li>
   </ul>
@@ -1178,12 +1178,13 @@ scene.preRender.addEventListener(function(){
 
 function stepHold(t){
   if(!hold){
-    // Everyone who spoke on the same day is shown together, in one view.
-    var a = queue.shift(), all = [a].concat(queue.filter(function(o){ return o.d.date === a.d.date; }));
+    // By year, everyone who spoke that year is shown at once; by month, those of one day.
+    var a = queue.shift(), span = byMonth ? 10 : 4;
+    var all = [a].concat(queue.filter(function(o){ return o.d.date.slice(0, span) === a.d.date.slice(0, span); }));
     queue = queue.filter(function(o){ return all.indexOf(o) < 0; });
     hold = {arc:a, arcs:all, phase:'out', from:t};
     feed(); card(); drawChart(); placeList();
-    $('clock').innerHTML = DAYF.format(new Date(a.t)) + '<small>' + (all.length > 1 ? all.length + ' protests and appeals this day' : esc((KIND[a.d.kind] || KIND.ngo)[0]) + ': ' + esc(a.d.who)) + '</small>';
+    $('clock').innerHTML = (byMonth ? DAYF.format(new Date(a.t)) : a.d.date.slice(0, 4)) + '<small>' + (all.length > 1 ? all.length + ' protests and appeals ' + (byMonth ? 'this day' : 'in ' + a.d.date.slice(0, 4)) : esc((KIND[a.d.kind] || KIND.ngo)[0]) + ': ' + esc(a.d.who)) + '</small>';
     if(follow){ glideTo(groupView(all)); }
   }
   feed();
@@ -1204,10 +1205,17 @@ function showing(a){ return !!hold && hold.arcs.indexOf(a) >= 0; }
 // A view taking in every arc of the day: one arc's own view, or the widest.
 function groupView(list){
   if(list.length === 1){ return arcView(list[0]); }
-  var far = list.reduce(function(m, a){ return a.len > m.len ? a : m; });
-  var v = arcView(far);
-  v.km = Math.min(MAX_KM, v.km * 1.25);
-  return v;
+  // Centered on the middle of all their arcs, out far enough for the farthest.
+  var sum = new C.Cartesian3();
+  list.forEach(function(a){ C.Cartesian3.add(sum, C.Cartographic.toCartesian(a.mid), sum); });
+  var c = C.Cartographic.fromCartesian(C.Cartesian3.normalize(sum, sum), C.Ellipsoid.UNIT_SPHERE);
+  var reach = 0;
+  list.forEach(function(a){
+    [C.Cartographic.fromDegrees(+a.d.lon, +a.d.lat), C.Cartographic.fromDegrees(D.court.lon, D.court.lat)].forEach(function(e){
+      reach = Math.max(reach, new C.EllipsoidGeodesic(c, e).surfaceDistance);
+    });
+  });
+  return {lon:C.Math.toDegrees(c.longitude), lat:C.Math.toDegrees(c.latitude), km:Math.max(MIN_KM, Math.min(MAX_KM, reach / 1000 * 2.4 + 1500)), pitch:-90};
 }
 function arcView(a){
   // Centered between the two ends, far enough out to see both.
