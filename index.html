@@ -632,11 +632,12 @@ var arcs = D.demands.map(function(d, i){
       rotation:new C.CallbackProperty(function(){
         var n = drawn() - 1, w1 = C.SceneTransforms.worldToWindowCoordinates(scene, pts[n]), w0 = C.SceneTransforms.worldToWindowCoordinates(scene, pts[Math.max(0, n - 2)]);
         return w0 && w1 ? Math.atan2(-(w1.y - w0.y), w1.x - w0.x) : 0;
-      }, false)},
-    show:new C.CallbackProperty(function(){ return arc.on() && arc.f > 0 && seen(pts[drawn() - 1]); }, false)}).demand = i;
+      }, false),
+      // On the billboard, not the entity: an entity's show takes no callback, so it was always on.
+      show:new C.CallbackProperty(function(){ return arc.on() && arc.f > 0 && seen(pts[drawn() - 1]); }, false)}}).demand = i;
   var home = C.Cartesian3.fromDegrees(+d.lon, +d.lat, 100);
-  viewer.entities.add({position:home, point:{pixelSize:9, color:col, outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity},
-    show:new C.CallbackProperty(function(){ return arc.on() && seen(home); }, false)}).demand = i;
+  viewer.entities.add({position:home, point:{pixelSize:9, color:col, outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity,
+    show:new C.CallbackProperty(function(){ return arc.on() && seen(home); }, false)}}).demand = i;
   return arc;
 });
 function arrowImage(hue){
@@ -940,6 +941,8 @@ function placeList(){
   if(key === listKey){ return; }
   listKey = key;
   $('placesN').textContent = names.length ? '(' + names.length + ')' : '';
+  $('placeList').innerHTML = names.length ? '' : '<li class="lbl" style="padding:6px 8px">Places are named from 2004, when the government\'s online records start.</li>';
+  if(!names.length){ return; }
   $('placeList').innerHTML = names.map(function(n){
     return '<li' + (by[n].fresh ? ' class="new"' : '') + '><button type="button" data-place="' + esc(n) + '"' + (pinned === n ? ' class="on"' : '') + '><span>' + esc(n) + '</span><b>' + by[n].n.toLocaleString('en-US') + '</b></button></li>';
   }).join('');
