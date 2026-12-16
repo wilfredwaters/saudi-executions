@@ -1362,7 +1362,8 @@ function groupView(list){
   // Centered on the middle of all their arcs, out far enough for the farthest.
   var sum = new C.Cartesian3();
   list.forEach(function(a){ C.Cartesian3.add(sum, C.Cartographic.toCartesian(a.mid), sum); });
-  var c = C.Cartographic.fromCartesian(C.Cartesian3.normalize(sum, sum), C.Ellipsoid.UNIT_SPHERE);
+  // Mean direction, put back near the surface: geodetic latitude, not geocentric (0.2° off at 45°).
+  var c = C.Cartographic.fromCartesian(C.Cartesian3.multiplyByScalar(C.Cartesian3.normalize(sum, sum), 6371000, sum));
   var reach = 0;
   list.forEach(function(a){
     [C.Cartographic.fromDegrees(+a.d.lon, +a.d.lat), C.Cartographic.fromDegrees(D.court.lon, D.court.lat)].forEach(function(e){
