@@ -106,7 +106,10 @@ def people(clause):
     # nationality; a plural nationality after the last name covers them all.
     # The names end where the date begins; older clauses with no date end at the
     # weekday, the place or the Ministry's closing words.
-    head = re.split(r'\s(?:اليوم|يوم|وذلك|بتاريخ|الموافق|الاحد|الاثنين|الثلاثاء|الاربعاء|الخميس|الجمعه|السبت)\s|\d|ووزار|\sبمنطق|\sبمحافظ|\sفي محافظ|\sبمدين|//', clause)[0]
+    # Inline numbering ("1- A 2- B") and brackets ("(A وB)") mark names, like slashes.
+    clause = re.sub(r'(?:^|\s)\d{1,2}\s*[-.)]\s+(?=[\u0621-\u064a])', ' / ', clause)
+    clause = re.sub(r'(الجاني\S*|الجنا[هة])\s*\(', r'\1 / ', clause).replace(')', ' ')
+    head = re.split(r'\s(?:اليوم|يوم|وذلك|بتاريخ|الموافق|الاحد|الاثنين|الثلاثاء|الاربعاء|الخميس|الجمعه|السبت)(?=[\s،,])|\d|ووزار|\sبمنطق|\sبمحافظ|\sفي محافظ|\sبمدين|//', clause)[0]
     # The names start after "بالجاني(ين)", "بالجناة", "بحق" or "في الجاني": mark the first with a slash.
     m = re.search(r'(?:الجاني\S*|الجنا[هة]|بحق)\s*:?', head)
     if not m and '/' not in head:
@@ -114,7 +117,7 @@ def people(clause):
     head = head[m.end():] if m else head
     if m and not head.strip().startswith('/'):
         head = '/ ' + head
-    parts = [p for p in re.split(r'\s*(?:،|,)?\s*و\s*/|\s*/\s*|\s*[،,]\s*و(?=[\u0621-\u064a])', head)[1:] if p.strip()]
+    parts = [p for p in re.split(r'\s*(?:،|,)?\s*و\s*/|\s*/\s*|\s*[،,]\s*و(?=[\u0621-\u064a])|\s*[،,]\s*(?=[\u0621-\u064a]+\s+[\u0621-\u064a]+\s+[\u0621-\u064a]+)', head)[1:] if p.strip()]
     out, pending = [], []
     for p in parts:
         nat, fem = nation(p)
@@ -133,6 +136,21 @@ def people(clause):
     return out
 
 
+COUNTS = [('ثلاث', 3), ('اربع', 4), ('خمس', 5), ('ست', 6), ('سبع', 7), ('ثماني', 8), ('ثمان', 8), ('تسع', 9), ('عشر', 10)]
+
+
+def headcount(s):
+    # The number of people a statement says it concerns: a dual ("الجانيين") is two,
+    # "ثلاثة جناة" three, "(5) من الجناة" five. 1 when it says nothing.
+    m = re.search(r'(\d{1,3})\s*\)?\s*(?:من\s+)?(?:الجنا[هة]|جنا[هة]|مدانين|مواطنين)', s)
+    if m:
+        return int(m.group(1))
+    m = re.search(r'(ثلاث|اربع|خمس|ست|سبع|ثماني|ثمان|تسع|عشر)[هة]?\s+(?:من\s+)?(?:الجنا[هة]|جنا[هة]|مدانين)', s)
+    if m:
+        return dict(COUNTS)[m.group(1)]
+    return 2 if re.search(r'الجانيين|جانيين|الجانيتين|جانيتين|مهربين|اثنين من|بيانان|مواطنين اقدما|بالمذكورين اثنين', s) else 1
+
+
 def called(opening):
     # Terrorism statements name the person once, early: "المدعو/ X" ("the one called X").
     m = re.search(r'المدعو\s*/?\s*([\u0621-\u064a][\u0621-\u064a ]{5,70}?)\s*(?:[-–—(،,.]|$)', opening)
@@ -145,17 +163,22 @@ def called(opening):
 def actors(opening):
     # The people in "أقدم / A (x الجنسية) و/ B ... على ...": the clause before
     # "على" (on), so victims named after it are left out.
-    a = opening.find('اقدم')
+    # The "أقدم" that names people ("أقدم كل من / X"), not the one in the summary line.
+    m = re.search(r'اقدم(?:\s+كل من)?\s*:?\s*/', opening)
+    a = m.start() if m else opening.find('اقدم')
     if a < 0:
         return []
-    return people(re.split(r'\sعلي\s', opening[a:a + 1200])[0])
+    # "على" (on) after the nationality, or before the deed; "علي" alone is also the name Ali.
+    seg = opening[a:a + 1200]
+    m = re.search(r'الجن\S*سي[هة]\s*[-–—)•،,]*\s*علي\s', seg) or re.search(r'\sعلي\s(?=(?:\S+\s){0,2}(?:ارتكاب|قتل|تهريب|ترويج|الاعتداء|اعتداء|خطف|اختطاف|سرق|سلب|اغتصاب|اطلاق|طعن|الانضمام|تمويل|حيازة|جلب|اقتحام|تكوين|السطو|استدراج|خنق|ضرب|حرق|دهس))', seg)
+    return people(seg[:m.end()] if m else re.split(r'\sعلي\s', seg)[0])
 
 
 ADDITION = re.compile(r'\s*/?\s*اضاف[هة]\s+(\S+).*$')       # "/ إضافة أولى": a statement's next part
 PART_ORDER = ['اولي', 'ثانيه', 'ثانية', 'ثالثه', 'ثالثة', 'رابعه', 'رابعة', 'خامسه', 'خامسة', 'سادسه', 'سادسة']
 NUMBERED = re.compile(r'(?:^|\s)(\d{1,3})\s*(?:[.\-)]|•)\s*([\u0621-\u064a][\u0621-\u064a ]{5,70}?)\s*(?:[.،,(\-]|(?=\s\d)|$)')
 NAT_ONLY = re.compile(r'^[\u0621-\u064a]+\s*الجن[\u0621-\u064a]{0,2}سي[هة]$')   # a nationality, not a name
-JUNK = re.compile(r'^(?:الجاني|الجانيه|الجناه|الجانيين|كل من)\W*$|انتهي|تحذر|الجنسي[هة]$')   # parse debris, not names
+JUNK = re.compile(r'^(?:اليوم|الجاني|الجانيه|الجناه|الجانيين|كل من)\W*$|انتهي|(?:^|\s)(?:المنطق\S*|باب|كسر|الفاحش\S*|امراة|امرأة|ملابس\S*|تهديد|السلاح|يفعل|الغرف\S*|بتجريد|منزل\S*|سيارة|بالاعتداء|بقتل\S*|اطلاق)(?:\s|$)|تحذر|الجنسي[هة]$')   # parse debris, not names
 DEATH = re.compile(r'القتل|الاعدام|بقتل|بقتله|بقتلهم|رجم|حد الحرابه|حد الحرابة|الحكم عليهم بالقتل')
 
 
@@ -217,6 +240,7 @@ def listed(text):
     if len(out) >= 3:
         return out
     out = [(m.group(1).strip(), None, None) for m in BULLET.finditer(text)]
+    out = [o for o in out if not NAT_ONLY.match(o[0]) and not JUNK.search(o[0])]   # "• سعودي الجنسية •" is not a name
     return out if len(out) >= 3 else []
 
 
@@ -294,8 +318,23 @@ def main():
             pick = near[-1:] if 'الاخير' in cm.group(0) else near
             crucified |= {x.split()[0] + ' ' + x.split()[-1] for x in pick if x.split()}
         whole = not crucified and re.search(r'وصلب|صلبه|صلبهم', clause)
+        # Two statements in one item ("بيانان"): each has its own closing clause.
+        ends = [m.start() for m in re.finditer(r'تم تنفيذ|ونفذ حكم|تم انفاذ', text)]
+        if len(ends) >= 2 and not names:
+            both, seen_n = [], set()
+            for e in ends:
+                for w in people(text[e:e + 900]):
+                    if w[0] and w[0] not in seen_n:
+                        seen_n.add(w[0]); both.append(w)
+            if len(both) > len([w for w in who if w[0]]):
+                who = both
         # Drop debris; a statement with no clean name still counts one person.
         who = [w for w in who if not (w[0] and (JUNK.search(w[0]) or len(w[0].split()) > 12))] or [(None, who[0][1] if who else None, who[0][2] if who else None)]
+        # The statement's own headcount ("بالجانيين", "ثلاثة جناة") wins when fewer names were read:
+        # the rest count as people whose names were not read.
+        want = headcount(title + ' ' + clause[:200])
+        if want > len(who):
+            who += [(None, who[-1][1], who[-1][2])] * (want - len(who))
         # A nationality missing from the closing clause is often given where the
         # name first appears ("أقدم/ X -سعودي الجنسية- على ...").
         def fill(name, nat, fem):

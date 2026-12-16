@@ -1,6 +1,9 @@
 date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2004-08-13,Hail,,Sudanese,male,,Murder,Not stated,,5c5600d902,https://www.spa.gov.sa/5c5600d902
-2004-08-19,Asir,,,,,Drugs,Not stated,مانع بن ظافر بن,5b35d8a5f7,https://www.spa.gov.sa/5b35d8a5f7
+2004-08-19,Asir,,Saudi,male,,Drugs,Not stated,مانع بن ظافر بن علي الظهور الشهراني,5b35d8a5f7,https://www.spa.gov.sa/5b35d8a5f7
+2004-08-19,Asir,,Saudi,male,,Drugs,Not stated,مجري بن محمد بن فايز النشاوي البيشي,5b35d8a5f7,https://www.spa.gov.sa/5b35d8a5f7
+2004-08-19,Asir,,Saudi,male,,Drugs,Not stated,محمد بن مبارك بن دخيل النشوي الاكلبي,5b35d8a5f7,https://www.spa.gov.sa/5b35d8a5f7
+2004-08-19,Asir,,Saudi,male,,Drugs,Not stated,علي,5b35d8a5f7,https://www.spa.gov.sa/5b35d8a5f7
 2004-09-12,Northern Borders,,,,,Drugs,Not stated,,984b7993c2,https://www.spa.gov.sa/984b7993c2
 2004-09-21,Riyadh,,Pakistani,male,,Drugs,Not stated,خليل الرحمن حاجي رسول,0f45c6767a,https://www.spa.gov.sa/0f45c6767a
 2004-10-04,Jazan,,Saudi,male,,Murder,Not stated,حمد بن يحيي بن محمد صميلي,aac2598536,https://www.spa.gov.sa/aac2598536
@@ -9,7 +12,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2004-10-12,Asir,,Yemeni,male,,Murder,Not stated,امين بن محمد بن محمد الرادعي,4d7b409ae8,https://www.spa.gov.sa/4d7b409ae8
 2004-11-29,Makkah,,Saudi,male,,Drugs,Not stated,منصور بن احمد بن صالح البهلولي,2d3b6742af,https://www.spa.gov.sa/2d3b6742af
 2004-12-05,Eastern Province,,Iraqi,male,,Murder,Not stated,,2741dc43ab,https://www.spa.gov.sa/2741dc43ab
-2004-12-10,Northern Borders,,Iraqi,male,,Murder,Not stated,,27350ff48a,https://www.spa.gov.sa/27350ff48a
+2004-12-10,Northern Borders,,,,,Murder,Not stated,,27350ff48a,https://www.spa.gov.sa/27350ff48a
 2004-12-14,Asir,,Saudi,male,,Murder,Not stated,عبدالله بن عوضه بن طامي بن سحمي ال ضبعان الاحمري,1d52fcc027,https://www.spa.gov.sa/1d52fcc027
 2004-12-17,Makkah,,,,,Drugs,Not stated,,48508f1031,https://www.spa.gov.sa/48508f1031
 2004-12-19,Northern Borders,,,,,Drugs,Not stated,,53a6cc406f,https://www.spa.gov.sa/53a6cc406f
@@ -19,10 +22,12 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2004-12-28,Makkah,,Saudi,male,,Murder,Not stated,احمد بن حسين بن فواز الفتيني الفهمي,2e31be2744,https://www.spa.gov.sa/2e31be2744
 2004-12-31,Al-Baha,,Saudi,male,Hadd (fixed by scripture),Murder,Crucifixion after beheading,ماجد بن يحي بن سعيد ثم صلبه هذا,4a724b767c,https://www.spa.gov.sa/4a724b767c
 2005-01-01,,,Pakistani,male,,Drugs,Not stated,محمد امين عبدالله جان,4cc2cdff53,https://www.spa.gov.sa/4cc2cdff53
-2005-01-01,Northern Borders,,Iraqi,male,,Drugs,Not stated,اليوم,397671e058,https://www.spa.gov.sa/397671e058
+2005-01-01,Northern Borders,,Iraqi,male,,Drugs,Not stated,,397671e058,https://www.spa.gov.sa/397671e058
 2005-01-03,Makkah,,Saudi,male,,Murder,Not stated,صالح بن عواض بن صالح الحارثي,fd6ac92a82,https://www.spa.gov.sa/fd6ac92a82
 2005-01-10,Makkah,,,,,Drugs,Not stated,,70fe9f144f,https://www.spa.gov.sa/70fe9f144f
+2005-01-10,Makkah,,,,,Drugs,Not stated,,70fe9f144f,https://www.spa.gov.sa/70fe9f144f
 2005-01-10,Makkah,,Pakistani,male,,Drugs,Not stated,خان ولي مجاد خان,8ad9226c70,https://www.spa.gov.sa/8ad9226c70
+2005-01-10,Makkah,,,,,Drugs,Not stated,,8ad9226c70,https://www.spa.gov.sa/8ad9226c70
 2005-01-31,Makkah,,,,,Drugs,Not stated,,891c1a306e,https://www.spa.gov.sa/891c1a306e
 2005-01-31,Makkah,,,,,Drugs,Not stated,,ebc3e679ef,https://www.spa.gov.sa/ebc3e679ef
 2005-02-01,Qassim,,Saudi,male,,Murder,Not stated,حمود بن علي بن حمود العمر,1ff7f2a2dd,https://www.spa.gov.sa/1ff7f2a2dd
@@ -32,7 +37,9 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2005-02-08,Makkah,,Thai,male,,Drugs,Not stated,ابشيت جونتكام,b108dd602d,https://www.spa.gov.sa/b108dd602d
 2005-02-12,Makkah,,Afghan,male,,Drugs,Not stated,عبدالله بن محمد عبدالحكيم,76eb294efe,https://www.spa.gov.sa/76eb294efe
 2005-02-14,Makkah,,,,,Drugs,Not stated,,603a49ef54,https://www.spa.gov.sa/603a49ef54
+2005-02-14,Makkah,,,,,Drugs,Not stated,,603a49ef54,https://www.spa.gov.sa/603a49ef54
 2005-02-14,Makkah,,Saudi,male,,Murder,Not stated,سلطان بن مسلط بن سحيم البقمي,c77a5521f6,https://www.spa.gov.sa/c77a5521f6
+2005-02-14,Makkah,,,,,Murder,Not stated,,c77a5521f6,https://www.spa.gov.sa/c77a5521f6
 2005-02-21,Makkah,,,,,Drugs,Not stated,,97531e09d1,https://www.spa.gov.sa/97531e09d1
 2005-02-22,Eastern Province,,,,,Drugs,Not stated,,c91458c463,https://www.spa.gov.sa/c91458c463
 2005-02-22,Asir,,Saudi,male,,Murder,Not stated,احمد بن علي بن محمد ال شعثان القحطاني,463b4373b2,https://www.spa.gov.sa/463b4373b2
@@ -56,6 +63,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2005-06-10,Riyadh,,Saudi,male,,Murder,Not stated,ملحم بن فهد بن عامر الدوسري,1bb6549119,https://www.spa.gov.sa/1bb6549119
 2005-06-24,Hail,,,,Hadd (fixed by scripture),Drugs,Not stated,سعد بن عابد بن عايض القلادي الرشيدي,9ea3adf1ca,https://www.spa.gov.sa/9ea3adf1ca
 2005-07-03,Madinah,,Pakistani,male,,Murder,Not stated,مازن محمد واربوجان وشقيقه هاشم,866713da9a,https://www.spa.gov.sa/866713da9a
+2005-07-03,Madinah,,Pakistani,male,,Murder,Not stated,,866713da9a,https://www.spa.gov.sa/866713da9a
 2005-07-05,Madinah,,Saudi,male,Hadd (fixed by scripture),Murder,Not stated,سلطان بن مساعد اللقماني,8bad5c4e1e,https://www.spa.gov.sa/8bad5c4e1e
 2005-07-10,Makkah,,Saudi,female,,Murder,Not stated,نورة بنت سلمان بن سليمان الفايدي,956e93376a,https://www.spa.gov.sa/956e93376a
 2005-07-14,Asir,,Saudi,male,,Murder,Not stated,محمد بن غانم بن يحيي الفيفي,36b492cc80,https://www.spa.gov.sa/36b492cc80
@@ -65,16 +73,19 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2005-08-08,Madinah,,Saudi,male,,Murder,Not stated,احمد بن محمد بن سعيد السناني الجهني,a2e970c251,https://www.spa.gov.sa/a2e970c251
 2005-08-08,Jazan,,,,,Murder,Not stated,محمد بن علي بن عمر نجمي حمدي,c5853cb136,https://www.spa.gov.sa/c5853cb136
 2005-08-17,Jazan,,,,Ta'zir (judge's discretion),Drugs,Not stated,,fed923850a,https://www.spa.gov.sa/fed923850a
+2005-08-17,Jazan,,,,Ta'zir (judge's discretion),Drugs,Not stated,,fed923850a,https://www.spa.gov.sa/fed923850a
 2005-08-17,Riyadh,,Saudi,male,,Murder,Not stated,عبدالسلام بن عبدالمحسن بن مطر الشمري,81a1cdd6f2,https://www.spa.gov.sa/81a1cdd6f2
 2005-09-10,Northern Borders,,Saudi,male,,Murder,Not stated,حمد بن المشني الفليتي الفريجي الرويلي,71e247ecb1,https://www.spa.gov.sa/71e247ecb1
 2005-09-16,Tabuk,,Saudi,male,,Murder,Not stated,عبدالمجيد بن سعيد بن مسعد البلوي,c5fd76994e,https://www.spa.gov.sa/c5fd76994e
 2005-09-16,Northern Borders,,Saudi,male,,Murder,Not stated,محمد بن جوعان بن وديد الشمري,e3059989c3,https://www.spa.gov.sa/e3059989c3
+2005-09-21,Riyadh,,,,Ta'zir (judge's discretion),Drugs,Not stated,,e874100b08,https://www.spa.gov.sa/e874100b08
 2005-09-21,Riyadh,,,,Ta'zir (judge's discretion),Drugs,Not stated,,e874100b08,https://www.spa.gov.sa/e874100b08
 2005-09-25,Riyadh,,Saudi,male,,Murder,Not stated,فارس بن عبدالكريم بن دهيم العنزي,74c1d63284,https://www.spa.gov.sa/74c1d63284
 2005-09-26,Makkah,,Saudi,male,,Murder,Not stated,عيسي بن مزيد بن مزيد الروقي العتيبي,03088dcbbc,https://www.spa.gov.sa/03088dcbbc
 2005-11-22,Riyadh,,Saudi,male,,Murder,Not stated,احمد بن عجاب بن فيصل المهيدلي العتيبي,c602f73c03,https://www.spa.gov.sa/c602f73c03
 2005-11-28,Riyadh,,Saudi,male,,Murder,Not stated,ناجي بن سعد بن محمد الكليب,c2b9fc0c97,https://www.spa.gov.sa/c2b9fc0c97
 2005-11-28,Eastern Province,Khobar,Saudi,male,,Murder,Not stated,عبدالله بن محمد بن يحيي هزازي,e5a9fdbb7c,https://www.spa.gov.sa/e5a9fdbb7c
+2005-11-30,Asir,,Saudi,male,,Murder,Not stated,هادي بن عمير بن محمد المنجحي,7a796d3de0,https://www.spa.gov.sa/7a796d3de0
 2005-12-02,Makkah,,Saudi,male,,Murder,Not stated,,c6be1f67e4,https://www.spa.gov.sa/c6be1f67e4
 2005-12-07,Eastern Province,Al-Ahsa,Saudi,male,,Murder,Not stated,مشبب بن ملفي بن سرحان الرشيدي,6dafa86231,https://www.spa.gov.sa/6dafa86231
 2005-12-07,Jazan,,Saudi,male,,Murder,Not stated,يحيي  بن احمد بن حسن غزواني,4314c4267d,https://www.spa.gov.sa/4314c4267d
@@ -82,9 +93,11 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2005-12-20,Riyadh,,Saudi,male,,Murder,Not stated,سليمان بن سعد بن سليمان الشعثان,0113b1dac2,https://www.spa.gov.sa/0113b1dac2
 2005-12-20,Riyadh,,Saudi,male,,Murder,Not stated,حسن  بن محمد بن عبدالله ال ماشي العمري,5c146ad7dc,https://www.spa.gov.sa/5c146ad7dc
 2005-12-20,Riyadh,,Saudi,male,,Murder,Not stated,ثامر بن سالم بن دغيمان العنزي,8fabb9bdc9,https://www.spa.gov.sa/8fabb9bdc9
+2005-12-27,Riyadh,,,,,Murder,Not stated,وفق ما جاء في بيان لوزارة الداخلية فيما يلي نصه,905312e363,https://www.spa.gov.sa/905312e363
 2005-12-27,Riyadh,,Sudanese,male,,Murder,Not stated,محمد نور محمد علي,905312e363,https://www.spa.gov.sa/905312e363
 2005-12-31,Riyadh,,Saudi,male,,Murder,Not stated,سلطان بن جلوي بن فرحان الدوسري,08421009e7,https://www.spa.gov.sa/08421009e7
 2006-02-07,Madinah,,Saudi,male,,Murder,Not stated,غازي بن رويضي بن صالح الجابري,2f29761e1b,https://www.spa.gov.sa/2f29761e1b
+2006-06-12,Riyadh,,,,,Murder,Not stated,مسفر بن سعد بن عبدالله ال سعد القحطاني,ba940e4f4f,https://www.spa.gov.sa/ba940e4f4f
 2006-06-20,Hail,,Saudi,male,,Murder,Not stated,سعيد بن فالح بن مناحي الشمري,009afe9782,https://www.spa.gov.sa/009afe9782
 2006-08-28,,,Saudi,male,,Drugs,Not stated,خلف بن فهيد العنزي,0e18b26831,https://www.spa.gov.sa/0e18b26831
 2006-08-28,Northern Borders,,,,,Drugs,Not stated,,b09eeaeda1,https://www.spa.gov.sa/b09eeaeda1
@@ -100,6 +113,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2006-09-13,Riyadh,,Saudi,male,,Murder,Not stated,علي بن عبدالله بن علي الدوشان,7fc6213583,https://www.spa.gov.sa/7fc6213583
 2006-09-19,Makkah,,,,,Drugs,Not stated,عبيد الله بن محمد عالم,44f0c233b8,https://www.spa.gov.sa/44f0c233b8
 2006-09-19,Riyadh,,Bangladeshi,male,Hadd (fixed by scripture),Murder,Not stated,عبدالسلام بسواس دبير الدين بسواس,008495992e,https://www.spa.gov.sa/008495992e
+2006-10-29,Makkah,,Nigerian,male,,Drugs,Not stated,ادم بن محمد علي حسن,492a59a86a,https://www.spa.gov.sa/492a59a86a
 2006-10-29,Makkah,,,,,Drugs,Not stated,جمعه الدين فرزند محمد عمر,492a59a86a,https://www.spa.gov.sa/492a59a86a
 2006-10-29,Makkah,,Afghan,male,,Drugs,Not stated,اسمه الحقيقي محمود حاجي شادي,492a59a86a,https://www.spa.gov.sa/492a59a86a
 2006-10-31,Makkah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,0f92f0487e,https://www.spa.gov.sa/0f92f0487e
@@ -113,12 +127,17 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2006-11-20,Jazan,,,,,Murder,Not stated,جبران بن يحي بن زبان التليدي,a9a8e665f5,https://www.spa.gov.sa/a9a8e665f5
 2006-11-21,Makkah,,Nigerian,male,Ta'zir (judge's discretion),Drugs,Not stated,حمزة بن اديمولا يوسف,4194ecbeb2,https://www.spa.gov.sa/4194ecbeb2
 2006-11-21,,,,,,Murder,Not stated,,7a062c6b32,https://www.spa.gov.sa/7a062c6b32
+2006-11-21,,,,,,Murder,Not stated,,7a062c6b32,https://www.spa.gov.sa/7a062c6b32
+2006-11-21,,,,,,Murder,Not stated,,7a062c6b32,https://www.spa.gov.sa/7a062c6b32
+2006-11-21,,,,,,Murder,Not stated,,7a062c6b32,https://www.spa.gov.sa/7a062c6b32
+2006-11-21,,,,,,Murder,Not stated,,7a062c6b32,https://www.spa.gov.sa/7a062c6b32
 2006-11-26,Makkah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,59065f1e31,https://www.spa.gov.sa/59065f1e31
 2006-11-26,Makkah,,Pakistani,male,,Drugs,Not stated,قل محمد ابراهيم محمد,3d53151465,https://www.spa.gov.sa/3d53151465
 2006-11-28,Jazan,,Egyptian,male,,Murder,Not stated,راجح بن احمد بن مصطفي,7321ff482d,https://www.spa.gov.sa/7321ff482d
 2006-11-29,Makkah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,7fdd9aeea5,https://www.spa.gov.sa/7fdd9aeea5
 2006-12-06,Makkah,,,,,Drugs,Not stated,,cae995246d,https://www.spa.gov.sa/cae995246d
 2006-12-10,Makkah,,Nigerian,male,,Drugs,Not stated,توفيق تيجاني,e70fffb068,https://www.spa.gov.sa/e70fffb068
+2006-12-12,Riyadh,,Saudi,male,,Murder,Not stated,مسفر بن مبارك بن ولجان القحطاني,62640da05c,https://www.spa.gov.sa/62640da05c
 2006-12-16,Makkah,,,,,Drugs,Not stated,نور الدين بن غلام سرور,3c3f535497,https://www.spa.gov.sa/3c3f535497
 2006-12-19,,,,,,Other or not stated,Not stated,,355b5b9809,https://www.spa.gov.sa/355b5b9809
 2007-01-14,Eastern Province,Qatif,,,,Murder,Not stated,سعود بن حربي بن حصين القروف الهاجري,2d98311e87,https://www.spa.gov.sa/2d98311e87
@@ -152,7 +171,11 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2007-03-19,Hail,,Saudi,male,,Murder,Not stated,سالم بن جميعان بن خليف الشمري,66e258a865,https://www.spa.gov.sa/66e258a865
 2007-03-25,Makkah,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,,c996fdc750,https://www.spa.gov.sa/c996fdc750
 2007-03-25,Riyadh,,Saudi,male,Ta'zir (judge's discretion),Rape or sexual assault,Not stated,تركي بن حاسن بن محسن الطويرقي,581dadf34e,https://www.spa.gov.sa/581dadf34e
-2007-04-01,Riyadh,,,,,Murder,Not stated,عبدالرحمن بن,4518fa658e,https://www.spa.gov.sa/4518fa658e
+2007-03-29,Asir,,Saudi,male,,Murder,Not stated,سعد بن عايض بن ناصر ال فارع القحطاني,12bd418a4a,https://www.spa.gov.sa/12bd418a4a
+2007-04-01,Riyadh,,,,,Murder,Not stated,عبدالرحمن بن علي بن مشبب القحطاني,4518fa658e,https://www.spa.gov.sa/4518fa658e
+2007-04-01,Riyadh,,,,,Murder,Not stated,محمد بن سعد بن عبدالله الغامدي علي,4518fa658e,https://www.spa.gov.sa/4518fa658e
+2007-04-02,Riyadh,,,,,Murder,Not stated,شافي بن مسفر بن فرج المصارير الدوسري,4797d58dc3,https://www.spa.gov.sa/4797d58dc3
+2007-04-03,Eastern Province,Qatif,Pakistani,male,,Murder,Not stated,خالد بن محمود بن عبدالغفور,fe646aa86a,https://www.spa.gov.sa/fe646aa86a
 2007-04-04,Eastern Province,,Saudi,male,,Drugs,Not stated,محمد بن مبارك بن ابراهيم ال رضوان,4ad6c85ff2,https://www.spa.gov.sa/4ad6c85ff2
 2007-04-04,Jazan,,Yemeni,male,Hadd (fixed by scripture),Murder,Not stated,,df7a634234,https://www.spa.gov.sa/df7a634234
 2007-04-09,Riyadh,,Saudi,male,,Drugs,Not stated,مجهار بن محبوب بن عبدالله المساعرة الدوسري,4562151bff,https://www.spa.gov.sa/4562151bff
@@ -172,16 +195,17 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2007-05-03,Riyadh,,Saudi,male,,Murder,Not stated,سعيد بن محمد بن نزال العصيمي العتيبي,b3ac9db7f6,https://www.spa.gov.sa/b3ac9db7f6
 2007-05-05,Asir,,Saudi,male,Qisas (retribution),Murder,Not stated,ابن الزين بن ابراهيم بن حوفان العسيري,104aa8f740,https://www.spa.gov.sa/104aa8f740
 2007-05-07,Eastern Province,,,,Ta'zir (judge's discretion),Drugs,Not stated,,94a769c9c6,https://www.spa.gov.sa/94a769c9c6
+2007-05-07,Eastern Province,,,,Ta'zir (judge's discretion),Drugs,Not stated,,94a769c9c6,https://www.spa.gov.sa/94a769c9c6
 2007-05-08,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,فالح بن عبيد بن عبيدان الدهاسي,1c923d37aa,https://www.spa.gov.sa/1c923d37aa
 2007-05-09,Makkah,,Ethiopian,female,Hadd (fixed by scripture),Murder,Not stated,,28618e27fa,https://www.spa.gov.sa/28618e27fa
 2007-05-10,Makkah,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,محمد نصير محمد صديق,e09cf6ab4b,https://www.spa.gov.sa/e09cf6ab4b
+2007-05-11,Riyadh,,,,,Drugs,Not stated,ذيب جمال غلام حيدر,00a3722475,https://www.spa.gov.sa/00a3722475
 2007-05-11,Riyadh,,Pakistani,male,,Drugs,Not stated,امير افضل خان قادر,00a3722475,https://www.spa.gov.sa/00a3722475
 2007-05-11,Makkah,,Nigerian,male,,Drugs,Not stated,,b74a3ab724,https://www.spa.gov.sa/b74a3ab724
 2007-05-11,Makkah,,Pakistani,male,,Drugs,Not stated,سجاد خان نور قادر,e3d8e59ec6,https://www.spa.gov.sa/e3d8e59ec6
 2007-05-13,Makkah,,Pakistani,male,,Drugs,Not stated,عبدالرشيد فداء محمد مشرف,0de8b3a026,https://www.spa.gov.sa/0de8b3a026
 2007-05-13,Makkah,,Pakistani,male,,Drugs,Not stated,ناصر خان فتح خان,5aebd809cd,https://www.spa.gov.sa/5aebd809cd
 2007-05-13,Asir,,Saudi,male,,Murder,Not stated,مفرح بن احمد بن علي بن حسن المسبلي عسيري,93a4ad7227,https://www.spa.gov.sa/93a4ad7227
-2007-05-13,Asir,,Saudi,male,,Murder,Not stated,),93a4ad7227,https://www.spa.gov.sa/93a4ad7227
 2007-05-14,Madinah,,,,,Murder,Not stated,.. الاول,1ca1dcecc3,https://www.spa.gov.sa/1ca1dcecc3
 2007-05-14,Madinah,,,,,Murder,Not stated,دخيل بن حسين بن دخيل بن دكنان النخلي الثاني,1ca1dcecc3,https://www.spa.gov.sa/1ca1dcecc3
 2007-05-14,Madinah,,,,,Murder,Not stated,فهد بن جمعان بن منور اللهيبي الثالث,1ca1dcecc3,https://www.spa.gov.sa/1ca1dcecc3
@@ -193,17 +217,22 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2007-05-15,Makkah,,Saudi,male,,Murder,Not stated,,38a1295d75,https://www.spa.gov.sa/38a1295d75
 2007-05-16,Al-Jouf,,,,,Drugs,Not stated,,b2ac306e86,https://www.spa.gov.sa/b2ac306e86
 2007-05-16,Makkah,,Ethiopian,male,,Armed robbery,Not stated,علي محمد علي,92b5ee6e10,https://www.spa.gov.sa/92b5ee6e10
+2007-05-16,Makkah,,Ethiopian,male,,Armed robbery,Not stated,,92b5ee6e10,https://www.spa.gov.sa/92b5ee6e10
 2007-05-17,Riyadh,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,لياقت علي الف قل,823209b722,https://www.spa.gov.sa/823209b722
 2007-05-17,Riyadh,,Pakistani,male,,Drugs,Not stated,غني قل حضرت,f785b70692,https://www.spa.gov.sa/f785b70692
 2007-05-19,Asir,,Saudi,male,Qisas (retribution),Murder,Not stated,مسفر بن عبدالله بن علي الخثعمي,6abf57a2b2,https://www.spa.gov.sa/6abf57a2b2
 2007-05-21,,,,,Ta'zir (judge's discretion),Drugs,Not stated,,3970e58609,https://www.spa.gov.sa/3970e58609
 2007-05-22,Al-Jouf,,Yemeni,male,,Rape or sexual assault,Not stated,صفوان بن محمد بن علي زحيفي تعزيرا,9fcbbb55bf,https://www.spa.gov.sa/9fcbbb55bf
+2007-05-22,Al-Jouf,,,,,Murder,Not stated,برهان بن عبدالله رفيد الشمري في مدينة سكاكا,dd5b2e9dea,https://www.spa.gov.sa/dd5b2e9dea
 2007-05-22,Al-Jouf,,,,,Murder,Not stated,برهان بن عبدالله بن رفيد الشمري,dd5b2e9dea,https://www.spa.gov.sa/dd5b2e9dea
 2007-05-23,Al-Jouf,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,عايش بن هجهوج بن ناصر العطوي,de7850a1c3,https://www.spa.gov.sa/de7850a1c3
 2007-05-29,Eastern Province,Hafr al-Batin,,,,Murder,Not stated,حامد بن عوض بن محمد الحارثي,feadac621b,https://www.spa.gov.sa/feadac621b
 2007-05-31,Makkah,,Saudi,male,Qisas (retribution),Murder,Not stated,محيل بن زايد بن معيوض العضياني الحارثي,60e2b7766e,https://www.spa.gov.sa/60e2b7766e
 2007-06-05,Makkah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,212beda097,https://www.spa.gov.sa/212beda097
+2007-06-05,Makkah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,212beda097,https://www.spa.gov.sa/212beda097
+2007-06-05,Makkah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,212beda097,https://www.spa.gov.sa/212beda097
 2007-06-07,Riyadh,,,,,Drugs,Not stated,,1bbd38faed,https://www.spa.gov.sa/1bbd38faed
+2007-06-11,Hail,,,,,Murder,Not stated,في مدينة حائل,659b5ed021,https://www.spa.gov.sa/659b5ed021
 2007-06-11,Hail,,Sudanese,male,,Murder,Not stated,عبدالله محمد يوسف احمد,659b5ed021,https://www.spa.gov.sa/659b5ed021
 2007-06-13,Riyadh,,Filipino,male,Qisas (retribution),Murder,Not stated,فهد ميستولا كورتيز,2a6e077396,https://www.spa.gov.sa/2a6e077396
 2007-06-13,Jazan,,Yemeni,male,Qisas (retribution),Murder,Not stated,,085ed04b0a,https://www.spa.gov.sa/085ed04b0a
@@ -212,6 +241,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2007-06-24,Riyadh,,Saudi,male,,Murder,Not stated,,e4f1d1be9a,https://www.spa.gov.sa/e4f1d1be9a
 2007-06-26,Najran,,Saudi,male,,Murder,Not stated,يحيي بن علي بن عبدالقادر الكستبان,a36a5f74ac,https://www.spa.gov.sa/a36a5f74ac
 2007-06-27,Makkah,,Saudi,male,Hadd (fixed by scripture),Drugs,Not stated,مرزوق بن بكر بن مرزوق المولد,55186b83d3,https://www.spa.gov.sa/55186b83d3
+2007-06-27,Eastern Province,Dammam,,,Qisas (retribution),Murder,Not stated,,714ebfc045,https://www.spa.gov.sa/714ebfc045
 2007-06-27,Eastern Province,Dammam,,,Qisas (retribution),Murder,Not stated,,714ebfc045,https://www.spa.gov.sa/714ebfc045
 2007-06-28,Asir,,Saudi,male,Qisas (retribution),Murder,Not stated,الحميدي بن شافي بن ضاوي ال طالب الغامدي,21b018cf75,https://www.spa.gov.sa/21b018cf75
 2007-07-10,Jazan,,Saudi,male,Qisas (retribution),Murder,Not stated,,1ec3c02a1d,https://www.spa.gov.sa/1ec3c02a1d
@@ -222,7 +252,8 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2007-07-24,Makkah,,Saudi,male,Qisas (retribution),Murder,Not stated,فالح بن محمد بن مسفر الحارثي,7d6b9368d7,https://www.spa.gov.sa/7d6b9368d7
 2007-07-27,Al-Jouf,,Saudi,male,Qisas (retribution),Murder,Not stated,عبدالله بن محمد بن درزي الدغمي,f372d4e128,https://www.spa.gov.sa/f372d4e128
 2007-08-01,Makkah,,Saudi,male,Qisas (retribution),Murder,Not stated,فواز بن سعيد بن عالي الحارثي,fe04b9b15e,https://www.spa.gov.sa/fe04b9b15e
-2007-08-03,Riyadh,,,,,Armed robbery,Not stated,,3054b8acc0,https://www.spa.gov.sa/3054b8acc0
+2007-08-03,Riyadh,,Pakistani,male,,Armed robbery,Not stated,عدنان محمد اشفاق,3054b8acc0,https://www.spa.gov.sa/3054b8acc0
+2007-08-03,Riyadh,,Pakistani,male,,Armed robbery,Not stated,,3054b8acc0,https://www.spa.gov.sa/3054b8acc0
 2007-08-03,Makkah,,Nigerian,male,Ta'zir (judge's discretion),Drugs,Not stated,نور الدين محمد,78fc4d025f,https://www.spa.gov.sa/78fc4d025f
 2007-08-03,Makkah,,Pakistani,male,,Drugs,Not stated,جهانقير محمد زارين بن ادم خان مهند,66d37a6083,https://www.spa.gov.sa/66d37a6083
 2007-08-04,Eastern Province,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,راحت الله بن غريب قل,6ae963c315,https://www.spa.gov.sa/6ae963c315
@@ -237,9 +268,14 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2007-10-25,Makkah,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,بختيار سر فراز خان,12f483d7ba,https://www.spa.gov.sa/12f483d7ba
 2007-10-26,Riyadh,,Bangladeshi,male,Ta'zir (judge's discretion),Murder,Not stated,ذاكير حسين عبد الرحمن,658d3ddfed,https://www.spa.gov.sa/658d3ddfed
 2007-10-26,Riyadh,,Bangladeshi,male,Ta'zir (judge's discretion),Murder,Not stated,طفيل احمد عبد الرشيد ونيون احمد جولي,658d3ddfed,https://www.spa.gov.sa/658d3ddfed
+2007-10-26,Riyadh,,Bangladeshi,male,Ta'zir (judge's discretion),Murder,Not stated,,658d3ddfed,https://www.spa.gov.sa/658d3ddfed
 2007-10-28,Asir,,,,,Murder,Not stated,احمد ابن طاير بن غراب ال عيسي,8a3b2e1fd1,https://www.spa.gov.sa/8a3b2e1fd1
 2007-10-30,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,ابراهيم بن احمد بن علي ال سعيد,dfbe31724f,https://www.spa.gov.sa/dfbe31724f
 2007-10-30,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,سعد بن عايض بن مرزوق المرشدي العتيبي,20e53c3417,https://www.spa.gov.sa/20e53c3417
+2007-10-31,Madinah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,751c9eb931,https://www.spa.gov.sa/751c9eb931
+2007-10-31,Madinah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,751c9eb931,https://www.spa.gov.sa/751c9eb931
+2007-10-31,Madinah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,751c9eb931,https://www.spa.gov.sa/751c9eb931
+2007-10-31,Madinah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,751c9eb931,https://www.spa.gov.sa/751c9eb931
 2007-10-31,Madinah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,751c9eb931,https://www.spa.gov.sa/751c9eb931
 2007-11-01,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,عبدالله بن جروان ال قويد الدوسري,c6f571349a,https://www.spa.gov.sa/c6f571349a
 2007-11-01,Riyadh,,Yemeni,male,Qisas (retribution),Murder,Not stated,مجاهد بن علي بن حسين الضبياني,c129b55baa,https://www.spa.gov.sa/c129b55baa
@@ -260,12 +296,16 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2008-01-08,Najran,,Saudi,male,,Murder,Not stated,صالح بن علي بن عبدالله بن حسن بن هميم,8d9301567c,https://www.spa.gov.sa/8d9301567c
 2008-01-12,Asir,,Indonesian,female,Hadd (fixed by scripture),Murder,Not stated,يانتي ايرانتي جونو سوكاردي,ddda05ce22,https://www.spa.gov.sa/ddda05ce22
 2008-01-14,Hail,,Saudi,male,Qisas (retribution),Murder,Not stated,عبدالله بن حمود بن مشاري العديلي,f6f019b9fb,https://www.spa.gov.sa/f6f019b9fb
+2008-01-15,Northern Borders,,,,Ta'zir (judge's discretion),Murder,Not stated,في مدينة عرعر,2f3f1a44e3,https://www.spa.gov.sa/2f3f1a44e3
 2008-01-15,Northern Borders,,,,Ta'zir (judge's discretion),Murder,Not stated,مشاري بن موسي بن معيي العنزي,2f3f1a44e3,https://www.spa.gov.sa/2f3f1a44e3
 2008-01-15,Northern Borders,,,,Ta'zir (judge's discretion),Murder,Not stated,مقيم,2f3f1a44e3,https://www.spa.gov.sa/2f3f1a44e3
 2008-01-16,Makkah,,Saudi,male,Ta'zir (judge's discretion),Murder,Not stated,كل من نشات بن سليمان بن احمد حجي,fcd5f05879,https://www.spa.gov.sa/fcd5f05879
+2008-01-16,Makkah,,Saudi,male,Ta'zir (judge's discretion),Murder,Not stated,,fcd5f05879,https://www.spa.gov.sa/fcd5f05879
 2008-01-16,Makkah,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,عادل بن حميقان بن عبدالله الحضرمي,36980450ac,https://www.spa.gov.sa/36980450ac
 2008-01-20,Eastern Province,Jubail,,,,Drugs,Not stated,,0c02f81ae1,https://www.spa.gov.sa/0c02f81ae1
+2008-01-20,Eastern Province,Jubail,,,,Drugs,Not stated,,0c02f81ae1,https://www.spa.gov.sa/0c02f81ae1
 2008-01-22,Jazan,,Yemeni,male,Ta'zir (judge's discretion),Drugs,Not stated,منصور بن ناصر بن حسين جراد,b862d6a50f,https://www.spa.gov.sa/b862d6a50f
+2008-01-22,Eastern Province,Al-Ahsa,,,Hadd (fixed by scripture),Armed robbery,Not stated,,74b3cc5446,https://www.spa.gov.sa/74b3cc5446
 2008-01-22,Eastern Province,Al-Ahsa,,,Hadd (fixed by scripture),Armed robbery,Not stated,,74b3cc5446,https://www.spa.gov.sa/74b3cc5446
 2008-01-23,Qassim,,Saudi,male,Hadd (fixed by scripture),Murder,Not stated,محسن بن هايف بن نعيم البديري المطيري _ سعودي الجنسية _,109a057403,https://www.spa.gov.sa/109a057403
 2008-01-23,Makkah,,Burmese,male,Hadd (fixed by scripture),Armed robbery,Not stated,عبد الرحمن عبد الامين ابراهيم,9ebf73d219,https://www.spa.gov.sa/9ebf73d219
@@ -278,9 +318,15 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2008-02-04,Makkah,,Indian,male,,Drugs,Not stated,راشد اكبر حسين الدين,accdcbb119,https://www.spa.gov.sa/accdcbb119
 2008-02-04,Makkah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,95ef561b4c,https://www.spa.gov.sa/95ef561b4c
 2008-02-04,Northern Borders,,,,Ta'zir (judge's discretion),Drugs,Not stated,,7956d18c58,https://www.spa.gov.sa/7956d18c58
+2008-02-05,Eastern Province,,Saudi,male,Qisas (retribution),Murder,Not stated,بندر بن شباب بن عالي المهيمزي الرشيدي,4b0d36494d,https://www.spa.gov.sa/4b0d36494d
 2008-02-06,Makkah,,Saudi,male,Qisas (retribution),Murder,Not stated,,533d120a40,https://www.spa.gov.sa/533d120a40
+2008-02-13,Makkah,,Saudi,male,Qisas (retribution),Murder,Not stated,ماجد بن عبدالله بن سفير القرشي,f8e0202064,https://www.spa.gov.sa/f8e0202064
 2008-02-18,Hail,,Saudi,male,Qisas (retribution),Murder,Not stated,,96cd64a46b,https://www.spa.gov.sa/96cd64a46b
 2008-02-19,Makkah,,Saudi,male,Hadd (fixed by scripture),Murder,Not stated,,617a1067f2,https://www.spa.gov.sa/617a1067f2
+2008-02-25,,,,,,Other or not stated,Not stated,,f976779f20,https://www.spa.gov.sa/f976779f20
+2008-02-25,,,,,,Other or not stated,Not stated,,f976779f20,https://www.spa.gov.sa/f976779f20
+2008-02-25,,,,,,Other or not stated,Not stated,,f976779f20,https://www.spa.gov.sa/f976779f20
+2008-02-25,,,,,,Other or not stated,Not stated,,f976779f20,https://www.spa.gov.sa/f976779f20
 2008-02-25,,,,,,Other or not stated,Not stated,,f976779f20,https://www.spa.gov.sa/f976779f20
 2008-02-26,Makkah,,Saudi,male,Qisas (retribution),Murder,Not stated,,7b70cd58c7,https://www.spa.gov.sa/7b70cd58c7
 2008-02-27,Makkah,,,,Qisas (retribution),Murder,Not stated,مسلط بن عالي بن سلطان البقمي,0372e5b1f3,https://www.spa.gov.sa/0372e5b1f3
@@ -290,9 +336,11 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2008-03-23,Eastern Province,Khobar,Saudi,male,Qisas (retribution),Murder,Not stated,هزاع بن شنار بن بجاد ال مسعود القحطاني,5a69b3e51f,https://www.spa.gov.sa/5a69b3e51f
 2008-03-26,Makkah,,Yemeni,male,Qisas (retribution),Murder,Not stated,,33f9d281a8,https://www.spa.gov.sa/33f9d281a8
 2008-03-27,Riyadh,,Saudi,male,,Murder,Not stated,محمد بن دحيم بن عبيان الدوسري,4592b1c8d9,https://www.spa.gov.sa/4592b1c8d9
+2008-04-08,Asir,,Pakistani,male,Qisas (retribution),Murder,Not stated,محمد فاروق فضل,1adacb172c,https://www.spa.gov.sa/1adacb172c
 2008-04-10,Asir,,Saudi,male,,Murder,Not stated,,99d85974aa,https://www.spa.gov.sa/99d85974aa
 2008-04-10,Riyadh,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,قل اياز معظم خان,10fa1f6664,https://www.spa.gov.sa/10fa1f6664
 2008-04-11,Riyadh,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,عبدالله بن مفلح بن جابر القحطاني,050bf00690,https://www.spa.gov.sa/050bf00690
+2008-04-13,Makkah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,f673388ea9,https://www.spa.gov.sa/f673388ea9
 2008-04-13,Makkah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,f673388ea9,https://www.spa.gov.sa/f673388ea9
 2008-04-15,Asir,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,عايض بن مبارك بن بخيت الدوسري,1a9e251731,https://www.spa.gov.sa/1a9e251731
 2008-04-17,Al-Jouf,,,,,Drugs,Not stated,,7d5c463005,https://www.spa.gov.sa/7d5c463005
@@ -315,6 +363,8 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2008-05-30,Tabuk,,Saudi,male,Qisas (retribution),Murder,Not stated,نادر بن حامد بن سليمان المسعودي,9e74263dab,https://www.spa.gov.sa/9e74263dab
 2008-06-08,Makkah,,Saudi,male,Qisas (retribution),Murder,Not stated,خالد بن جبريل بن محمد عسوني,51e43a77e2,https://www.spa.gov.sa/51e43a77e2
 2008-06-11,Asir,,Saudi,male,Qisas (retribution),Murder,Not stated,محمد بن علي بن محمد المزيدي البيشي,3252931ab9,https://www.spa.gov.sa/3252931ab9
+2008-06-17,,,,,,Other or not stated,Not stated,,759d5ab724,https://www.spa.gov.sa/759d5ab724
+2008-06-17,,,,,,Other or not stated,Not stated,,759d5ab724,https://www.spa.gov.sa/759d5ab724
 2008-06-17,,,,,,Other or not stated,Not stated,,759d5ab724,https://www.spa.gov.sa/759d5ab724
 2008-06-20,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,ذياب بن ضحوي بن ظاهر الشمري,66a67b9020,https://www.spa.gov.sa/66a67b9020
 2008-07-23,Makkah,,Nigerian,male,,Drugs,Not stated,شعيب علي محمد,5de067937b,https://www.spa.gov.sa/5de067937b
@@ -374,6 +424,8 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2009-03-27,Riyadh,,Saudi,male,Ta'zir (judge's discretion),Kidnapping,Not stated,بندر بن عبدالله بن سالم العجمي,f7b9fb87d1,https://www.spa.gov.sa/f7b9fb87d1
 2009-04-03,Tabuk,,Saudi,male,Qisas (retribution),Murder,Not stated,سالم بن عطية بن حميد المصدور الذيباني,dbd8307ab7,https://www.spa.gov.sa/dbd8307ab7
 2009-04-07,Qassim,,,,Hadd (fixed by scripture),Murder,Not stated,,12f7954602,https://www.spa.gov.sa/12f7954602
+2009-04-07,Qassim,,,,Hadd (fixed by scripture),Murder,Not stated,,12f7954602,https://www.spa.gov.sa/12f7954602
+2009-04-07,Qassim,,,,Hadd (fixed by scripture),Murder,Not stated,,12f7954602,https://www.spa.gov.sa/12f7954602
 2009-04-10,Riyadh,,Saudi,male,,Drugs,Not stated,ماجد بن عبدالله هزازي,c2e68a0165,https://www.spa.gov.sa/c2e68a0165
 2009-04-14,Jazan,,Yemeni,male,Hadd (fixed by scripture),Murder,Not stated,فكري محمد حسن صالح,2520f874f1,https://www.spa.gov.sa/2520f874f1
 2009-04-20,Hail,,Saudi,female,Ta'zir (judge's discretion),Murder,Not stated,ليلي بنت حمدان بن شملان الشمري,5d8ac0131b,https://www.spa.gov.sa/5d8ac0131b
@@ -381,6 +433,10 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2009-05-06,Jazan,,Yemeni,male,Ta'zir (judge's discretion),Murder,Not stated,دهل بن هادي بن علي اخرش,738a66fb24,https://www.spa.gov.sa/738a66fb24
 2009-05-06,Jazan,,Yemeni,male,Ta'zir (judge's discretion),Murder,Not stated,محمد بن عبده بن حسن النعمي,738a66fb24,https://www.spa.gov.sa/738a66fb24
 2009-05-08,Riyadh,,Nigerian,male,Ta'zir (judge's discretion),Drugs,Not stated,جميل عباس شعيب,98d8163345,https://www.spa.gov.sa/98d8163345
+2009-05-10,Madinah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,843bad1312,https://www.spa.gov.sa/843bad1312
+2009-05-10,Madinah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,843bad1312,https://www.spa.gov.sa/843bad1312
+2009-05-10,Madinah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,843bad1312,https://www.spa.gov.sa/843bad1312
+2009-05-10,Madinah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,843bad1312,https://www.spa.gov.sa/843bad1312
 2009-05-10,Madinah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,843bad1312,https://www.spa.gov.sa/843bad1312
 2009-05-18,Riyadh,,,,Qisas (retribution),Murder,Not stated,مسعود بن علي بن محمد بن جميشان القحطاني,b6dae1239d,https://www.spa.gov.sa/b6dae1239d
 2009-05-19,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,عبدالعزيز بن عبدالله بن محمد بن يحيا,a99baec3a0,https://www.spa.gov.sa/a99baec3a0
@@ -411,6 +467,11 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2012-06-19,Najran,,Saudi,male,,Witchcraft,Not stated,مريع بن علي بن عيسي العسيري,6d81b1da29,https://www.spa.gov.sa/6d81b1da29
 2013-03-13,Asir,,,,Ta'zir (judge's discretion),Armed robbery,Not stated,سرحان بن احمد بن عبدالله ال مشايخ,15bd8afb77,https://www.spa.gov.sa/15bd8afb77
 2013-03-13,Asir,,,,Ta'zir (judge's discretion),Armed robbery,Not stated,سعيد بن حسن احمد العمري,15bd8afb77,https://www.spa.gov.sa/15bd8afb77
+2013-03-13,Asir,,,,Ta'zir (judge's discretion),Armed robbery,Not stated,,15bd8afb77,https://www.spa.gov.sa/15bd8afb77
+2013-03-13,Asir,,,,Ta'zir (judge's discretion),Armed robbery,Not stated,,15bd8afb77,https://www.spa.gov.sa/15bd8afb77
+2013-03-13,Asir,,,,Ta'zir (judge's discretion),Armed robbery,Not stated,,15bd8afb77,https://www.spa.gov.sa/15bd8afb77
+2013-03-13,Asir,,,,Ta'zir (judge's discretion),Armed robbery,Not stated,,15bd8afb77,https://www.spa.gov.sa/15bd8afb77
+2013-03-13,Asir,,,,Ta'zir (judge's discretion),Armed robbery,Not stated,,15bd8afb77,https://www.spa.gov.sa/15bd8afb77
 2013-04-12,Tabuk,,Pakistani,male,,Murder,Not stated,امجد علي قل,db78983fec,https://www.spa.gov.sa/db78983fec
 2013-12-10,Jazan,,Saudi,male,Hadd (fixed by scripture),Adultery,Not stated,"حسن بن قاسم بن يحيي غزواني "" سعودي الجنسية """,d7daad6a50,https://www.spa.gov.sa/d7daad6a50
 2014-01-30,Riyadh,,Indian,male,Qisas (retribution),Murder,Not stated,محمد لطيف,5d70e8c80c,https://www.spa.gov.sa/5d70e8c80c
@@ -490,6 +551,9 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2014-12-16,Makkah,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,عبد الرحمن بن بخيت اللقماني,4725bd46a1,https://www.spa.gov.sa/4725bd46a1
 2014-12-17,Eastern Province,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,محمد غفور هاشم خان,04114b3de9,https://www.spa.gov.sa/04114b3de9
 2014-12-21,,,,,,Terrorism,Not stated,,9af5def3d2,https://www.spa.gov.sa/9af5def3d2
+2014-12-21,,,,,,Terrorism,Not stated,,9af5def3d2,https://www.spa.gov.sa/9af5def3d2
+2014-12-21,,,,,,Terrorism,Not stated,,9af5def3d2,https://www.spa.gov.sa/9af5def3d2
+2014-12-21,,,,,,Terrorism,Not stated,,9af5def3d2,https://www.spa.gov.sa/9af5def3d2
 2014-12-22,Qassim,,Saudi,male,Ta'zir (judge's discretion),Kidnapping,Not stated,عبدالله بن سليمان بن عبدالله,cd64815175,https://www.spa.gov.sa/cd64815175
 2014-12-25,Eastern Province,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,اسماعيل خان سيد,9daac50b51,https://www.spa.gov.sa/9daac50b51
 2014-12-29,Najran,,Saudi,male,Qisas (retribution),Murder,Not stated,مسفر بن ناصر بن مسفر لسلوم اليامي,d1f2aaf9f5,https://www.spa.gov.sa/d1f2aaf9f5
@@ -504,6 +568,12 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2015-01-08,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,,92c5f45208,https://www.spa.gov.sa/92c5f45208
 2015-01-10,,,,,,Terrorism,Not stated,,70b201bf12,https://www.spa.gov.sa/70b201bf12
 2015-01-12,Makkah,,Burmese,female,Ta'zir (judge's discretion),Murder,Not stated,ليلي بنت عبدالمطلب باسم,1c2b84f59f,https://www.spa.gov.sa/1c2b84f59f
+2015-01-13,,,,,,Terrorism,Not stated,,23225fe9e7,https://www.spa.gov.sa/23225fe9e7
+2015-01-13,,,,,,Terrorism,Not stated,,23225fe9e7,https://www.spa.gov.sa/23225fe9e7
+2015-01-13,,,,,,Terrorism,Not stated,,23225fe9e7,https://www.spa.gov.sa/23225fe9e7
+2015-01-13,,,,,,Terrorism,Not stated,,23225fe9e7,https://www.spa.gov.sa/23225fe9e7
+2015-01-13,,,,,,Terrorism,Not stated,,23225fe9e7,https://www.spa.gov.sa/23225fe9e7
+2015-01-13,,,,,,Terrorism,Not stated,,23225fe9e7,https://www.spa.gov.sa/23225fe9e7
 2015-01-13,,,,,,Terrorism,Not stated,,23225fe9e7,https://www.spa.gov.sa/23225fe9e7
 2015-01-14,Makkah,,Saudi,male,Qisas (retribution),Murder,Not stated,راكان بن عيد بن بخيت البقمي,bc22146a2f,https://www.spa.gov.sa/bc22146a2f
 2015-01-14,Eastern Province,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,محمود مسيح اقبال مسيح,f9a55fc20e,https://www.spa.gov.sa/f9a55fc20e
@@ -544,8 +614,8 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2015-03-12,Eastern Province,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,منصور بن حبيب بن مهدي خلفان,830afe2b98,https://www.spa.gov.sa/830afe2b98
 2015-03-16,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,سعد بن عبدالله بن سعد الجديد,923c65a9a3,https://www.spa.gov.sa/923c65a9a3
 2015-03-17,Eastern Province,Al-Ahsa,Saudi,male,Qisas (retribution),Murder,Not stated,معيض بن علي بن معيض ال سعد القحطاني,242e4fbca7,https://www.spa.gov.sa/242e4fbca7
-2015-03-17,Madinah,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,ممتاز حسين دين احمد,b197825d39,https://www.spa.gov.sa/b197825d39
 2015-03-17,Makkah,,Saudi,male,Qisas (retribution),Murder,Not stated,نجر بن فرج بن مبيريك العازمي العتيبي,39030265e8,https://www.spa.gov.sa/39030265e8
+2015-03-17,Madinah,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,ممتاز حسين دين احمد,b197825d39,https://www.spa.gov.sa/b197825d39
 2015-03-18,Al-Jouf,,Syrian,male,Ta'zir (judge's discretion),Drugs,Not stated,فراس محمد الكور,5326685b35,https://www.spa.gov.sa/5326685b35
 2015-03-19,Najran,,Saudi,male,Qisas (retribution),Murder,Not stated,سالم بن علي بن سعيد الدوشان,ae83881504,https://www.spa.gov.sa/ae83881504
 2015-03-19,Eastern Province,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,محمد شفيق ابو الاسلام,cc3886053d,https://www.spa.gov.sa/cc3886053d
@@ -622,7 +692,8 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2015-08-19,Jazan,,Yemeni,male,Qisas (retribution),Murder,Not stated,محمد طاهر محمد زائد المروعي,1bfd0b2153,https://www.spa.gov.sa/1bfd0b2153
 2015-08-20,Riyadh,,,,,Drugs,Not stated,فضل جعفر نياز قل,6d2da12723,https://www.spa.gov.sa/6d2da12723
 2015-08-20,Riyadh,,Pakistani,male,,Drugs,Not stated,محمد صالح محمد علي,6d2da12723,https://www.spa.gov.sa/6d2da12723
-2015-08-20,Makkah,,,,Ta'zir (judge's discretion),Terrorism,Not stated,,b92884aa84,https://www.spa.gov.sa/b92884aa84
+2015-08-20,Makkah,,Chadian,male,Ta'zir (judge's discretion),Terrorism,Not stated,عيسي صالح حسن بركاج,b92884aa84,https://www.spa.gov.sa/b92884aa84
+2015-08-20,Makkah,,Chadian,male,Ta'zir (judge's discretion),Terrorism,Not stated,اسحاق عيسي احمد شاكيلا,b92884aa84,https://www.spa.gov.sa/b92884aa84
 2015-08-26,Al-Baha,,Saudi,male,Qisas (retribution),Murder,Not stated,عبدالعزيز بن محمد بن عطية الزهراني,b7a891011e,https://www.spa.gov.sa/b7a891011e
 2015-08-26,Makkah,,Saudi,male,Qisas (retribution),Murder,Not stated,نواف بن الحسن بن عبدالمحسن البراق العتيبي,b5cea5a682,https://www.spa.gov.sa/b5cea5a682
 2015-08-26,Al-Jouf,,Syrian,male,Ta'zir (judge's discretion),Drugs,Not stated,عز الدين صلاح الدين الصالح,75487b9dd2,https://www.spa.gov.sa/75487b9dd2
@@ -853,6 +924,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2017-05-16,Eastern Province,Dammam,Saudi,male,Qisas (retribution),Murder,Not stated,مبخوت بن فهيد بن صيتان الحراجين الدوسري,a1b3ccc8c8,https://www.spa.gov.sa/a1b3ccc8c8
 2017-05-18,,,,,,Terrorism,Not stated,,751940359f,https://www.spa.gov.sa/751940359f
 2017-05-21,Makkah,,Saudi,male,Qisas (retribution),Murder,Not stated,سعيد بن راشد بن عويض العضياني الحارثي,b67fabeeaa,https://www.spa.gov.sa/b67fabeeaa
+2017-05-22,Eastern Province,,,,Ta'zir (judge's discretion),Drugs,Not stated,مفرح بن مسفر بن علي اليامي,b3c0ef08e1,https://www.spa.gov.sa/b3c0ef08e1
 2017-05-22,Eastern Province,,,,Ta'zir (judge's discretion),Drugs,Not stated,,b3c0ef08e1,https://www.spa.gov.sa/b3c0ef08e1
 2017-05-22,Eastern Province,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,نيازمين زراين خان,9600fb66cc,https://www.spa.gov.sa/9600fb66cc
 2017-07-03,Al-Baha,,Yemeni,male,Hadd (fixed by scripture),Murder,Not stated,شاهر احمد قايد حسين,8aa44367c9,https://www.spa.gov.sa/8aa44367c9
@@ -886,6 +958,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2017-07-26,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,فهد بن مبارك بن فهاد النتيفات,4e2ef6830a,https://www.spa.gov.sa/4e2ef6830a
 2017-07-27,Makkah,,Saudi,male,Hadd (fixed by scripture),Murder,Not stated,عبدالعزيز بن مسعود بن رداد المسعودي,6ebfb78a85,https://www.spa.gov.sa/6ebfb78a85
 2017-08-01,Eastern Province,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,زبير احمد محمد افضل,d25d42043b,https://www.spa.gov.sa/d25d42043b
+2017-08-01,Eastern Province,,,,Ta'zir (judge's discretion),Drugs,Not stated,,d25d42043b,https://www.spa.gov.sa/d25d42043b
 2017-08-01,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,نايف بن لمعان بن محمد الهويشلي الدوسري,bc86a89546,https://www.spa.gov.sa/bc86a89546
 2017-08-02,Al-Jouf,,Jordanian,male,Ta'zir (judge's discretion),Drugs,Not stated,عامر حسين ابراهيم القريني,121411722f,https://www.spa.gov.sa/121411722f
 2017-08-03,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,متعب بن حمود بن شليل ال جابر القحطاني,71acb480d2,https://www.spa.gov.sa/71acb480d2
@@ -917,7 +990,8 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2017-10-02,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,معجب بن جبهان بن علي ال عاطف القحطاني,3e7b79f56f,https://www.spa.gov.sa/3e7b79f56f
 2017-10-03,Tabuk,,Jordanian,male,Ta'zir (judge's discretion),Drugs,Not stated,حمدان عطيش عطية الربايعه,e0840b17bf,https://www.spa.gov.sa/e0840b17bf
 2017-10-04,,,,,,Terrorism,Not stated,,2f15de5123,https://www.spa.gov.sa/2f15de5123
-2017-10-12,Riyadh,,,,Hadd (fixed by scripture),Murder,Not stated,,8fbf151a0d,https://www.spa.gov.sa/8fbf151a0d
+2017-10-12,Riyadh,,Indian,male,Hadd (fixed by scripture),Murder,Not stated,كومار بشقار نام,8fbf151a0d,https://www.spa.gov.sa/8fbf151a0d
+2017-10-12,Riyadh,,Indian,male,Hadd (fixed by scripture),Murder,Not stated,لياقت علي خان رحمن,8fbf151a0d,https://www.spa.gov.sa/8fbf151a0d
 2017-10-12,Al-Jouf,,Palestinian,male,Ta'zir (judge's discretion),Drugs,Not stated,محمد جمعه احمد عنبر,0c5d965ba4,https://www.spa.gov.sa/0c5d965ba4
 2017-10-12,Al-Jouf,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,فلحان بن محمد بن فلحان السبيعي,0c5d965ba4,https://www.spa.gov.sa/0c5d965ba4
 2017-10-16,Eastern Province,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,سعود بن نايف بن مفلح الشمري,a1380fc035,https://www.spa.gov.sa/a1380fc035
@@ -946,6 +1020,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2017-11-28,Asir,,Yemeni,male,Hadd (fixed by scripture),Murder,Not stated,محمد محمد حسن السفلي,1f4c5ce97d,https://www.spa.gov.sa/1f4c5ce97d
 2017-11-28,Asir,,Yemeni,male,Hadd (fixed by scripture),Murder,Not stated,صالح محمد حسن ملضي,1f4c5ce97d,https://www.spa.gov.sa/1f4c5ce97d
 2017-11-28,Asir,,Yemeni,male,Hadd (fixed by scripture),Murder,Not stated,زيد مجدر احمد عشي,1f4c5ce97d,https://www.spa.gov.sa/1f4c5ce97d
+2017-11-28,Asir,,Yemeni,male,Hadd (fixed by scripture),Murder,Not stated,,1f4c5ce97d,https://www.spa.gov.sa/1f4c5ce97d
 2017-12-04,Riyadh,,Yemeni,male,Qisas (retribution),Murder,Not stated,,d64f6cfa6b,https://www.spa.gov.sa/d64f6cfa6b
 2017-12-05,Eastern Province,Dammam,Saudi,male,Qisas (retribution),Murder,Not stated,خالد بن عوض بن فهد العتيبي,52053482d2,https://www.spa.gov.sa/52053482d2
 2017-12-05,Makkah,,Saudi,male,Qisas (retribution),Murder,Not stated,مثيب بن محمد بن عبدالله السبيعي,161fa748a4,https://www.spa.gov.sa/161fa748a4
@@ -1094,6 +1169,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2018-11-28,Makkah,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,شاكر الله رحمان الله,bd627f0959,https://www.spa.gov.sa/bd627f0959
 2018-11-28,Makkah,,Saudi,male,Hadd (fixed by scripture),Murder,Not stated,نافع بن مهدي بن نافع المرحبي,646d70bd99,https://www.spa.gov.sa/646d70bd99
 2018-11-29,Riyadh,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,ممتاز احمد و محمد رفيق,5ee762e0a0,https://www.spa.gov.sa/5ee762e0a0
+2018-11-29,Riyadh,,,,Ta'zir (judge's discretion),Drugs,Not stated,,5ee762e0a0,https://www.spa.gov.sa/5ee762e0a0
 2018-11-29,Asir,,Saudi,male,Qisas (retribution),Murder,Not stated,قبلان بن ظافر بن عظيمان القحطاني,068cbe56ee,https://www.spa.gov.sa/068cbe56ee
 2018-12-02,Asir,,Saudi,male,Qisas (retribution),Murder,Not stated,حمد بن هادي بن شلعان القحطاني,e09a06c48d,https://www.spa.gov.sa/e09a06c48d
 2018-12-05,Makkah,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,دوست محمد بير محمد,c9c37daab8,https://www.spa.gov.sa/c9c37daab8
@@ -1132,7 +1208,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2019-01-29,Eastern Province,Hafr al-Batin,Filipino,female,Hadd (fixed by scripture),Murder,Not stated,روسيليا باكونا اجمهول,e0bf284888,https://www.spa.gov.sa/e0bf284888
 2019-01-31,Riyadh,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,فضل منان زمان,fbb282c270,https://www.spa.gov.sa/fbb282c270
 2019-02-05,Asir,,Saudi,male,Qisas (retribution),Murder,Not stated,عبدالله بن ناصر بن عبدالله الحارثي,4bdb2be110,https://www.spa.gov.sa/4bdb2be110
-2019-02-06,Eastern Province,,Syrian,male,Ta'zir (judge's discretion),Drugs,Not stated,عبدالهادي مجبل العبدالله اليوم,5b787cfce8,https://www.spa.gov.sa/5b787cfce8
+2019-02-06,Eastern Province,,Syrian,male,Ta'zir (judge's discretion),Drugs,Not stated,عبدالهادي مجبل العبدالله,5b787cfce8,https://www.spa.gov.sa/5b787cfce8
 2019-02-06,Makkah,,Saudi,male,Qisas (retribution),Murder,Not stated,ماجد بن ثبات بن ثابت البلادي,1829a4c32f,https://www.spa.gov.sa/1829a4c32f
 2019-02-11,Asir,,,,Ta'zir (judge's discretion),Drugs,Not stated,يحي بن مداوي القحطاني,3475dbd89c,https://www.spa.gov.sa/3475dbd89c
 2019-02-11,Eastern Province,Al-Ahsa,Saudi,female,Hadd (fixed by scripture),Murder,Not stated,عيدة بنت شامان بن بنيه الرشيدي,028d16a481,https://www.spa.gov.sa/028d16a481
@@ -1146,6 +1222,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2019-02-21,Makkah,,Yemeni,male,Ta'zir (judge's discretion),Drugs,Not stated,حسين علي حسين,acc6ad7c5b,https://www.spa.gov.sa/acc6ad7c5b
 2019-02-21,Makkah,,Yemeni,male,Ta'zir (judge's discretion),Drugs,Not stated,حسن محمد علي,acc6ad7c5b,https://www.spa.gov.sa/acc6ad7c5b
 2019-02-21,Makkah,,Somali,male,Ta'zir (judge's discretion),Armed robbery,Not stated,عبدالله ابو بكر صديق,23d3ae0aa9,https://www.spa.gov.sa/23d3ae0aa9
+2019-02-28,Riyadh,,,,Hadd (fixed by scripture),Murder,Not stated,,a49c7326f9,https://www.spa.gov.sa/a49c7326f9
 2019-02-28,Riyadh,,,,Hadd (fixed by scripture),Murder,Not stated,,a49c7326f9,https://www.spa.gov.sa/a49c7326f9
 2019-03-12,Eastern Province,Jubail,Saudi,male,Qisas (retribution),Murder,Not stated,عامر بن سالم بن مانع القحطاني,a67407d7c0,https://www.spa.gov.sa/a67407d7c0
 2019-03-13,Tabuk,,Syrian,male,Ta'zir (judge's discretion),Drugs,Not stated,احمد عبدالرحمن عبدالرزاق,89f2f33fd3,https://www.spa.gov.sa/89f2f33fd3
@@ -1162,14 +1239,17 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2019-04-01,Makkah,,Nigerian,female,Ta'zir (judge's discretion),Drugs,Not stated,كوديرات اديسولا افولابي,8763ddb9b7,https://www.spa.gov.sa/8763ddb9b7
 2019-04-04,Riyadh,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,زيد بن مطلق بن جمل العتيبي,8cb4e3e496,https://www.spa.gov.sa/8cb4e3e496
 2019-04-04,Riyadh,,Saudi,male,Ta'zir (judge's discretion),Terrorism,Not stated,قالط بن ملفي بن ضيف الله العتيبي,6289f08d94,https://www.spa.gov.sa/6289f08d94
-2019-04-09,Al-Jouf,,,,Ta'zir (judge's discretion),Drugs,Not stated,,cc4c2d2706,https://www.spa.gov.sa/cc4c2d2706
+2019-04-09,Al-Jouf,,Syrian,male,Ta'zir (judge's discretion),Drugs,Not stated,محمد رضوان بدر الدين البش,cc4c2d2706,https://www.spa.gov.sa/cc4c2d2706
+2019-04-09,Al-Jouf,,Yemeni,male,Ta'zir (judge's discretion),Drugs,Not stated,ياسر صالح حسين اليهري,cc4c2d2706,https://www.spa.gov.sa/cc4c2d2706
 2019-04-09,Asir,,Yemeni,male,Hadd (fixed by scripture),Murder,Not stated,عمر سعيد باهيصمي,fcdcce3978,https://www.spa.gov.sa/fcdcce3978
 2019-04-11,Makkah,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,عبدالمالك محمد خليل,cda851dcd9,https://www.spa.gov.sa/cda851dcd9
-2019-04-11,Makkah,,,,Ta'zir (judge's discretion),Drugs,Not stated,,c5315a9d2d,https://www.spa.gov.sa/c5315a9d2d
+2019-04-11,Makkah,,,,Ta'zir (judge's discretion),Drugs,Not stated,محمد مصطفي محمد يوسف,c5315a9d2d,https://www.spa.gov.sa/c5315a9d2d
+2019-04-11,Makkah,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,اعجاز فاطمة محمد مصطفي,c5315a9d2d,https://www.spa.gov.sa/c5315a9d2d
 2019-04-11,Makkah,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,عبدالله بن سلطان ال سعيدة,1ffbbfff5f,https://www.spa.gov.sa/1ffbbfff5f
 2019-04-15,Makkah,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,عمران حيدر غلام حسين,400729b836,https://www.spa.gov.sa/400729b836
+2019-04-18,Riyadh,,,,Ta'zir (judge's discretion),Drugs,Not stated,سطام بن عصلان بن محمد الخالدي,7ccf0a18b7,https://www.spa.gov.sa/7ccf0a18b7
 2019-04-18,Riyadh,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,حمد بن عبدالله بن عقلاء الخالدي,7ccf0a18b7,https://www.spa.gov.sa/7ccf0a18b7
-2019-04-18,Riyadh,,Syrian,male,Ta'zir (judge's discretion),Drugs,Not stated,احمد مصطفي المحرب),7ccf0a18b7,https://www.spa.gov.sa/7ccf0a18b7
+2019-04-18,Riyadh,,Syrian,male,Ta'zir (judge's discretion),Drugs,Not stated,احمد مصطفي المحرب,7ccf0a18b7,https://www.spa.gov.sa/7ccf0a18b7
 2019-04-22,Makkah,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,صدام حسين محمد انار,5443f44016,https://www.spa.gov.sa/5443f44016
 2019-04-23,Several regions,,Saudi,male,Ta'zir (judge's discretion),Terrorism,Not stated,احمد حسن علي ال ربيع,01c69875a1,https://www.spa.gov.sa/01c69875a1
 2019-04-23,Several regions,,Saudi,male,Ta'zir (judge's discretion),Terrorism,Not stated,احمد حسين علي العرادي,01c69875a1,https://www.spa.gov.sa/01c69875a1
@@ -1238,9 +1318,6 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2019-07-18,Makkah,,Pakistani,male,Hadd (fixed by scripture),Drugs,Not stated,هتان بن سراج بن سلطان الحربي,589c83cb19,https://www.spa.gov.sa/589c83cb19
 2019-07-18,Makkah,,Pakistani,male,Hadd (fixed by scripture),Drugs,Not stated,سلطان بن سراج بن سلطان الحربي,589c83cb19,https://www.spa.gov.sa/589c83cb19
 2019-07-18,Makkah,,Pakistani,male,Hadd (fixed by scripture),Drugs,Not stated,محمد عمر محمد ليق جمالي,589c83cb19,https://www.spa.gov.sa/589c83cb19
-2019-07-18,Makkah,,Pakistani,male,Hadd (fixed by scripture),Drugs,Not stated,محمد بتجريد امراة من ملابسها تحت تهديد السلاح الابيض وتسليمها ل,589c83cb19,https://www.spa.gov.sa/589c83cb19
-2019-07-18,Makkah,,Pakistani,male,Hadd (fixed by scripture),Drugs,Not stated,هتان كي يفعل الفاحشة بها,589c83cb19,https://www.spa.gov.sa/589c83cb19
-2019-07-18,Makkah,,Pakistani,male,Hadd (fixed by scripture),Drugs,Not stated,كسر باب احدي الغرف,589c83cb19,https://www.spa.gov.sa/589c83cb19
 2019-07-22,Makkah,,Saudi,male,Ta'zir (judge's discretion),Murder,Not stated,محمد بن احمد صغير حكمي,6bd70b6a74,https://www.spa.gov.sa/6bd70b6a74
 2019-07-23,Tabuk,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,عبدالعزيز بن سلامة بن محسن الحويطي,8e984ab9e6,https://www.spa.gov.sa/8e984ab9e6
 2019-07-25,Riyadh,,Saudi,male,Ta'zir (judge's discretion),Rape or sexual assault,Not stated,فهد بن سامر بن مرزوق الكثيري,0d1d5fb58c,https://www.spa.gov.sa/0d1d5fb58c
@@ -1257,7 +1334,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2019-09-12,Eastern Province,Hafr al-Batin,Saudi,male,Qisas (retribution),Murder,Not stated,عبدالرحمن بن علي بن هادي المري,65d27313be,https://www.spa.gov.sa/65d27313be
 2019-09-12,Makkah,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,محمد عمران محمد شافي,81d590676b,https://www.spa.gov.sa/81d590676b
 2019-09-16,Makkah,,Saudi,male,Qisas (retribution),Murder,Not stated,ضيف الله بن عطا الله بن عطية السفياني,7e0009e097,https://www.spa.gov.sa/7e0009e097
-2019-09-16,Tabuk,,,,Ta'zir (judge's discretion),Drugs,Not stated,) مسعد عوض عوض اللبان,51c53ce986,https://www.spa.gov.sa/51c53ce986
+2019-09-16,Tabuk,,,,Ta'zir (judge's discretion),Drugs,Not stated,مسعد عوض عوض اللبان,51c53ce986,https://www.spa.gov.sa/51c53ce986
 2019-09-16,Tabuk,,Egyptian,male,Ta'zir (judge's discretion),Drugs,Not stated,محمود عبدالعزيز محمود,51c53ce986,https://www.spa.gov.sa/51c53ce986
 2019-09-16,Eastern Province,Al-Ahsa,Syrian,male,Ta'zir (judge's discretion),Murder,Not stated,عبد حسن جاسم عميان,019640ecaf,https://www.spa.gov.sa/019640ecaf
 2019-09-19,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,بندر بن جهيم بن لافي العصيمي,022d6cca0d,https://www.spa.gov.sa/022d6cca0d
@@ -1281,12 +1358,14 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2019-10-27,Makkah,,,,Ta'zir (judge's discretion),Drugs,Not stated,ادريس ابكر ابراهيم حاج,e5471fec8d,https://www.spa.gov.sa/e5471fec8d
 2019-10-27,Makkah,,Yemeni,male,Ta'zir (judge's discretion),Drugs,Not stated,عطية بركات بركات الكثيري,e5471fec8d,https://www.spa.gov.sa/e5471fec8d
 2019-10-29,Al-Jouf,,Syrian,male,Ta'zir (judge's discretion),Drugs,Not stated,جميل حميدي الحمد,d901186e29,https://www.spa.gov.sa/d901186e29
-2019-10-29,Tabuk,,,,Ta'zir (judge's discretion),Drugs,Not stated,,c9033119e8,https://www.spa.gov.sa/c9033119e8
+2019-10-29,Tabuk,,,,Ta'zir (judge's discretion),Drugs,Not stated,محمد علي عبد العبابسة,c9033119e8,https://www.spa.gov.sa/c9033119e8
+2019-10-29,Tabuk,,Jordanian,male,Ta'zir (judge's discretion),Drugs,Not stated,معن احمد محمد الفساطلة,c9033119e8,https://www.spa.gov.sa/c9033119e8
 2019-11-05,Al-Jouf,,Saudi,male,,Drugs,Not stated,علي بن مستور بن مسعود بن شامخ,7937aee479,https://www.spa.gov.sa/7937aee479
 2019-11-07,Makkah,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,عبدالله بن دخيل الله بن فريح العنزي,0f8355aa32,https://www.spa.gov.sa/0f8355aa32
 2019-11-12,Al-Jouf,,Bahraini,male,Ta'zir (judge's discretion),Drugs,Not stated,علي محسن كاظم حسن,d896928ee2,https://www.spa.gov.sa/d896928ee2
 2019-11-13,Tabuk,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,هايل بن سعيد بن عفنان الارينبي الحويطي,da267d11d3,https://www.spa.gov.sa/da267d11d3
-2019-11-19,Al-Jouf,,Syrian,male,,Drugs,Not stated,محمد حمود الصوين ),5146a3c230,https://www.spa.gov.sa/5146a3c230
+2019-11-19,Al-Jouf,,Syrian,male,,Drugs,Not stated,عادل خليف الصامل,5146a3c230,https://www.spa.gov.sa/5146a3c230
+2019-11-19,Al-Jouf,,Syrian,male,,Drugs,Not stated,محمد حمود الصوين,5146a3c230,https://www.spa.gov.sa/5146a3c230
 2019-11-20,Madinah,,Yemeni,male,Ta'zir (judge's discretion),Murder,Not stated,رشاد احمد قايد النمر,1a23464b88,https://www.spa.gov.sa/1a23464b88
 2019-11-21,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,حصين بن محمد بن حسيان الدوسري,297023a1da,https://www.spa.gov.sa/297023a1da
 2019-11-22,Riyadh,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,خيال الدين رحمن الدين,a59c6c4eed,https://www.spa.gov.sa/a59c6c4eed
@@ -1505,6 +1584,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2022-10-31,Qassim,,Saudi,male,Qisas (retribution),Murder,Not stated,عبدالكريم بن رشيد بن عبدالله الصالحي,c0b8a58da0n,https://www.spa.gov.sa/c0b8a58da0n
 2022-11-10,Asir,,Saudi,male,Qisas (retribution),Murder,Not stated,فهد بن عايض بن سعيد الاحمري,5d1d5d62fbg,https://www.spa.gov.sa/5d1d5d62fbg
 2022-11-10,Riyadh,,,,Ta'zir (judge's discretion),Drugs,Not stated,محمد عرفان غلام علي,8a2264aef8m,https://www.spa.gov.sa/8a2264aef8m
+2022-11-10,Riyadh,,,,Ta'zir (judge's discretion),Drugs,Not stated,و لياقت علي محمد علي,8a2264aef8m,https://www.spa.gov.sa/8a2264aef8m
 2022-11-11,Makkah,,Ethiopian,male,Qisas (retribution),Murder,Not stated,زياد حاج يابه,5a874c5622m,https://www.spa.gov.sa/5a874c5622m
 2022-11-11,Riyadh,,Syrian,male,Ta'zir (judge's discretion),Drugs,Not stated,عبدالله شاكر الحاج خلف,bb2f943d06y,https://www.spa.gov.sa/bb2f943d06y
 2022-11-14,Eastern Province,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,قوالزار خان منت خان,2e16b6d652h,https://www.spa.gov.sa/2e16b6d652h
@@ -1518,10 +1598,12 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2022-11-19,Al-Jouf,,Syrian,male,Ta'zir (judge's discretion),Drugs,Not stated,محمد مرعي محمود الناصر,c79ed71de7j,https://www.spa.gov.sa/c79ed71de7j
 2022-11-20,Al-Jouf,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,مشهور بن عساف بن دغش الشمري,4d5bf40ebbz,https://www.spa.gov.sa/4d5bf40ebbz
 2022-11-20,Al-Jouf,,Saudi,male,Ta'zir (judge's discretion),Terrorism,Not stated,مهند بن سعود بن شهاب الرويلي,16ce16cde4f,https://www.spa.gov.sa/16ce16cde4f
-2022-11-21,Eastern Province,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,مقبل بن مبارك بن مشل ال الجرو),9ae83c9d75p,https://www.spa.gov.sa/9ae83c9d75p
+2022-11-21,Eastern Province,,,,Ta'zir (judge's discretion),Drugs,Not stated,فهد بن هندي بن ظافر الدوسري,9ae83c9d75p,https://www.spa.gov.sa/9ae83c9d75p
+2022-11-21,Eastern Province,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,مقبل بن مبارك بن مشل ال الجرو,9ae83c9d75p,https://www.spa.gov.sa/9ae83c9d75p
 2022-11-21,Al-Jouf,,Syrian,male,Ta'zir (judge's discretion),Drugs,Not stated,مهند سمير علي حسين,3ed8277cacx,https://www.spa.gov.sa/3ed8277cacx
 2022-11-23,Tabuk,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,احمد بن فريج بن سعيد العطوي,19afd7ddccn,https://www.spa.gov.sa/19afd7ddccn
-2022-11-23,Madinah,,Nigerian,male,Ta'zir (judge's discretion),Drugs,Not stated,ادريس اديموومي اديبوجو),8df4a080ffr,https://www.spa.gov.sa/8df4a080ffr
+2022-11-23,Madinah,,,,Ta'zir (judge's discretion),Drugs,Not stated,امودي سليمان تندي,8df4a080ffr,https://www.spa.gov.sa/8df4a080ffr
+2022-11-23,Madinah,,Nigerian,male,Ta'zir (judge's discretion),Drugs,Not stated,ادريس اديموومي اديبوجو,8df4a080ffr,https://www.spa.gov.sa/8df4a080ffr
 2023-03-01,Al-Baha,,,,Hadd (fixed by scripture),Murder,Not stated,صبري بن عزيز كمندار العبدلي,7fb8eff648u,https://www.spa.gov.sa/7fb8eff648u
 2023-03-01,Al-Baha,,,,Hadd (fixed by scripture),Murder,Not stated,محمد بن مناحي بن بعروص الزهراني,7fb8eff648u,https://www.spa.gov.sa/7fb8eff648u
 2023-03-01,Al-Baha,,,,Hadd (fixed by scripture),Murder,Not stated,بندر بن يحيي بن كمندار العبدلي,7fb8eff648u,https://www.spa.gov.sa/7fb8eff648u
@@ -1610,7 +1692,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2023-08-06,Riyadh,,Saudi,male,Hadd (fixed by scripture),Terrorism,Not stated,عبدالله بن حشان بن مبارك العجمي,acc1580965j,https://www.spa.gov.sa/acc1580965j
 2023-08-06,Riyadh,,Saudi,male,Hadd (fixed by scripture),Terrorism,Not stated,محمد بن زعيلي بن حسين العنزي,acc1580965j,https://www.spa.gov.sa/acc1580965j
 2023-08-08,Eastern Province,,Saudi,male,Ta'zir (judge's discretion),Rape or sexual assault,Not stated,محمد بن عقيل بن عيسي القرني,297eaf959bw,https://www.spa.gov.sa/297eaf959bw
-2023-08-10,Northern Borders,,Saudi,male,Hadd (fixed by scripture),Murder,Not stated,نائف بن,28fc98dbb5b,https://www.spa.gov.sa/28fc98dbb5b
+2023-08-10,Northern Borders,,Saudi,male,Hadd (fixed by scripture),Murder,Not stated,نائف بن علي بن يسلم الصيعري,28fc98dbb5b,https://www.spa.gov.sa/28fc98dbb5b
 2023-08-13,Eastern Province,,Saudi,male,Ta'zir (judge's discretion),Murder,Not stated,خالد بن احمد بن خليفة الشاهين,da9db4a40di,https://www.spa.gov.sa/da9db4a40di
 2023-08-14,Tabuk,,Saudi,male,Qisas (retribution),Murder,Not stated,حمود بن مشحي بن مرزوق الحويطي,419e893eaet,https://www.spa.gov.sa/419e893eaet
 2023-08-15,Makkah,,Saudi,male,Hadd (fixed by scripture),Drugs,Not stated,مشعل بن محمد بن حامد الغامدي,5493e90189e,https://www.spa.gov.sa/5493e90189e
@@ -1622,15 +1704,15 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2023-08-30,Riyadh,,Sudanese,male,Qisas (retribution),Murder,Not stated,مجدي محمد النور سلومه,949e9b7430k,https://www.spa.gov.sa/949e9b7430k
 2023-08-31,Najran,,Saudi,male,Qisas (retribution),Murder,Not stated,حسن بن خالد بن حسين الخيواني,f99b2956f5w,https://www.spa.gov.sa/f99b2956f5w
 2023-09-03,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,عبد الرحمن بن مشبب بن فهد القحطاني,44fbba1d75v,https://www.spa.gov.sa/44fbba1d75v
-2023-09-06,Eastern Province,,Saudi,male,Qisas (retribution),Murder,Not stated,,d1c81ab01ec,https://www.spa.gov.sa/d1c81ab01ec
-2023-09-06,Jazan,,Yemeni,male,Qisas (retribution),Murder,Not stated,,bb31e17e29w,https://www.spa.gov.sa/bb31e17e29w
+2023-09-06,Eastern Province,,Saudi,male,Qisas (retribution),Murder,Not stated,عبدالله بن سهاج بن شبيب العتيبي,d1c81ab01ec,https://www.spa.gov.sa/d1c81ab01ec
+2023-09-06,Jazan,,Yemeni,male,Qisas (retribution),Murder,Not stated,شتوعي حسن محمد عوله,bb31e17e29w,https://www.spa.gov.sa/bb31e17e29w
 2023-09-07,Riyadh,,,,Qisas (retribution),Murder,Not stated,سلطان بن مديسيس بن عياد العنزي,39d7a2a705j,https://www.spa.gov.sa/39d7a2a705j
 2023-09-11,Eastern Province,,Saudi,male,Qisas (retribution),Murder,Not stated,راشد بن احمد بن راشد البوعينين,6cbcf0391am,https://www.spa.gov.sa/6cbcf0391am
 2023-09-12,Madinah,,Saudi,male,Qisas (retribution),Murder,Not stated,بندر بن بدر بن خلوي الحربي,6a5c46bc0dp,https://www.spa.gov.sa/6a5c46bc0dp
 2023-09-14,Eastern Province,,Saudi,male,Qisas (retribution),Murder,Not stated,ماجد بن خالد بن ناصر السبيعي,3bc69364bdl,https://www.spa.gov.sa/3bc69364bdl
 2023-09-14,Riyadh,,,,,Terrorism,Not stated,ماجد بن موسي عواد البلوي,a68dfa9a8dw,https://www.spa.gov.sa/a68dfa9a8dw
 2023-09-14,Riyadh,,,,,Terrorism,Not stated,رئيس الرقباء,a68dfa9a8dw,https://www.spa.gov.sa/a68dfa9a8dw
-2023-09-14,Riyadh,,,,,Terrorism,Not stated,يوسف بن رضا حسن العزوني) من منسوبي,a68dfa9a8dw,https://www.spa.gov.sa/a68dfa9a8dw
+2023-09-14,Riyadh,,,,,Terrorism,Not stated,يوسف بن رضا حسن العزوني من منسوبي,a68dfa9a8dw,https://www.spa.gov.sa/a68dfa9a8dw
 2023-09-14,Riyadh,,,,,Terrorism,Not stated,زارة الدفاع بصفتهما العسكرية,a68dfa9a8dw,https://www.spa.gov.sa/a68dfa9a8dw
 2023-09-16,Asir,,Saudi,male,Qisas (retribution),Murder,Not stated,عبدالله بن حسين بن حامد الرشادي القحطاني,533e8a250ec,https://www.spa.gov.sa/533e8a250ec
 2023-09-17,Asir,,Saudi,male,Qisas (retribution),Murder,Not stated,عبد الرحمن بن مفلح بن عبد الرحمن القحطاني,adfcbf1412r,https://www.spa.gov.sa/adfcbf1412r
@@ -1856,7 +1938,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2024-08-21,Northern Borders,,Saudi,male,Qisas (retribution),Murder,Not stated,احمد بن مضيان بن ملاقي المفضلي الشمري,N2158327,https://www.spa.gov.sa/N2158327
 2024-08-21,Al-Jouf,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,نادر بن فرحان بن خميس المذهن,N2158319,https://www.spa.gov.sa/N2158319
 2024-08-22,Al-Jouf,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,عبدالله بن حمود بن مطوع الشمري,N2158792,https://www.spa.gov.sa/N2158792
-2024-08-24,Riyadh,,,,,Terrorism,Not stated,,N2159586,https://www.spa.gov.sa/N2159586
+2024-08-24,Riyadh,,Saudi,male,,Terrorism,Not stated,ظافر بن محمد بن عبد الله الشهري,N2159586,https://www.spa.gov.sa/N2159586
 2024-08-25,Al-Jouf,,Yemeni,male,Ta'zir (judge's discretion),Drugs,Not stated,احمد شيخ عوض بامعبد,N2159920,https://www.spa.gov.sa/N2159920
 2024-08-26,Eastern Province,,Saudi,male,Qisas (retribution),Murder,Not stated,عبدالله بن علي بن حسن السيهاتي,N2160618,https://www.spa.gov.sa/N2160618
 2024-08-26,Eastern Province,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,علي بن ناصر بن علي المري,N2160604,https://www.spa.gov.sa/N2160604
@@ -1869,7 +1951,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2024-08-29,Riyadh,,Indian,male,Qisas (retribution),Murder,Not stated,شيرومبا عبدالقادر عبدالرحمن,N2162420,https://www.spa.gov.sa/N2162420
 2024-08-29,Tabuk,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,عيد بن راشد بن محمد العميري,N2162385,https://www.spa.gov.sa/N2162385
 2024-08-31,Makkah,,Afghan,male,Ta'zir (judge's discretion),Drugs,Not stated,عبدالقيوم شينواري,N2163318,https://www.spa.gov.sa/N2163318
-2024-09-01,Riyadh,,,,,Terrorism,Not stated,,N2163611,https://www.spa.gov.sa/N2163611
+2024-09-01,Riyadh,,Saudi,male,,Terrorism,Not stated,عبدالله بن علي بن شرعي الشهري,N2163611,https://www.spa.gov.sa/N2163611
 2024-09-03,Makkah,,Nigerian,female,Ta'zir (judge's discretion),Drugs,Not stated,فاوسات بالجون ابايومي,N2164953,https://www.spa.gov.sa/N2164953
 2024-09-03,Makkah,,Pakistani,male,Qisas (retribution),Murder,Not stated,علي اكبر نور احمد,N2164949,https://www.spa.gov.sa/N2164949
 2024-09-05,Najran,,Saudi,male,Qisas (retribution),Murder,Not stated,عبدالله بن سالم بن مبخوت الصيعري,N2166380,https://www.spa.gov.sa/N2166380
@@ -1877,14 +1959,16 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2024-09-07,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,فهد بن محمد بن حراز العتيبي,N2167109,https://www.spa.gov.sa/N2167109
 2024-09-07,Makkah,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,شير محمد حضرة حسين,N2167102,https://www.spa.gov.sa/N2167102
 2024-09-08,Asir,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,فضل كريم,N2167403,https://www.spa.gov.sa/N2167403
-2024-09-08,Riyadh,,,,,Terrorism,Not stated,,N2167359,https://www.spa.gov.sa/N2167359
+2024-09-08,Riyadh,,Saudi,male,,Terrorism,Not stated,طلال بن علي بن خنيفس الهذلي,N2167359,https://www.spa.gov.sa/N2167359
+2024-09-08,Riyadh,,Saudi,male,,Terrorism,Not stated,مجدي بن محمد بن عطيان الكعبي,N2167359,https://www.spa.gov.sa/N2167359
+2024-09-08,Riyadh,,Saudi,male,,Terrorism,Not stated,رايد بن عامر بن مطر الكعبي,N2167359,https://www.spa.gov.sa/N2167359
 2024-09-10,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,محمد بن صايل بن بتال الثبيتي,N2168918,https://www.spa.gov.sa/N2168918
 2024-09-10,Makkah,,Nigerian,male,Ta'zir (judge's discretion),Drugs,Not stated,علي محمد ابو بكر,N2168902,https://www.spa.gov.sa/N2168902
 2024-09-12,Tabuk,,Saudi,male,Qisas (retribution),Murder,Not stated,محمود بن سويلم بن صريع العبيواني الحويطي,N2170433,https://www.spa.gov.sa/N2170433
 2024-09-12,Makkah,,Afghan,male,Ta'zir (judge's discretion),Drugs,Not stated,كله خان شينواري,N2170328,https://www.spa.gov.sa/N2170328
 2024-09-14,Najran,,Yemeni,male,Ta'zir (judge's discretion),Drugs,Not stated,صقر سالم عبد ربه العياشي,N2171249,https://www.spa.gov.sa/N2171249
 2024-09-14,Najran,,Yemeni,male,Ta'zir (judge's discretion),Drugs,Not stated,محمد علي احمد سرحان,N2171249,https://www.spa.gov.sa/N2171249
-2024-09-15,Riyadh,,,,,Terrorism,Not stated,,N2171494,https://www.spa.gov.sa/N2171494
+2024-09-15,Riyadh,,Saudi,male,,Terrorism,Not stated,مشعل بن سليمان بن حسن الغنام,N2171494,https://www.spa.gov.sa/N2171494
 2024-09-16,Asir,,Saudi,male,Qisas (retribution),Murder,Not stated,سعيد بن علي بن مشبب مطلق,N2172295,https://www.spa.gov.sa/N2172295
 2024-09-16,Tabuk,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,طلال بن سلمان بن حمدان العميري,N2172035,https://www.spa.gov.sa/N2172035
 2024-09-16,Tabuk,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,بدر بن سالم بن مبارك العميري,N2172035,https://www.spa.gov.sa/N2172035
@@ -1926,7 +2010,8 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2024-10-20,Asir,,Saudi,male,Qisas (retribution),Murder,Not stated,سويلم بن عبدالله بن سالم العمري,N2192120,https://www.spa.gov.sa/N2192120
 2024-10-20,Northern Borders,,Saudi,male,Qisas (retribution),Murder,Not stated,عوض بن سويد بن فاضل الكويكبي الرويلي,N2192098,https://www.spa.gov.sa/N2192098
 2024-10-20,Madinah,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,سيد تجميل حسين,N2191951,https://www.spa.gov.sa/N2191951
-2024-10-21,Riyadh,,,,,Terrorism,Not stated,,N2192437,https://www.spa.gov.sa/N2192437
+2024-10-21,Riyadh,,Saudi,male,,Terrorism,Not stated,خالد بن محمد بن طالع الشهري,N2192437,https://www.spa.gov.sa/N2192437
+2024-10-21,Riyadh,,Saudi,male,,Terrorism,Not stated,عمر بن ظافر بن علي الشهري,N2192437,https://www.spa.gov.sa/N2192437
 2024-10-22,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,سعود بن ذيب بن غازي المرشدي العتيبي,N2193895,https://www.spa.gov.sa/N2193895
 2024-10-22,Madinah,,Yemeni,male,Ta'zir (judge's discretion),Drugs,Not stated,يحيي محمد يحيي لطف الله,N2193835,https://www.spa.gov.sa/N2193835
 2024-10-22,Madinah,,Yemeni,male,Ta'zir (judge's discretion),Drugs,Not stated,علي عبدالله احمد عزيب,N2193835,https://www.spa.gov.sa/N2193835
@@ -1946,7 +2031,8 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2024-10-30,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,صالح بن يحيي بن عبدالكريم العلي,N2198178,https://www.spa.gov.sa/N2198178
 2024-10-30,Tabuk,,Syrian,male,Ta'zir (judge's discretion),Drugs,Not stated,محمد اسماعيل ضباب نحاس,N2197949,https://www.spa.gov.sa/N2197949
 2024-10-30,Tabuk,,Syrian,male,Ta'zir (judge's discretion),Drugs,Not stated,عبدالرزاق محمود المحمود,N2197949,https://www.spa.gov.sa/N2197949
-2024-10-31,Riyadh,,,,,Terrorism,Not stated,,N2198698,https://www.spa.gov.sa/N2198698
+2024-10-31,Riyadh,,Saudi,male,,Terrorism,Not stated,سلطان بن محمد بن كميخ العتيبي,N2198698,https://www.spa.gov.sa/N2198698
+2024-10-31,Riyadh,,Saudi,male,,Terrorism,Not stated,تركي بن محمد بن عشيش الحازمي,N2198698,https://www.spa.gov.sa/N2198698
 2024-11-02,Najran,,Saudi,male,Qisas (retribution),Murder,Not stated,علي بن عبدالهادي بن علي ال معروف الصيعري,N2199804,https://www.spa.gov.sa/N2199804
 2024-11-03,Makkah,,Saudi,male,Qisas (retribution),Murder,Not stated,فيصل بن عبث بن عبدالله الخراص العتيبي,N2200070,https://www.spa.gov.sa/N2200070
 2024-11-04,Asir,,Saudi,male,Qisas (retribution),Murder,Not stated,علي بن محمد بن عبدالرحمن ال مرعي القرني,N2200968,https://www.spa.gov.sa/N2200968
@@ -1962,7 +2048,8 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2024-11-11,Eastern Province,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,مؤيد بن سليمان بن محمد الشويمان,N2206115,https://www.spa.gov.sa/N2206115
 2024-11-12,Al-Jouf,,Jordanian,male,Ta'zir (judge's discretion),Drugs,Not stated,محمد زيدان سحمان النواصرة,N2206211,https://www.spa.gov.sa/N2206211
 2024-11-12,Al-Jouf,,Jordanian,male,Ta'zir (judge's discretion),Drugs,Not stated,سعد مليحان هليل النواصرة,N2206211,https://www.spa.gov.sa/N2206211
-2024-11-14,Riyadh,,,,,Terrorism,Not stated,,N2207462,https://www.spa.gov.sa/N2207462
+2024-11-14,Riyadh,,Saudi,male,,Terrorism,Not stated,علي بن عبدالله بن صالح الصيعري,N2207462,https://www.spa.gov.sa/N2207462
+2024-11-14,Riyadh,,Saudi,male,,Terrorism,Not stated,عبدالعزيز بن احمد بن مصلح العمري,N2207462,https://www.spa.gov.sa/N2207462
 2024-11-16,Tabuk,,Saudi,male,Qisas (retribution),Murder,Not stated,كريم بن سليمان بن عجاج الخمعلي العنزي,N2208405,https://www.spa.gov.sa/N2208405
 2024-11-16,Najran,,Yemeni,male,Ta'zir (judge's discretion),Drugs,Not stated,موسي محمد عبدالله صالح,N2208382,https://www.spa.gov.sa/N2208382
 2024-11-18,Northern Borders,,Saudi,male,Qisas (retribution),Murder,Not stated,محمد بن قادي بن سالم العنزي,N2209455,https://www.spa.gov.sa/N2209455
@@ -1985,7 +2072,8 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2024-11-27,Tabuk,,Egyptian,male,Ta'zir (judge's discretion),Drugs,Not stated,السيد عبدالعزيز عبدالهادي اسماعيل,N2214549,https://www.spa.gov.sa/N2214549
 2024-11-28,Asir,,Yemeni,male,Qisas (retribution),Murder,Not stated,اصيل علي احمد جابر,N2215623,https://www.spa.gov.sa/N2215623
 2024-11-28,Makkah,,Nigerian,male,Ta'zir (judge's discretion),Drugs,Not stated,حاكيم باباتوندي اديليكي,N2215483,https://www.spa.gov.sa/N2215483
-2024-11-30,Riyadh,,,,,Terrorism,Not stated,,N2216247,https://www.spa.gov.sa/N2216247
+2024-11-30,Riyadh,,Saudi,male,,Terrorism,Not stated,محمد بن ظافر بن ثامر العمري,N2216247,https://www.spa.gov.sa/N2216247
+2024-11-30,Riyadh,,Saudi,male,,Terrorism,Not stated,عبدالله بن خضر بن عبدالله الغامدي,N2216247,https://www.spa.gov.sa/N2216247
 2024-12-01,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,ابراهيم بن عبدالله بن ابراهيم العواد,N2216876,https://www.spa.gov.sa/N2216876
 2024-12-02,Al-Jouf,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,سالم بن سلمان بن عيد العطوي,N2217341,https://www.spa.gov.sa/N2217341
 2024-12-02,Northern Borders,,Saudi,female,Hadd (fixed by scripture),Murder,Not stated,وضيحاء بنت عبدالله بن ثنيان الشمري,N2217326,https://www.spa.gov.sa/N2217326
@@ -2000,7 +2088,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2024-12-08,Al-Jouf,,Jordanian,male,Ta'zir (judge's discretion),Drugs,Not stated,محمد عيد محمود العزازمه,N2221083,https://www.spa.gov.sa/N2221083
 2024-12-09,Asir,,Saudi,male,Qisas (retribution),Murder,Not stated,عبدالله بن علي بن جروان القحطاني,N2221759,https://www.spa.gov.sa/N2221759
 2024-12-10,Makkah,,Nigerian,female,Ta'zir (judge's discretion),Drugs,Not stated,فنملايو اومونمي بيشي,N2222375,https://www.spa.gov.sa/N2222375
-2024-12-13,Eastern Province,,Saudi,male,Qisas (retribution),Murder,Not stated,بالمنطقة الشرقية,N2224976,https://www.spa.gov.sa/N2224976
+2024-12-13,Eastern Province,,Saudi,male,Qisas (retribution),Murder,Not stated,مهند بن زهير بن علي الملا,N2224976,https://www.spa.gov.sa/N2224976
 2024-12-13,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,صالح بن عبدالهادي بن محمد ال براز الدوسري,N2224780,https://www.spa.gov.sa/N2224780
 2024-12-13,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,محمد بن عبدالله بن حماد ال حماد,N2224780,https://www.spa.gov.sa/N2224780
 2024-12-13,Al-Jouf,,Egyptian,male,Ta'zir (judge's discretion),Drugs,Not stated,هاني راتب حامد راتب,N2224717,https://www.spa.gov.sa/N2224717
@@ -2017,14 +2105,16 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2024-12-19,Al-Jouf,,Jordanian,male,Ta'zir (judge's discretion),Drugs,Not stated,عطالله علي دغيمان سالم,N2230420,https://www.spa.gov.sa/N2230420
 2024-12-19,Qassim,,Pakistani,male,Hadd (fixed by scripture),Murder,Not stated,صفت لولا انور شاه,N2230227,https://www.spa.gov.sa/N2230227
 2024-12-19,Makkah,,Pakistani,male,Ta'zir (judge's discretion),Drugs,Not stated,ميسري خان خان نواب,N2230152,https://www.spa.gov.sa/N2230152
-2024-12-22,Riyadh,,,,,Terrorism,Not stated,,N2231300,https://www.spa.gov.sa/N2231300
+2024-12-22,Riyadh,,Saudi,male,,Terrorism,Not stated,احمد بن صالح بن عبدالله الكعيبي,N2231300,https://www.spa.gov.sa/N2231300
+2024-12-22,Riyadh,,Saudi,male,,Terrorism,Not stated,عايد بن هايل بن هندي العنزي,N2231300,https://www.spa.gov.sa/N2231300
 2024-12-23,Al-Jouf,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,سلمان بن سلطان بن عودة البحيران,N2231919,https://www.spa.gov.sa/N2231919
 2024-12-24,Jazan,,Yemeni,male,Hadd (fixed by scripture),Rape or sexual assault,Not stated,يوسف علي احمد علواني,N2232712,https://www.spa.gov.sa/N2232712
 2024-12-24,Jazan,,Yemeni,male,Hadd (fixed by scripture),Rape or sexual assault,Not stated,سليمان علي محمد عبدالله,N2232712,https://www.spa.gov.sa/N2232712
 2024-12-24,Al-Jouf,,Syrian,male,Ta'zir (judge's discretion),Drugs,Not stated,عمر هيثم مندو,N2232484,https://www.spa.gov.sa/N2232484
 2024-12-25,Riyadh,,Kenyan,female,Qisas (retribution),Murder,Not stated,جاني ايمبا اوكوامبا,N2233304,https://www.spa.gov.sa/N2233304
 2024-12-25,Al-Jouf,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,محمد بن شامان بن دربي العنزي,N2233059,https://www.spa.gov.sa/N2233059
-2024-12-26,Riyadh,,,,,Terrorism,Not stated,,N2233542,https://www.spa.gov.sa/N2233542
+2024-12-26,Riyadh,,Saudi,male,,Terrorism,Not stated,عبدالرحمن بن شباب بن علي العتيبي,N2233542,https://www.spa.gov.sa/N2233542
+2024-12-26,Riyadh,,Saudi,male,,Terrorism,Not stated,ماجد بن عبدالحميد بن عبدالكريم الديحان,N2233542,https://www.spa.gov.sa/N2233542
 2024-12-28,Jazan,,Saudi,male,Hadd (fixed by scripture),Rape or sexual assault,Not stated,بدر بن محاء بن محمد مقضبي مجرشي,N2234421,https://www.spa.gov.sa/N2234421
 2024-12-29,Asir,,Saudi,male,Hadd (fixed by scripture),Murder,Not stated,علي بن عيسي بن علي عسيري,N2234664,https://www.spa.gov.sa/N2234664
 2024-12-29,Makkah,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,علي بن فهد بن عبدالله القحطاني,N2234634,https://www.spa.gov.sa/N2234634
@@ -2092,7 +2182,8 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2025-02-13,Al-Jouf,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,الريض بن جريس بن عيد الصلبي,N2261056,https://www.spa.gov.sa/N2261056
 2025-02-16,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,رائد بن عوض بن زايد العمري,N2262740,https://www.spa.gov.sa/N2262740
 2025-02-16,Najran,,Somali,male,Ta'zir (judge's discretion),Drugs,Not stated,محمد نور حسين جعل,N2262636,https://www.spa.gov.sa/N2262636
-2025-02-19,Riyadh,,,,,Terrorism,Not stated,,N2265763,https://www.spa.gov.sa/N2265763
+2025-02-19,Riyadh,,Saudi,male,,Terrorism,Not stated,سعد بن سعود بن بنيه الجعيد,N2265763,https://www.spa.gov.sa/N2265763
+2025-02-19,Riyadh,,Saudi,male,,Terrorism,Not stated,عبدالرحمن بن صالح بن صالح الزهراني,N2265763,https://www.spa.gov.sa/N2265763
 2025-02-20,Makkah,,Saudi,male,Qisas (retribution),Murder,Not stated,ثواب بن ناصر بن فراج السبيعي,N2266517,https://www.spa.gov.sa/N2266517
 2025-04-06,Eastern Province,,Indian,male,Ta'zir (judge's discretion),Drugs,Not stated,سوكهجيندر سنغ,N2293252,https://www.spa.gov.sa/N2293252
 2025-04-06,Madinah,,Nigerian,male,Ta'zir (judge's discretion),Drugs,Not stated,كاوو بكر محمد,N2293219,https://www.spa.gov.sa/N2293219
@@ -2166,9 +2257,10 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2025-06-01,Najran,,Somali,male,Ta'zir (judge's discretion),Drugs,Not stated,محمد عرب عمر عبدي,N2331713,https://www.spa.gov.sa/N2331713
 2025-06-01,Najran,,Somali,male,Ta'zir (judge's discretion),Drugs,Not stated,حمدي عبدالله عبدالرحمن علي,N2331713,https://www.spa.gov.sa/N2331713
 2025-06-02,Eastern Province,,Nepali,male,Hadd (fixed by scripture),Murder,Not stated,بوسبا راج رانابوهات,N2332467,https://www.spa.gov.sa/N2332467
-2025-06-03,Najran,,,,Ta'zir (judge's discretion),Drugs,Not stated,محمد بدل ادم فارح,N2333217,https://www.spa.gov.sa/N2333217
-2025-06-03,Najran,,,,Ta'zir (judge's discretion),Drugs,Not stated,عبدالنور احمد ياسين شيخ,N2333217,https://www.spa.gov.sa/N2333217
-2025-06-03,Najran,,,,Ta'zir (judge's discretion),Drugs,Not stated,محمد اول احمد,N2333217,https://www.spa.gov.sa/N2333217
+2025-06-03,Najran,,Somali,male,Ta'zir (judge's discretion),Drugs,Not stated,محمد بدل ادم فارح,N2333217,https://www.spa.gov.sa/N2333217
+2025-06-03,Najran,,Somali,male,Ta'zir (judge's discretion),Drugs,Not stated,عبدالنور احمد ياسين شيخ,N2333217,https://www.spa.gov.sa/N2333217
+2025-06-03,Najran,,Somali,male,Ta'zir (judge's discretion),Drugs,Not stated,محمد اول احمد علي,N2333217,https://www.spa.gov.sa/N2333217
+2025-06-03,Najran,,Somali,male,Ta'zir (judge's discretion),Drugs,Not stated,عبدالرحمن حسن محمد عبدي,N2333217,https://www.spa.gov.sa/N2333217
 2025-06-11,Al-Jouf,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,عادل بن رجيان بن مطر الحربي,N2338377,https://www.spa.gov.sa/N2338377
 2025-06-11,Najran,,Somali,male,Ta'zir (judge's discretion),Drugs,Not stated,فرحان عبدي محمد قاللا,N2338346,https://www.spa.gov.sa/N2338346
 2025-06-11,Najran,,Somali,male,Ta'zir (judge's discretion),Drugs,Not stated,مصطفي عبدي محمد اسماعيل,N2338346,https://www.spa.gov.sa/N2338346
@@ -2311,7 +2403,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2025-09-15,Tabuk,,Egyptian,male,Ta'zir (judge's discretion),Terrorism,Not stated,احمد زينهم محمد عمر,N2397468,https://www.spa.gov.sa/N2397468
 2025-09-15,Tabuk,,Egyptian,male,Ta'zir (judge's discretion),Terrorism,Not stated,رامي جمال شفيق النجار,N2397468,https://www.spa.gov.sa/N2397468
 2025-09-15,Tabuk,,Egyptian,male,Ta'zir (judge's discretion),Terrorism,Not stated,هشام عبدالحميد محمد التليس,N2397468,https://www.spa.gov.sa/N2397468
-2025-09-20,Qassim,,,,,Terrorism,Not stated,,N2403298,https://www.spa.gov.sa/N2403298
+2025-09-20,Qassim,,,,,Terrorism,Not stated,العريف  عيد بن ابراهيم بن محمد الزعبي,N2403298,https://www.spa.gov.sa/N2403298
 2025-09-30,Asir,,Saudi,male,Qisas (retribution),Murder,Not stated,مسفر بن عبيد بن عبيد ال جميح القحطاني,N2411136,https://www.spa.gov.sa/N2411136
 2025-10-01,Makkah,,Jordanian,male,Ta'zir (judge's discretion),Drugs,Not stated,زياد عادل عطوان الرباعي,N2411786,https://www.spa.gov.sa/N2411786
 2025-10-02,Qassim,,Saudi,male,Ta'zir (judge's discretion),Terrorism,Not stated,عبدالله بن سليمان بن عبدالله الفراج,N2412633,https://www.spa.gov.sa/N2412633
@@ -2441,11 +2533,13 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2026-04-09,Eastern Province,,Saudi,male,Ta'zir (judge's discretion),Terrorism,Not stated,علي بن حسن بن علي السبيتي,N2556173,https://www.spa.gov.sa/N2556173
 2026-04-11,Eastern Province,,Saudi,male,Hadd (fixed by scripture),Murder,Not stated,زيد بن علي بن حمد المري,N2557337,https://www.spa.gov.sa/N2557337
 2026-04-11,Eastern Province,,Kuwaiti,male,Hadd (fixed by scripture),Murder,Not stated,احمد جباره قريع محمد المري,N2557337,https://www.spa.gov.sa/N2557337
+2026-04-12,Riyadh,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,سلطان بن حسين بن احمد الخالدي,N2557809,https://www.spa.gov.sa/N2557809
 2026-04-12,Riyadh,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,سلطان بن حمد بن عقلا الخالدي,N2557809,https://www.spa.gov.sa/N2557809
 2026-04-12,Riyadh,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,سيف بن عطية بن احمد الرويلي,N2557809,https://www.spa.gov.sa/N2557809
 2026-04-12,Riyadh,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,شجاع بن محمد بن فرحان الخالدي,N2557809,https://www.spa.gov.sa/N2557809
 2026-04-12,Riyadh,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,عبدالرحمن بن محمد بن فرحان الخالدي,N2557809,https://www.spa.gov.sa/N2557809
 2026-04-12,Riyadh,,Jordanian,male,Ta'zir (judge's discretion),Drugs,Not stated,يوسف عبدالله منصور الخالدي,N2557809,https://www.spa.gov.sa/N2557809
+2026-04-12,Riyadh,,Jordanian,male,Ta'zir (judge's discretion),Drugs,Not stated,,N2557809,https://www.spa.gov.sa/N2557809
 2026-04-16,Eastern Province,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,فهد بن عيسي بن خلوي الحقوي,N2563428,https://www.spa.gov.sa/N2563428
 2026-04-18,Makkah,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,احمد بن نايف بن عبداللطيف الشريف,N2564625,https://www.spa.gov.sa/N2564625
 2026-04-19,Tabuk,,Saudi,male,Hadd (fixed by scripture),Murder,Not stated,نائف بن محمد بن مساعد البلوي,N2565149,https://www.spa.gov.sa/N2565149
@@ -2490,6 +2584,7 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2026-06-28,Najran,,Somali,male,Ta'zir (judge's discretion),Drugs,Not stated,احمد محمود اسماعيل عبدالرحمن,N2623074,https://www.spa.gov.sa/N2623074
 2026-06-28,Najran,,Somali,male,Ta'zir (judge's discretion),Drugs,Not stated,محمود عبدالرحمن ابراهيم حسن,N2623074,https://www.spa.gov.sa/N2623074
 2026-06-29,Madinah,,Sudanese,male,Ta'zir (judge's discretion),Drugs,Not stated,محمد ادم عبدالله عمر,N2623877,https://www.spa.gov.sa/N2623877
+2026-06-29,Madinah,,Sudanese,male,Ta'zir (judge's discretion),Drugs,Not stated,,N2623877,https://www.spa.gov.sa/N2623877
 2026-07-05,Madinah,,Sudanese,male,Ta'zir (judge's discretion),Drugs,Not stated,موسي عبدالكريم محمد عربي,N2627583,https://www.spa.gov.sa/N2627583
 2026-07-07,Tabuk,,Saudi,male,Hadd (fixed by scripture),Murder,Not stated,خالد بن غضيان بن سليم الحويطي,N2629046,https://www.spa.gov.sa/N2629046
 2026-07-13,Tabuk,,Saudi,male,Qisas (retribution),Murder,Not stated,عبيد بن احمد بن فالح البلوي,N2633007,https://www.spa.gov.sa/N2633007

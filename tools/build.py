@@ -74,7 +74,10 @@ def main():
     for r in people:
         r['child'] = 'Not known'
     for k in kids:
-        same = [r for r in people if r['date'] == k['date'] and r['child'] == 'Not known' and (not k['region'] or r['region'] == k['region'])]
+        # Matched by date and a distinctive part of the Arabic name; unmatched ones stay unshown.
+        same = [r for r in people if r['date'] == k['date'] and k['match_ar'] and k['match_ar'] in (r.get('name_ar') or '')]
+        if len(same) > 1:
+            print('child match not unique:', k['name'], len(same))
         if same:
             same[0]['child'] = 'Child at the time, per NGOs'
             same[0]['kid'] = k['name']

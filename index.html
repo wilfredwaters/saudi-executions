@@ -66,7 +66,7 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 #card .bars i{display:block;height:8px;border-radius:2px}
 #card .bars span{flex:none;width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #card p{margin:6px 0;font-size:13px}
-#details{flex:1;min-height:0;overflow:auto;padding:8px 16px 10px;font-size:13px}
+#details{flex:none;max-height:32%;overflow:auto;padding:8px 16px 10px;font-size:13px}
 #details .hd{display:flex;justify-content:space-between;align-items:center}
 #details button{padding:2px 8px;font-size:12px}
 #details.min #detIn{display:none}
@@ -77,6 +77,24 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 #about{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px}
 #about .box{background:var(--bg);border:1px solid var(--line);max-width:720px;max-height:85vh;overflow:auto;border-radius:10px;padding:18px 22px}
 #about h2{font:700 20px Georgia,serif;margin:0 0 8px}#about h3{font-size:15px;margin:16px 0 4px}
+/* Origin labels: the arc's color with a black halo. */
+#labs{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.olab{position:absolute;left:0;top:0;font:700 13px/1.15 -apple-system,'Segoe UI',Arial,sans-serif;white-space:nowrap;
+  text-shadow:0 0 3px #000,0 0 2px #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.olab.now{font-size:15px}
+/* Pies by place: area grows with the people executed there so far. */
+#pies{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.pie{position:absolute;left:0;top:0;pointer-events:auto;cursor:default}
+.pie i{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1.5px #000,0 0 6px rgba(0,0,0,.6)}
+.pie.fresh i{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #000}
+.pie em{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;font:600 12px sans-serif;font-style:normal;color:#eceae4;white-space:nowrap;text-shadow:0 0 3px #000,0 0 2px #000,1px 1px 0 #000,-1px -1px 0 #000}
+.pie b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 11px sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 2px #000}
+/* Right panel: the appeals and protests, as they come. */
+#feed{flex:1;min-height:0;overflow:auto;padding:8px 16px;border-bottom:1px solid var(--line)}
+#feed .it{border-left:4px solid;padding:2px 0 4px 8px;margin:0 0 8px;font-size:13px;opacity:.7}
+#feed .it.now{opacity:1;background:rgba(255,255,255,.05)}
+#feed .it h4{margin:0;font-size:14px}
+#feed .it p{margin:2px 0}
 /* The day's key place: a pulsing red crosshair. */
 .hl{position:absolute;left:0;top:0;pointer-events:none;z-index:2;display:none}
 .hl i{position:absolute;left:-48px;top:-48px;width:96px;height:96px;background-size:cover;animation:hlp 1.1s ease-out infinite}
@@ -123,12 +141,14 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
   <div id="row">
     <button id="play" type="button">&#9654; Play</button>
     <button id="restart" type="button" aria-label="Start again" title="Start again">&#8634;</button>
+    <button id="step" type="button" title="Step by year or by month">By year</button>
     <span class="lbl" id="chartKey"></span>
   </div>
   <canvas id="chart" aria-label="Executions by year. Click to go to a year."></canvas>
 </div>
 <div id="right">
   <div id="card" aria-live="polite"></div>
+  <div id="feed" aria-live="polite"></div>
   <div id="details"><div class="hd"><span class="l">Details: point at the map</span><button id="detMin" type="button" aria-expanded="true">Hide</button></div><div id="detIn"><p class="lbl">Point at a dot or an arc to see more.</p></div></div>
 </div>
 <div id="side">
@@ -183,13 +203,19 @@ var YEAR_S = 0.45, DETAIL_S = 12;                // seconds a year takes at 1x, 
 var DOT_PX = 7, NEW_PX = 13, NEW_DAYS = 120;     // dot size; recent dots are bigger
 var SPREAD_M = 1600;                             // dots around one place sit this far apart
 var MASS = 10;                                   // a day this big gets the crosshair
-var ARC_RISE = 0.18, STEPS = 48, FLY_S = 2.2;
+var ARC_RISE = 0.18, STEPS = 96, FLY_S = 2.2;
+var ARC_PX = 7, HALO_PX = 2.5, ARROW_PX = 30;    // the arcs' line and arrowhead
+var LANE = 0.03;                                // arcs sharing a route sit this share of its length apart
+var LABEL_WORDS = 3;                            // words per line in an origin label
+var FEED_N = 6;                                  // appeals listed in the right panel
+var PIE_MIN = 5, PIE_K = 2.3;                   // a pie's radius in px: PIE_MIN + PIE_K * sqrt(people), area grows with the count
+var STEP_S = 3;                                 // seconds a year takes at 1x when stepping by year
 var GLIDE_S = 3, DRAW_S = 3, STAY_S = 2;        // an appeal: turn to it, draw its arc, hold, turn back (real seconds)
 var MIN_KM = 3000, MAX_KM = 22000;              // camera range while showing an arc
 var PHONE_PX = 700, SNAPS = [0.3, 0.52, 0.8], MAP_MIN = 0.15, MAP_MAX = 0.9, TAP_PX = 6;
 var ZOOM_FACTOR = 30, MOVE_RATIO = 0.6;          // Cesium's default felt six times too slow on trackpads
 var DAY_MS = 864e5;
-var KIND = {un:['UN', '#6db3ff'], government:['Government', '#f6bd60'], ngo:['Rights group', '#7ae0c3'], protest:['Protest', '#ff8fab']};
+var KIND = {un:['UN', '#29c8ff'], government:['Government', '#ffd60a'], ngo:['Rights group', '#3dff8f'], protest:['Protest', '#ff4fa8']};
 // Up to ten colors for the color-by grouping; the rest share gray.
 var PALETTE = ['#ff3b30', '#ffb703', '#4cc9f0', '#80ed99', '#f72585', '#b388ff', '#ff9e6b', '#ffffff', '#2ec4b6', '#e9d8a6'];
 var REST = '#8a8f96', MAX_COLORS = PALETTE.length;
@@ -203,6 +229,7 @@ function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c
 function phone(){ return window.innerWidth <= PHONE_PX; }
 function day(d){ return Date.parse((d.length === 4 ? d + '-07-01' : d) + 'T12:00:00Z'); }
 var MON = new Intl.DateTimeFormat('en-US', {month:'long', year:'numeric', timeZone:'UTC'});
+var YEARF = new Intl.DateTimeFormat('en-US', {year:'numeric', timeZone:'UTC'});
 var DAYF = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
 
 // --- People -----------------------------------------------------------------
@@ -225,13 +252,20 @@ function catName(f, k){ return L[f][k]; }
 
 // --- Story time: s seconds of playback -> a date -------------------------------
 
+// By year (the default) each year arrives whole; by month the story runs day by day.
+var byMonth = false;
 var spans = [], total = 0;
-for(var y = FIRST; y <= LAST; y++){ var d = y >= SLOW_FROM ? DETAIL_S : YEAR_S; spans.push({y:y, s:total, d:d}); total += d; }
+function makeSpans(){
+  spans = []; total = 0;
+  for(var y = FIRST; y <= LAST; y++){ var d = y < SLOW_FROM ? YEAR_S : byMonth ? DETAIL_S : STEP_S; spans.push({y:y, s:total, d:d}); total += d; }
+}
+makeSpans();
 var END = Date.UTC(LAST, 11, 31, 12);
 function timeAt(s){
   var sp = spans[spans.length - 1];
   for(var i = 0; i < spans.length; i++){ if(spans[i].s + spans[i].d > s){ sp = spans[i]; break; } }
   var f = Math.max(0, Math.min(1, (s - sp.s) / sp.d)), a = Date.UTC(sp.y, 0, 1), b = Date.UTC(sp.y + 1, 0, 1);
+  if(!byMonth){ return Math.min(END, Date.UTC(sp.y, 11, 31, 12)); }   // the whole year at once
   return Math.min(END, a + (b - a) * f);
 }
 function sAt(t){
@@ -289,52 +323,217 @@ people.forEach(function(p, i){
   p.dot = dots.add({position:C.Cartesian3.fromDegrees(lon, lat, 30), pixelSize:DOT_PX, color:C.Color.WHITE, outlineColor:C.Color.BLACK, outlineWidth:1, show:false, id:{person:i}});
 });
 var paintedAt = -1, paintedKey = '';
+var pieMode = true;                              // pies by place, or one dot per person
 function paint(){
   // Repaint only when the date or the filters change.
-  var key = colorBy + JSON.stringify(hidden) + (off.dots ? 1 : 0);
+  var key = colorBy + JSON.stringify(hidden) + (off.dots ? 1 : 0) + pieMode;
   if(Math.abs(now - paintedAt) < DAY_MS && key === paintedKey){ return; }
   paintedAt = now; paintedKey = key;
+  paintPies();
+  regionLabels.forEach(function(e){ e.show = !pieMode || off.dots; });
   people.forEach(function(p){
-    var on = !off.dots && p.t <= now && passes(p);
+    var on = !off.dots && !pieMode && p.t <= now && passes(p);
     p.dot.show = on;
     if(!on){ return; }
     p.dot.color = C.Color.fromCssColorString(colorOf(p));
-    p.dot.pixelSize = now - p.t < NEW_DAYS * DAY_MS ? NEW_PX : DOT_PX;
+    var fresh = byMonth ? now - p.t < NEW_DAYS * DAY_MS : p.y === new Date(now).getUTCFullYear();
+    p.dot.pixelSize = fresh ? NEW_PX : DOT_PX;
   });
+}
+
+// --- Pies: everyone executed at a place so far, sliced by the color grouping -------
+//
+// HTML over the globe (a conic gradient), placed each frame like the origin labels.
+
+var pieLayer = document.createElement('div'), pies = {}, screenBoxes = [];   // screenBoxes: names placed this frame
+pieLayer.id = 'pies';
+$('map').appendChild(pieLayer);
+function paintPies(){
+  var by = {};
+  if(pieMode && !off.dots){
+    people.forEach(function(p){
+      if(p.t > now || !passes(p)){ return; }
+      var g = by[p.place] = by[p.place] || {n:0, k:{}, fresh:0};
+      var k = Math.min(p.v[colorBy], MAX_COLORS);
+      g.n++; g.k[k] = (g.k[k] || 0) + 1;
+      if(byMonth ? now - p.t < NEW_DAYS * DAY_MS : p.y === new Date(now).getUTCFullYear()){ g.fresh++; }
+    });
+  }
+  Object.keys(pies).forEach(function(n){ if(!by[n]){ pies[n].el.style.display = 'none'; pies[n].g = null; } });
+  Object.keys(by).forEach(function(n){
+    var at = D.places[n] || [23.6, 45.0], pie = pies[n];
+    if(!pie){
+      pie = pies[n] = {el:document.createElement('div'), at:C.Cartesian3.fromDegrees(at[1], at[0]), name:n};
+      pie.el.className = 'pie';
+      pie.el.innerHTML = '<i></i><b></b><em>' + esc(n) + '</em>';
+      pie.el.onmouseenter = function(ev){ pieInfo(pie, ev); };
+      pie.el.onmousemove = function(ev){ pieInfo(pie, ev); };
+      pie.el.onmouseleave = function(){ $('tip').hidden = true; };
+      pieLayer.appendChild(pie.el);
+    }
+    var g = by[n], a = 0, stops = [];
+    Object.keys(g.k).sort(function(x, y){ return x - y; }).forEach(function(k){
+      var b = a + g.k[k] / g.n * 360, col = k < MAX_COLORS ? PALETTE[k] : REST;
+      stops.push(col + ' ' + a.toFixed(2) + 'deg ' + b.toFixed(2) + 'deg'); a = b;
+    });
+    pie.g = g;
+    pie.r = PIE_MIN + PIE_K * Math.sqrt(g.n);
+    pie.el.firstChild.style.background = 'conic-gradient(' + stops.join(',') + ')';
+    pie.el.children[1].textContent = g.n.toLocaleString('en-US');
+    pie.el.classList.toggle('fresh', g.fresh > 0);
+  });
+}
+function placePies(){
+  var occ = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, viewer.camera.positionWC);
+  // Pies keep their size on screen around the kingdom, and shrink when the camera pulls far back.
+  var h = viewer.camera.positionCartographic.height, scale = Math.max(0.3, Math.min(1.4, 2.6e6 / h));
+  screenBoxes = [];
+  // Biggest first: their names win; a name that would overlap another is left off.
+  Object.keys(pies).sort(function(a, b){ return (pies[b].r || 0) - (pies[a].r || 0); }).forEach(function(n){
+    var pie = pies[n];
+    if(!pie.g){ return; }
+    var w = occ.isPointVisible(pie.at) ? C.SceneTransforms.worldToWindowCoordinates(scene, pie.at) : null;
+    if(!w){ pie.el.style.display = 'none'; return; }
+    var r = pie.r * scale, d = Math.round(2 * r);
+    pie.el.style.display = 'block';
+    pie.el.style.width = pie.el.style.height = d + 'px';
+    pie.el.style.transform = 'translate(' + Math.round(w.x - r) + 'px,' + Math.round(w.y - r) + 'px)';
+    pie.el.children[1].style.display = r > 14 ? 'block' : 'none';
+    pie.el.style.zIndex = String(10000 - Math.round(r));     // small pies over big ones
+    var em = pie.el.children[2];
+    em.style.display = 'block';
+    if(!pie.nw){ pie.nw = em.offsetWidth; }
+    var nb = [w.x - pie.nw / 2, w.y + r + 2, w.x + pie.nw / 2, w.y + r + 17];
+    var clash = screenBoxes.some(function(o){ return nb[0] < o[2] && nb[2] > o[0] && nb[1] < o[3] && nb[3] > o[1]; });
+    em.style.display = clash ? 'none' : 'block';
+    if(!clash){ screenBoxes.push(nb); }
+  });
+}
+scene.postRender.addEventListener(placePies);
+function pieInfo(pie, ev){
+  var g = pie.g;
+  if(!g){ return; }
+  var ks = Object.keys(g.k).sort(function(a, b){ return g.k[b] - g.k[a]; });
+  tip('<b>' + esc(pie.name) + '</b>: ' + g.n.toLocaleString('en-US') + ' executed to ' + (byMonth ? MON : YEARF).format(new Date(now)), ev.clientX, ev.clientY);
+  if(detOn){
+    $('detIn').innerHTML = '<h3>' + esc(pie.name) + '</h3><p>' + g.n.toLocaleString('en-US') + ' people executed here to ' + (byMonth ? MON : YEARF).format(new Date(now)) + ', as filtered. By ' + LABELS[colorBy].toLowerCase() + ':</p><dl>'
+      + ks.map(function(k){ return '<dt><span class="dot" style="display:inline-block;background:' + (k < MAX_COLORS ? PALETTE[k] : REST) + '"></span> ' + esc(+k < MAX_COLORS ? catName(colorBy, +k) : 'Others') + '</dt><dd>' + g.k[k] + ' (' + Math.round(g.k[k] / g.n * 100) + '%)</dd>'; }).join('') + '</dl>';
+  }
 }
 
 // --- Arcs: protests and appeals, to the Royal Court ----------------------------
 
 var court = C.Cartesian3.fromDegrees(D.court.lon, D.court.lat);
 var queue = [], hold = null, glide = null;      // appeals waiting, the one on show, the camera's flight
+// Arcs from the same origin share a corridor: each bows out to its own side, so they
+// pile up side by side instead of on top of one another.
+var sameRoute = {};
 var arcs = D.demands.map(function(d, i){
   var a = C.Cartographic.fromDegrees(+d.lon, +d.lat), b = C.Cartographic.fromDegrees(D.court.lon, D.court.lat);
   var g = new C.EllipsoidGeodesic(a, b), len = g.surfaceDistance, pts = [];
-  for(var k = 0; k <= STEPS; k++){
-    var f = k / STEPS, c = g.interpolateUsingFraction(f);
-    pts.push(C.Cartesian3.fromRadians(c.longitude, c.latitude, ARC_RISE * len * Math.sin(Math.PI * f)));   // rises with its own length
+  var route = (+d.lat).toFixed(1) + ',' + (+d.lon).toFixed(1), k = sameRoute[route] = (sameRoute[route] || 0) + 1;
+  var side = (k % 2 ? 1 : -1) * Math.floor(k / 2) * LANE * len;   // 0, +1, -1, +2, -2 ... lanes
+  for(var n = 0; n <= STEPS; n++){
+    var f = n / STEPS, c = g.interpolateUsingFraction(f), lift = Math.sin(Math.PI * f);
+    var p = C.Cartesian3.fromRadians(c.longitude, c.latitude, ARC_RISE * len * lift);    // rises with its own length
+    if(side){
+      var c2 = g.interpolateUsingFraction(Math.min(1, f + 0.01)), c1 = g.interpolateUsingFraction(Math.max(0, f - 0.01));
+      var dir = C.Cartesian3.subtract(C.Cartesian3.fromRadians(c2.longitude, c2.latitude), C.Cartesian3.fromRadians(c1.longitude, c1.latitude), new C.Cartesian3());
+      var out = C.Cartesian3.normalize(C.Cartesian3.cross(C.Cartesian3.normalize(p, new C.Cartesian3()), dir, new C.Cartesian3()), new C.Cartesian3());
+      p = C.Cartesian3.add(p, C.Cartesian3.multiplyByScalar(out, side * lift, out), p);
+    }
+    pts.push(p);
   }
-  var t = day(d.date), col = C.Color.fromCssColorString((KIND[d.kind] || KIND.ngo)[1]);
-  var arc = {d:d, t:t, f:0, len:len, mid:g.interpolateUsingFraction(0.5)};
-  var ent = viewer.entities.add({polyline:{positions:new C.CallbackProperty(function(){
-      return arc.f <= 0 ? [] : pts.slice(0, Math.max(2, Math.round(arc.f * STEPS) + 1));   // arc.f: how much is drawn
-    }, false), width:3, arcType:C.ArcType.NONE, material:new C.PolylineGlowMaterialProperty({glowPower:0.18, color:col}),
-    show:new C.CallbackProperty(function(){ return !off.arcs && !off['arc-' + d.kind] && now >= t; }, false)}});
-  ent.demand = i;
-  viewer.entities.add({position:C.Cartesian3.fromDegrees(+d.lon, +d.lat, 100), point:{pixelSize:7, color:col, disableDepthTestDistance:Infinity},
-    show:new C.CallbackProperty(function(){ return !off.arcs && !off['arc-' + d.kind] && now >= t; }, false)}).demand = i;
+  var t = day(d.date), hue = (KIND[d.kind] || KIND.ngo)[1], col = C.Color.fromCssColorString(hue);
+  var arc = {d:d, t:t, f:0, len:len, mid:g.interpolateUsingFraction(0.5), route:route, pts:pts, hue:hue,
+    on:function(){ return !off.arcs && !off['arc-' + d.kind] && now >= t; }};
+  function drawn(){ return Math.max(2, Math.round(arc.f * STEPS) + 1); }
+  // A bright line with a black halo.
+  viewer.entities.add({polyline:{positions:new C.CallbackProperty(function(){
+      return arc.f <= 0 ? [] : pts.slice(0, drawn());                    // arc.f: how much is drawn
+    }, false), width:ARC_PX, arcType:C.ArcType.NONE,
+    material:new C.PolylineOutlineMaterialProperty({color:col, outlineColor:C.Color.BLACK, outlineWidth:HALO_PX}),
+    show:new C.CallbackProperty(function(){ return arc.on() && arc.f > 0; }, false)}}).demand = i;
+  // The arrowhead at the tip, turned along the line as it travels.
+  viewer.entities.add({position:new C.CallbackProperty(function(){ return pts[drawn() - 1]; }, false),
+    billboard:{image:arrowImage(hue), width:ARROW_PX, height:ARROW_PX, disableDepthTestDistance:Infinity,
+      rotation:new C.CallbackProperty(function(){
+        var n = drawn() - 1, w1 = C.SceneTransforms.worldToWindowCoordinates(scene, pts[n]), w0 = C.SceneTransforms.worldToWindowCoordinates(scene, pts[Math.max(0, n - 2)]);
+        return w0 && w1 ? Math.atan2(-(w1.y - w0.y), w1.x - w0.x) : 0;
+      }, false)},
+    show:new C.CallbackProperty(function(){ return arc.on() && arc.f > 0; }, false)}).demand = i;
+  viewer.entities.add({position:C.Cartesian3.fromDegrees(+d.lon, +d.lat, 100), point:{pixelSize:9, color:col, outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity},
+    show:new C.CallbackProperty(function(){ return arc.on(); }, false)}).demand = i;
   return arc;
 });
+function arrowImage(hue){
+  // A filled arrowhead pointing right, with a black edge.
+  var c = document.createElement('canvas'); c.width = c.height = 64;
+  var x = c.getContext('2d');
+  x.beginPath(); x.moveTo(60, 32); x.lineTo(10, 8); x.lineTo(22, 32); x.lineTo(10, 56); x.closePath();
+  x.lineJoin = 'round'; x.lineWidth = 8; x.strokeStyle = '#000'; x.stroke(); x.fillStyle = hue; x.fill();
+  return c.toDataURL();
+}
+
+// --- Origin labels: who spoke, in the arc's color, stacked at each origin --------
+//
+// HTML over the globe, laid out each frame so no two stacks overlap.
+
+var labLayer = document.createElement('div');
+labLayer.id = 'labs';
+$('map').appendChild(labLayer);
+arcs.forEach(function(a){
+  var el = document.createElement('div');
+  el.className = 'olab';
+  el.style.color = a.hue;
+  var w = a.d.who.split(/\s+/), lines = [];
+  for(var n = 0; n < w.length; n += LABEL_WORDS){ lines.push(w.slice(n, n + LABEL_WORDS).join(' ')); }
+  el.innerHTML = lines.map(esc).join('<br>');
+  el.style.display = 'none';
+  labLayer.appendChild(el);
+  a.lab = el;
+});
+function placeLabels(){
+  var occ = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, viewer.camera.positionWC), boxes = screenBoxes, groups = {};
+  arcs.forEach(function(a){
+    var on = a.on() && a.f > 0;
+    if(!on){ a.lab.style.display = 'none'; return; }
+    (groups[a.route] = groups[a.route] || []).push(a);
+  });
+  Object.keys(groups).forEach(function(r){
+    var g = groups[r], at = C.Cartesian3.fromDegrees(+g[0].d.lon, +g[0].d.lat);
+    var w = occ.isPointVisible(at) ? C.SceneTransforms.worldToWindowCoordinates(scene, at) : null;
+    if(!w){ g.forEach(function(a){ a.lab.style.display = 'none'; }); return; }
+    // The stack's size: its labels, one under another, newest at the bottom.
+    g.forEach(function(a){ a.lab.style.display = 'block'; if(!a.size){ a.size = [a.lab.offsetWidth, a.lab.offsetHeight]; } });
+    var bw = Math.max.apply(null, g.map(function(a){ return a.size[0]; })), bh = g.reduce(function(h, a){ return h + a.size[1] + 3; }, 0);
+    // Try beside the origin, then above and below, then further out, until it is clear.
+    var tries = [[12, -bh / 2], [-12 - bw, -bh / 2], [-bw / 2, -bh - 12], [-bw / 2, 12]], spot = null;
+    for(var ring = 0; ring < 8 && !spot; ring++){
+      for(var n = 0; n < tries.length && !spot; n++){
+        var x = w.x + tries[n][0] + (tries[n][0] < 0 ? -1 : 1) * ring * 14 * (n < 2 ? 1 : 0), y = w.y + tries[n][1] + (n >= 2 ? (n === 2 ? -1 : 1) * ring * 14 : ring * 14 * (ring % 2 ? 1 : -1));
+        var box = [x, y, x + bw, y + bh];
+        if(!boxes.some(function(o){ return box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1]; })){ spot = box; }
+      }
+    }
+    spot = spot || [w.x + 12, w.y - bh / 2, w.x + 12 + bw, w.y + bh / 2];
+    boxes.push(spot);
+    var y = spot[1];
+    g.forEach(function(a){ a.lab.style.transform = 'translate(' + Math.round(spot[0]) + 'px,' + Math.round(y) + 'px)'; a.lab.classList.toggle('now', !!(hold && hold.arc === a)); y += a.size[1] + 3; });
+  });
+}
+scene.postRender.addEventListener(placeLabels);
 viewer.entities.add({position:court, point:{pixelSize:9, color:C.Color.fromCssColorString('#ffd166'), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity},
   label:{text:'Royal Court', font:'600 13px sans-serif', fillColor:C.Color.WHITE, outlineColor:C.Color.BLACK, outlineWidth:3, style:C.LabelStyle.FILL_AND_OUTLINE,
     pixelOffset:new C.Cartesian2(10, -10), horizontalOrigin:C.HorizontalOrigin.LEFT, disableDepthTestDistance:Infinity, distanceDisplayCondition:new C.DistanceDisplayCondition(0, 8e6)}}).court = true;
 
-// Place names for the regions, where the dots gather.
+// Place names for the regions, where the dots gather; pies carry their own.
+var regionLabels = [];
 Object.keys(D.places).forEach(function(n){
   if(L.region.indexOf(n) < 0){ return; }
   var at = D.places[n];
-  viewer.entities.add({position:C.Cartesian3.fromDegrees(at[1], at[0], 50), label:{text:n, font:'600 12px sans-serif', fillColor:C.Color.fromCssColorString('#eceae4'), outlineColor:C.Color.BLACK, outlineWidth:3,
-    style:C.LabelStyle.FILL_AND_OUTLINE, pixelOffset:new C.Cartesian2(0, 18), disableDepthTestDistance:Infinity, distanceDisplayCondition:new C.DistanceDisplayCondition(0, 5e6)}});
+  regionLabels.push(viewer.entities.add({position:C.Cartesian3.fromDegrees(at[1], at[0], 50), label:{text:n, font:'600 12px sans-serif', fillColor:C.Color.fromCssColorString('#eceae4'), outlineColor:C.Color.BLACK, outlineWidth:3,
+    style:C.LabelStyle.FILL_AND_OUTLINE, pixelOffset:new C.Cartesian2(0, 18), disableDepthTestDistance:Infinity, distanceDisplayCondition:new C.DistanceDisplayCondition(0, 5e6)}}));
 });
 
 // --- Mass execution days: a crosshair that pulses five times --------------------
@@ -355,15 +554,17 @@ var lastNow = now;
 function crosshair(){
   // A mass execution day just passed: pulse over its place.
   // Only the people the filters show count toward it.
+  // A year step passes many days at once: the biggest one gets it.
+  var best = null;
   massDays.forEach(function(m){
     if(!(lastNow < m.t && now >= m.t && playing)){ return; }
     var ps = byDay[m.date].filter(passes), counts = {};
-    if(ps.length < MASS){ return; }
+    if(ps.length < MASS || (best && best.ps.length >= ps.length)){ return; }
     ps.forEach(function(p){ counts[p.place] = (counts[p.place] || 0) + 1; });
     var top = Object.keys(counts).sort(function(a, b){ return counts[b] - counts[a]; })[0];
-    if(!D.places[top]){ return; }
-    hlMass = {at:D.places[top]}; hlFrom = performance.now(); hl.querySelector('b').textContent = DAYF.format(m.t) + ': ' + ps.length + ' executed';
+    if(D.places[top]){ best = {m:m, ps:ps, at:D.places[top]}; }
   });
+  if(best){ hlMass = {at:best.at}; hlFrom = performance.now(); hl.querySelector('b').textContent = DAYF.format(best.m.t) + ': ' + best.ps.length + ' executed'; }
   lastNow = now;
   var on = hlMass && performance.now() - hlFrom < HL_PULSES * HL_MS;
   hl.style.display = on ? 'block' : 'none';
@@ -507,7 +708,8 @@ function legend(){
   var counts = {};
   F.forEach(function(f){ counts[f] = {}; });
   people.forEach(function(p){ F.forEach(function(f){ counts[f][p.v[f]] = (counts[f][p.v[f]] || 0) + 1; }); });
-  var h = '<label><input type="checkbox" data-layer="dots"' + (off.dots ? '' : ' checked') + '> People executed (dots)</label><div class="cats">';
+  var h = '<label><input type="checkbox" data-layer="dots"' + (off.dots ? '' : ' checked') + '> People executed</label>'
+    + '<div class="cats"><button type="button" data-shape="pie" aria-pressed="' + pieMode + '">Pies by place</button><button type="button" data-shape="dot" aria-pressed="' + !pieMode + '">A dot per person</button></div><div class="cats">';
   GROUPS.forEach(function(f){
     var ks = L[f].map(function(_, k){ return k; });
     h += '<details class="grp"' + (f === colorBy ? ' open' : '') + '><summary>' + LABELS[f] + '</summary><div class="cats">'
@@ -524,6 +726,7 @@ $('key').addEventListener('change', function(ev){ var l = ev.target.dataset.laye
 $('key').addEventListener('click', function(ev){
   var b = ev.target.closest('button');
   if(!b){ return; }
+  if(b.dataset.shape){ pieMode = b.dataset.shape === 'pie'; legend(); refresh(); return; }
   if(b.dataset.arc){ off['arc-' + b.dataset.arc] = !off['arc-' + b.dataset.arc]; b.setAttribute('aria-pressed', !off['arc-' + b.dataset.arc]); return; }
   var f = b.dataset.f, k = +b.dataset.k;
   if(hidden[f][k]){ delete hidden[f][k]; } else { hidden[f][k] = true; }
@@ -532,7 +735,19 @@ $('key').addEventListener('click', function(ev){
 });
 $('colorBy').innerHTML = GROUPS.map(function(f){ return '<option value="' + f + '">' + LABELS[f] + '</option>'; }).join('');
 $('colorBy').onchange = function(){ colorBy = this.value; legend(); refresh(); };
-function refresh(){ paint(); drawChart(); card(); }
+function refresh(){ paint(); drawChart(); card(); feed(); }
+// The appeals and protests so far, newest first; the one on show is lit.
+var fedKey = '';
+function feed(){
+  var shown = arcs.filter(function(a){ return a.on() && (a.f > 0 || (hold && hold.arc === a)); }).reverse().slice(0, FEED_N);
+  var key = shown.map(function(a){ return a.d.date + a.d.who; }).join('|') + (hold ? hold.arc.d.who + hold.arc.d.date : '');
+  if(key === fedKey){ return; }
+  fedKey = key;
+  $('feed').innerHTML = '<div class="l">Appeals and protests</div>' + (shown.length ? shown.map(function(a){
+    return '<div class="it' + (hold && hold.arc === a ? ' now' : '') + '" style="border-color:' + a.hue + '"><h4 style="color:' + a.hue + '">' + esc(a.d.who) + '</h4><p class="lbl">'
+      + DAYF.format(a.t) + ' · ' + esc(a.d.place) + ' · ' + (KIND[a.d.kind] || KIND.ngo)[0] + '</p><p>' + esc(a.d.about) + '</p><p><a href="' + esc(a.d.url) + '" target="_blank" rel="noopener">Source</a></p></div>';
+  }).join('') : '<p class="lbl">None yet. They appear here as the story reaches them.</p>');
+}
 
 // --- Pointing at the map: a name at the pointer, details on the right ------------
 
@@ -575,6 +790,13 @@ new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){
 var speed = dock.speed($('play'));
 function setPlaying(on){ playing = on; $('play').innerHTML = on ? '&#10074;&#10074; Pause' : '&#9654; Play'; if(on && follow && !hold){ glideTo(viewNow()); } }
 $('play').onclick = function(){ if(!playing && s >= total){ s = 0; } setPlaying(!playing); };
+$('step').onclick = function(){
+  byMonth = !byMonth;
+  this.textContent = byMonth ? 'By month' : 'By year';
+  var t = now;
+  makeSpans();
+  seek(sAt(t));
+};
 $('restart').onclick = function(){ hold = null; queue = []; seek(0); setPlaying(true); };
 // The camera holds the kingdom; an appeal turns it away for a while (see "Appeals" below).
 function viewNow(){ return VIEWS.kingdom; }
@@ -583,7 +805,7 @@ function seek(x){
   s = Math.max(0, Math.min(total, x));
   now = timeAt(s);
   var t = new Date(now);
-  $('clock').innerHTML = MON.format(t) + '<small>' + (t.getUTCFullYear() >= SLOW_FROM ? 'each dot a person executed' : 'Amnesty\'s yearly count') + '</small>';
+  $('clock').innerHTML = (byMonth ? MON : YEARF).format(t) + '<small>' + (t.getUTCFullYear() >= SLOW_FROM ? 'each dot a person executed' : 'Amnesty\'s yearly count') + '</small>';
   // Arcs already passed are drawn whole, those to come not at all; the one on show draws itself.
   arcs.forEach(function(a){ if(!hold || hold.arc !== a){ a.f = now >= a.t && queue.indexOf(a) < 0 ? 1 : 0; } });
   refresh();
@@ -612,10 +834,11 @@ function stepHold(t){
   if(!hold){
     var a = queue.shift();
     hold = {arc:a, phase:'out', from:t};
-    if(detOn){ $('detIn').innerHTML = demandHtml(a.d); }
-    $('clock').innerHTML = MON.format(new Date(a.t)) + '<small>' + esc((KIND[a.d.kind] || KIND.ngo)[0]) + ': ' + esc(a.d.who) + '</small>';
+    feed();
+    $('clock').innerHTML = DAYF.format(new Date(a.t)) + '<small>' + esc((KIND[a.d.kind] || KIND.ngo)[0]) + ': ' + esc(a.d.who) + '</small>';
     if(follow){ glideTo(arcView(a)); }
   }
+  feed();
   var h = hold, el = (t - h.from) / 1000;
   if(h.phase === 'out' && el >= (follow ? GLIDE_S : 0)){ h.phase = 'draw'; h.from = t; return; }
   if(h.phase === 'draw'){

@@ -1,8 +1,15 @@
-date,name,region,about,source,url
-2013-01-09,Rizana Nafeek,Riyadh,"Sri Lankan domestic worker, 17 when an infant in her care died.","Radio Vaticana, citing HRW and Amnesty",https://www.archivioradiovaticana.va/storico/2013/01/11/sri_lanka_recalls_envoy_from_saudi_after_maid_beheaded/in2-654868
-2019-04-23,Mujtaba al-Sweikat,,Executed in the mass execution of 37; a minor at the time of the alleged offense.,Reprieve,https://reprieve.org/us/?p=9267
-2019-04-23,Salman Qureish,,Executed in the mass execution of 37; a minor at the time of the alleged offense.,Reprieve,https://reprieve.org/us/?p=9267
-2019-04-23,Abdulkarim al-Hawaj,,Executed in the mass execution of 37; a minor at the time of the alleged offense.,Reprieve,https://reprieve.org/us/?p=9267
-2021-06-15,Mustafa al-Darwish,Eastern Province,Convicted over protests when he was a teenager.,CBS News,https://cbsnews.com/news/saudi-arabia-mustafa-hashem-al-darwish-execution
-2025-08-21,Jalal al-Labbad,,"A juvenile at the time of the alleged offense, ESOHR says.",ESOHR 2025 annual report,https://www.esohr.org/en/%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-2025-%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D9%85-%D9%8A%D8%AD%D9%83%D9%85/
-2025-10-20,Abdullah al-Derazi,,"A juvenile at the time of the alleged offense, ESOHR says.",ESOHR 2025 annual report,https://www.esohr.org/en/%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-2025-%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D9%85-%D9%8A%D8%AD%D9%83%D9%85/
+date,name,match_ar,about,source,url
+2013-01-09,Rizana Nafeek,,"Sri Lankan domestic worker, 17 when an infant in her care died. Not in the SPA archive, so no dot.","Radio Vaticana, citing HRW and Amnesty",https://www.archivioradiovaticana.va/storico/2013/01/11/sri_lanka_recalls_envoy_from_saudi_after_maid_beheaded/in2-654868
+2016-01-02,Mishaal al-Faraj,الفراج,17 at the time of the alleged offense; one of 47 executed that day.,ESOHR,https://www.esohr.org/en/?p=554
+2016-01-02,Amin al-Ghamdi,عقالا,17 at the time of the alleged offense; one of 47 executed that day.,ESOHR,https://www.esohr.org/en/?p=554
+2016-01-02,Mustafa Abkar,ابكر,"Chadian, 14 at the time of the alleged offense; one of 47 executed that day.",ESOHR,https://www.esohr.org/en/?p=554
+2016-01-02,Ali al-Ribh,ربح,17 when he took part in protests calling for reform.,ESOHR,https://www.esohr.org/en/?p=10814
+2019-04-23,Abdulkarim al-Hawaj,الحواج,Arrested at 16 over anti-government protests; one of 37 executed that day.,Amnesty International,https://www.amnesty.org/en/latest/news/2019/04/saudi-arabia-37-put-to-death-in-shocking-execution-spree/
+2019-04-23,Mujtaba al-Sweikat,السويكت,Convicted over political charges that occurred when he was a minor.,ESOHR,https://www.esohr.org/en/?p=10814
+2019-04-23,Salman Qureish,قريش,Accused of crimes that took place when he was a juvenile.,Reprieve,https://reprieve.org/us/?p=9267
+2021-06-15,Mustafa al-Darwish,درويش,17 at the time of the protest-related offense.,ESOHR,https://www.esohr.org/en/?p=10814
+2025-08-21,Jalal al-Labbad,لباد,15 at the time of his alleged offenses.,Human Rights Watch,https://www.hrw.org/news/2025/10/20/saudi-arabia-spate-of-executions-of-child-offenders
+2025-10-20,Abdullah al-Derazi,الدرازي,Protest-related offenses allegedly committed at 17.,Human Rights Watch,https://www.hrw.org/news/2025/10/20/saudi-arabia-spate-of-executions-of-child-offenders
+2026-04-09,Ali al-Subaiti,علي بن حسن بن علي السبيتي,Alleged crimes committed when he was 12.,Human Rights Watch,https://www.hrw.org/news/2026/10/19/saudi-arabia-man-executed-for-childhood-offenses
+2026-10-17,Hassan al-Faraj,حسن بن زكي,Alleged crimes committed when he was 14.,Human Rights Watch,https://www.hrw.org/news/2026/10/19/saudi-arabia-man-executed-for-childhood-offenses
+2026-11-14,Jawad Qureiris,قريريص,Alleged crimes committed at 15 to 17.,Human Rights Watch,https://www.hrw.org/news/2026/10/19/saudi-arabia-man-executed-for-childhood-offenses
