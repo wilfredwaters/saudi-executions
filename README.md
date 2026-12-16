@@ -18,6 +18,8 @@ Royal Court. Static page, CesiumJS from a CDN: `python3 -m http.server`, open
 | `data/moments.csv` | plain-language captions for key moments; `{y:YYYY}`-style counts filled from the records | hand |
 | `data.js` | all of the above for the page | `python3 tools/build.py` |
 
+The guided tour: `tour.js` (engine, from DeKalb's Empty Seats, with its pointer tip fixed) and `tour-steps.js` (one step per control).
+
 `raw/` (git-ignored) holds SPA's statement texts; only extracted facts are published.
 
 ## Records

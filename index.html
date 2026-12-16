@@ -10,6 +10,8 @@
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
 <script src="dock.js"></script>
 <script src="data.js"></script>
+<script src="tour.js" defer></script>
+<script src="tour-steps.js" defer></script>
 <style>
 :root{--bg:#0f1114;--fg:#eceae4;--muted:#a3a7ad;--line:#33373d;--panel:rgba(15,17,20,.9);--gold:#ffb703;--panelH:230px;--mapH:52svh}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,"Segoe UI",Arial,sans-serif}
@@ -89,7 +91,7 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 #about table.chk td,#about table.chk th{border:1px solid var(--line);padding:3px 8px;text-align:left}
 /* Captions for key moments, low on the map. */
 /* Captions for key moments: in the timeline's row, small. */
-#caption{order:5;flex:1 1 100%;min-width:0;display:none;font:600 12px/1.3 -apple-system,'Segoe UI',Arial,sans-serif;color:#fff;max-height:2.7em;overflow:hidden}
+#caption{flex:none;margin:0 0 5px;min-width:0;display:none;font:600 12px/1.3 -apple-system,'Segoe UI',Arial,sans-serif;color:#fff;max-height:2.7em;overflow:hidden}
 #caption p{margin:0;display:inline}
 #caption p+p:before{content:' · '}
 #caption a{font:11px sans-serif;color:#9cc7ff;white-space:nowrap}
@@ -195,11 +197,11 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
 <button id="grab" type="button" aria-label="Drag or tap to resize the map"><span></span></button>
 <div id="sheet">
 <div id="panel">
+  <div id="caption" aria-live="polite"></div>
   <div id="row">
     <button id="play" type="button">&#9654; Play</button>
     <button id="restart" type="button" aria-label="Start again" title="Start again">&#8634;</button>
     <button id="step" type="button" title="Step by year or by month">By year</button>
-    <div id="caption" aria-live="polite"></div>
     <span class="lbl" id="chartKey"></span>
   </div>
   <canvas id="chart" aria-label="Executions by year. Click to go to a year."></canvas>
@@ -230,7 +232,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
     <select id="colorBy" aria-label="Color by"></select>
     <div class="l">Map layers and filters</div>
     <div id="key" class="lay"></div>
-    <p><button id="aboutBtn" type="button">About and sources</button></p>
+    <p><button id="aboutBtn" type="button">About and sources</button> <button id="tourBtn" type="button">Take the tour</button></p>
   </div>
 </div>
 </div>
@@ -245,7 +247,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
     <li>The <b>chart</b> at the bottom counts each year.</li>
   </ul>
   <p class="lbl">Content warning: executions, including of people who were children when accused.</p>
-  <p><button id="introPlay" class="go" type="button">&#9654; Play the story</button> <button id="introClose" type="button">Explore the map</button></p>
+  <p><button id="introPlay" class="go" type="button">&#9654; Play the story</button> <button id="introClose" type="button">Explore the map</button> <button id="introTour" type="button">Take the tour</button></p>
 </div></div>
 <div id="about" role="dialog" aria-modal="true" aria-labelledby="aboutH"><div class="box">
   <h2 id="aboutH">About this map</h2>
@@ -1323,7 +1325,10 @@ function nudge(what, k, instant){
 }
 // Arrow keys spin the globe; with Shift they turn and tilt; + and - zoom.
 document.addEventListener('keydown', function(ev){
-  if(ev.target.closest('input,select,textarea,[role=separator]') || ev.metaKey || ev.ctrlKey || ev.altKey){ return; }
+  // Not while typing, nor while the tour is open: its arrow keys step the tour.
+  var tour = document.getElementById('tour-say');
+  if(tour && tour.style.display !== 'none'){ return; }
+  if(ev.target.closest && ev.target.closest('input,select,textarea,[role=separator]') || ev.metaKey || ev.ctrlKey || ev.altKey){ return; }
   var map = ev.shiftKey ? {ArrowLeft:'left', ArrowRight:'right', ArrowUp:'tiltup', ArrowDown:'tiltdown'} : {ArrowLeft:'west', ArrowRight:'east', ArrowUp:'up', ArrowDown:'down', '+':'in', '=':'in', '-':'out'};
   var what = map[ev.key];
   if(!what){ return; }
@@ -1414,7 +1419,17 @@ setTimeout(function(){
 }, 1500);
 $('introPlay').onclick = function(){ $('intro').style.display = 'none'; seek(0); setPlaying(true); };
 $('introClose').onclick = function(){ $('intro').style.display = 'none'; seek(total); };
-window.APP = {seek:seek, total:total, viewer:viewer, people:people};
+// For the tour (tour-steps.js): set the scene each step explains.
+window.APP = {seek:seek, total:total, viewer:viewer, people:people, tab:showTab, pinOrigin:pinOrigin, pinPlace:pinPlace,
+  // Pause at the end of a year, every arc of that year drawn, the camera on the kingdom or on the year's arcs.
+  year:function(y, wide){
+    setPlaying(false); unpin(); hold = null; queue = []; hot = null;
+    seek(sAt(Date.UTC(y, 11, 31)));
+    var list = arcs.filter(function(a){ return a.d.date.slice(0, 4) === String(y) && a.on(); });
+    fly(wide && list.length ? groupView(list) : VIEWS.kingdom, 1);
+  },
+  focus:function(n){ hot = n; },
+  reset:function(){ hot = null; unpin(); showTab('legendPane'); showTab('tabNow'); seek(total); fly(VIEWS.kingdom, 1); }};
 })();
 </script>
 </body>
