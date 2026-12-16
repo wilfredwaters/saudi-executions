@@ -11,10 +11,11 @@ Royal Court. Static page, CesiumJS from a CDN: `python3 -m http.server`, open
 |---|---|---|
 | `data/executions.csv` | one row per person, from Interior Ministry statements on SPA | `tools/harvest_spa.py`, `tools/parse_spa.py` |
 | `data/alqst_2019.csv` | ALQST's named list for 2019 | hand, from alqst.org |
-| `data/annual.csv` | Amnesty yearly counts 1985-2015 (read from its chart; sum 2,208), NGO totals since | hand |
+| `data/annual.csv` | Amnesty yearly counts 1985-2015 (approximate, read from its chart; 2007 from its 2008 report), NGO totals since | hand |
 | `data/deathrow.csv` | death-row cases known to ESOHR; no official total exists | hand |
 | `data/demands.csv` | protests, appeals and condemnations, with sources | hand |
 | `data/children.csv` | people executed for offenses as children, named by NGOs | hand |
+| `data/moments.csv` | plain-language captions for key moments; `{y:YYYY}`-style counts filled from the records | hand |
 | `data.js` | all of the above for the page | `python3 tools/build.py` |
 
 `raw/` (git-ignored) holds SPA's statement texts; only extracted facts are published.

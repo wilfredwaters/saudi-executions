@@ -6,6 +6,7 @@
 #   deathrow.csv    death-row cases known to ESOHR (no official total exists)
 #   demands.csv     protests and appeals, drawn as arcs to the Royal Court
 #   children.csv    people executed for offenses when they were children
+#   moments.csv     plain-language captions for key moments, with sources
 #
 # Each person becomes a short array of indexes into lookup lists (see FIELDS),
 # so 3,000 people stay small.
@@ -95,7 +96,7 @@ def main():
 
     data = {'fields': FIELDS, 'lists': lists, 'rows': rows,
             'places': {k: list(v) for k, v in PLACES.items()}, 'court': ROYAL_COURT,
-            'annual': read('annual.csv'), 'deathrow': read('deathrow.csv'), 'demands': read('demands.csv'), 'children': kids}
+            'annual': read('annual.csv'), 'deathrow': read('deathrow.csv'), 'demands': read('demands.csv'), 'children': kids, 'moments': read('moments.csv')}
     with open(OUT, 'w') as fh:
         fh.write('window.DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     print('data.js:', len(rows), 'people,', len(data['demands']), 'demands, years', min(r[0] for r in rows)[:4], 'to', max(r[0] for r in rows)[:4])

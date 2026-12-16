@@ -1245,8 +1245,8 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2019-02-21,Makkah,,Yemeni,male,Ta'zir (judge's discretion),Drugs,Not stated,حسين علي حسين,acc6ad7c5b,https://www.spa.gov.sa/acc6ad7c5b
 2019-02-21,Makkah,,Yemeni,male,Ta'zir (judge's discretion),Drugs,Not stated,حسن محمد علي,acc6ad7c5b,https://www.spa.gov.sa/acc6ad7c5b
 2019-02-21,Makkah,,Somali,male,Ta'zir (judge's discretion),Armed robbery,Not stated,عبدالله ابو بكر صديق,23d3ae0aa9,https://www.spa.gov.sa/23d3ae0aa9
-2019-02-28,Riyadh,,,,Hadd (fixed by scripture),Murder,Not stated,,a49c7326f9,https://www.spa.gov.sa/a49c7326f9
-2019-02-28,Riyadh,,,,Hadd (fixed by scripture),Murder,Not stated,,a49c7326f9,https://www.spa.gov.sa/a49c7326f9
+2019-02-28,Riyadh,,Indian,male,Hadd (fixed by scripture),Murder,Not stated,,a49c7326f9,https://www.spa.gov.sa/a49c7326f9
+2019-02-28,Riyadh,,Indian,male,Hadd (fixed by scripture),Murder,Not stated,,a49c7326f9,https://www.spa.gov.sa/a49c7326f9
 2019-03-12,Eastern Province,Jubail,Saudi,male,Qisas (retribution),Murder,Not stated,عامر بن سالم بن مانع القحطاني,a67407d7c0,https://www.spa.gov.sa/a67407d7c0
 2019-03-13,Tabuk,,Syrian,male,Ta'zir (judge's discretion),Drugs,Not stated,احمد عبدالرحمن عبدالرزاق,89f2f33fd3,https://www.spa.gov.sa/89f2f33fd3
 2019-03-13,Madinah,,Saudi,male,Ta'zir (judge's discretion),Drugs,Not stated,خالد بن هلال عبدالقادر سليماني,312eabaaa8,https://www.spa.gov.sa/312eabaaa8
@@ -1835,11 +1835,11 @@ date,region,city,nationality,sex,basis,offense,method,name_ar,statement,link
 2024-02-25,Tabuk,,Saudi,male,Qisas (retribution),Murder,Not stated,عبدالرحمن بن عبدالله بن كرامة الصيعري,N2053840,https://www.spa.gov.sa/N2053840
 2024-02-26,Riyadh,,Saudi,male,Qisas (retribution),Murder,Not stated,عبدالعزيز بن محمد بن عبدالعزيز الجهيمي,N2054432,https://www.spa.gov.sa/N2054432
 2024-02-27,Riyadh,,,,,Terrorism,Not stated,احمد بن سعود بن صغير الشمري,N2055073,https://www.spa.gov.sa/N2055073
-2024-02-28,Asir,,,,Hadd (fixed by scripture),Murder,Not stated,حسن سالم فتيني,N2055903,https://www.spa.gov.sa/N2055903
-2024-02-28,Asir,,,,Hadd (fixed by scripture),Murder,Not stated,ابراهيم يحيي علي,N2055903,https://www.spa.gov.sa/N2055903
-2024-02-28,Asir,,Other: من,male,Hadd (fixed by scripture),Murder,Not stated,عبدالله علي درويش,N2055903,https://www.spa.gov.sa/N2055903
-2024-02-28,Asir,,Other: من,male,Hadd (fixed by scripture),Murder,Not stated,عبدالله حسن مجاري,N2055903,https://www.spa.gov.sa/N2055903
-2024-02-28,Asir,,Other: من,male,Hadd (fixed by scripture),Murder,Not stated,حمود مسعود شوعي,N2055903,https://www.spa.gov.sa/N2055903
+2024-02-28,Asir,,Yemeni,female,Hadd (fixed by scripture),Murder,Not stated,حسن سالم فتيني,N2055903,https://www.spa.gov.sa/N2055903
+2024-02-28,Asir,,Yemeni,female,Hadd (fixed by scripture),Murder,Not stated,ابراهيم يحيي علي,N2055903,https://www.spa.gov.sa/N2055903
+2024-02-28,Asir,,Yemeni,female,Hadd (fixed by scripture),Murder,Not stated,عبدالله علي درويش,N2055903,https://www.spa.gov.sa/N2055903
+2024-02-28,Asir,,Yemeni,female,Hadd (fixed by scripture),Murder,Not stated,عبدالله حسن مجاري,N2055903,https://www.spa.gov.sa/N2055903
+2024-02-28,Asir,,Yemeni,female,Hadd (fixed by scripture),Murder,Not stated,حمود مسعود شوعي,N2055903,https://www.spa.gov.sa/N2055903
 2024-03-02,Madinah,,Saudi,male,Qisas (retribution),Murder,Not stated,عبدالله ين صالح بن عائض الذيابي الرشيدي,N2057366,https://www.spa.gov.sa/N2057366
 2024-03-03,Makkah,,Saudi,male,Qisas (retribution),Murder,Not stated,فهد بن شلوان بن حجاب السودة السبيعي,N2057771,https://www.spa.gov.sa/N2057771
 2024-03-05,Makkah,,Pakistani,male,Ta'zir (judge's discretion),Murder,Not stated,خالد حسين بتوجو قربان علي,N2059128,https://www.spa.gov.sa/N2059128

@@ -77,6 +77,26 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 #about{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px}
 #about .box{background:var(--bg);border:1px solid var(--line);max-width:720px;max-height:85vh;overflow:auto;border-radius:10px;padding:18px 22px}
 #about h2{font:700 20px Georgia,serif;margin:0 0 8px}#about h3{font-size:15px;margin:16px 0 4px}
+#about table.chk{border-collapse:collapse;font-size:13px;margin:4px 0 8px}
+#about table.chk td,#about table.chk th{border:1px solid var(--line);padding:3px 8px;text-align:left}
+/* Captions for key moments, low on the map. */
+#caption{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;width:min(620px,78%);box-sizing:border-box;background:rgba(15,17,20,.9);border:1px solid var(--line);border-radius:8px;padding:10px 16px;display:none;text-align:center}
+#caption p{margin:2px 0;font:600 16px/1.35 -apple-system,'Segoe UI',Arial,sans-serif;color:#fff}
+#caption a{font:12px sans-serif;color:#9cc7ff;white-space:nowrap}
+/* The opening card. */
+#intro{position:fixed;inset:0;z-index:2500;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px}
+#intro .box{max-width:540px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px 26px;font-size:16px;line-height:1.45}
+#intro h2{font:700 30px Georgia,serif;margin:0 0 8px}
+#intro .big{font:700 46px/1 Georgia,serif;color:#ff6b60}
+#intro ul{padding-left:20px}
+#intro .go{font-size:17px;padding:8px 18px;background:#ffb703;color:#111;border:0;border-radius:6px;font-weight:700;cursor:pointer}
+/* Home countries of foreigners executed. */
+#homes{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.home{position:absolute;left:0;top:0;pointer-events:auto}
+.home i{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid #fff;box-shadow:0 0 0 1px #000;box-sizing:border-box}
+.home em{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;font:600 12px sans-serif;font-style:normal;color:#fff;white-space:nowrap;text-shadow:0 0 3px #000,0 0 2px #000,1px 1px 0 #000,-1px -1px 0 #000}
+.cats button[data-shape][aria-pressed="false"]{text-decoration:none}
+.cats button[data-shape][aria-pressed="true"]{font-weight:700}
 /* Origin labels: the arc's color with a black halo. */
 #labs{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .olab{position:absolute;left:0;top:0;font:700 13px/1.15 -apple-system,'Segoe UI',Arial,sans-serif;white-space:nowrap;
@@ -133,6 +153,7 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
     <button type="button" data-nav="tiltup" title="Tilt toward the horizon" aria-label="Tilt up">&#8599;</button><span></span><button type="button" data-nav="tiltdown" title="Look straight down" aria-label="Tilt down">&#8601;</button>
   </div>
   <div id="note" role="status" hidden></div>
+  <div id="caption" aria-live="polite"></div>
 </div>
 <div id="tip" hidden></div>
 <button id="grab" type="button" aria-label="Drag or tap to resize the map"><span></span></button>
@@ -149,7 +170,7 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 <div id="right">
   <div id="card" aria-live="polite"></div>
   <div id="feed" aria-live="polite"></div>
-  <div id="details"><div class="hd"><span class="l">Details: point at the map</span><button id="detMin" type="button" aria-expanded="true">Hide</button></div><div id="detIn"><p class="lbl">Point at a dot or an arc to see more.</p></div></div>
+  <div id="details"><div class="hd"><span class="l">Details: point at the map</span><button id="detMin" type="button" aria-expanded="true">Hide</button></div><div id="detIn"><p class="lbl">Point at a circle, a dot or an arc to see more.</p></div></div>
 </div>
 <div id="side">
   <a class="esj" href="https://wilfredwaters.github.io/gis-for-equity/">&larr; Other ESJ Apps</a>
@@ -163,26 +184,51 @@ details.grp summary{cursor:pointer;font-size:13px;min-height:24px;list-style-pos
 </div>
 </div>
 
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introH"><div class="box">
+  <h2 id="introH">Put to Death</h2>
+  <p><span class="big" id="introN"></span><br>executions announced by Saudi Arabia since 2004.</p>
+  <p>This map shows where each happened, what the government said the crime was, and who around the world protested.</p>
+  <ul>
+    <li><b>Circles</b> grow as more people are executed in a place. Their slices show the crimes.</li>
+    <li><b>Colored lines</b> are protests and appeals from governments, the UN and rights groups.</li>
+    <li>The <b>chart</b> at the bottom counts each year.</li>
+  </ul>
+  <p class="lbl">Content warning: executions, including of people who were children when accused.</p>
+  <p><button id="introPlay" class="go" type="button">&#9654; Play the story</button> <button id="introClose" type="button">Explore the map</button></p>
+</div></div>
 <div id="about" role="dialog" aria-modal="true" aria-labelledby="aboutH"><div class="box">
   <h2 id="aboutH">About this map</h2>
+  <h3>What you are looking at</h3>
+  <ul>
+    <li><b>Circles</b> sit where executions happened. A circle grows with every person executed there, from 2004 to the date on the clock. Its slices show the crimes the government named. Switch to <b>a dot per person</b> to see each one.</li>
+    <li><b>White circles</b> outside Saudi Arabia are the home countries of foreigners executed, by the nationality the statement gives.</li>
+    <li><b>Colored lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. Blue: the UN. Yellow: governments and the EU. Green: rights groups. Pink: crowds. The list is a start, not complete.</li>
+    <li>The story moves <b>a year at a time</b>. Switch to <b>by month</b> for day-by-day detail.</li>
+  </ul>
   <h3>Where the records come from</h3>
   <ul>
-    <li><b>Each dot is one person executed</b>, from the Interior Ministry's own statement, published by the Saudi Press Agency (SPA). Saudi Arabia publishes no other record: no annual total, no death-row list. We read each statement for the date, place, nationality, sex, legal basis and offense. Every dot links to its statement.</li>
-    <li>The SPA archive starts in 2004, and is nearly empty from 2010 to 2013. Where the statements fall short of a full-year count by Amnesty International or a rights group, the shortfall is drawn in gray on top of the bar: executions counted but not found in the archive.</li>
-    <li>Dots sit at the city named, or at the region's capital when only the region is named. They are spread around that point so each can be seen; the spread is not a location.</li>
-    <li><b>Before the archive</b> (1985 to 2003), the chart shows Amnesty International's yearly counts, read from its 2015 report's chart; they sum to its stated total of 2,208.</li>
-    <li>The rights groups' own yearly totals are drawn as white ticks. They build them from the same statements, with families and lawyers.</li>
+    <li><b>Each person</b> comes from the Interior Ministry's own statement, published by the Saudi Press Agency (SPA). Saudi Arabia publishes no other record: no yearly total, no death-row list. We read every statement in the SPA archive for the date, place, nationality, sex, legal basis and crime. Each person links to the statement.</li>
+    <li>Statements name the person and nationality. Where a statement gives a number but no names, the people are counted as "unnamed" (117). Where it gives no nationality, it is "Not stated" (236).</li>
+    <li>The SPA archive starts in 2004 and is nearly empty from 2010 to 2013. Where the statements fall short of a count by Amnesty International or a rights group, the shortfall is drawn in gray on top of the bar.</li>
+    <li><b>Before 2004</b> the chart shows Amnesty International's yearly counts, read from the chart in its 2015 report; treat them as approximate. 2007 uses Amnesty's stated figure of at least 158.</li>
+    <li>Rights groups' own yearly totals are white ticks. They build them from the same statements, with families and lawyers.</li>
   </ul>
+  <h3>How well the records match</h3>
+  <table class="chk"><tr><th>Year</th><th>On this map</th><th>Independent count</th></tr>
+    <tr><td>2019</td><td>185</td><td>185 (ALQST; same people, day by day)</td></tr>
+    <tr><td>2022</td><td>147</td><td>147 announced (Amnesty); 196 confirmed by the Saudi Human Rights Commission</td></tr>
+    <tr><td>2023</td><td>177</td><td>172 (Reprieve and ESOHR)</td></tr>
+    <tr><td>2024</td><td>340</td><td>345 (ESOHR)</td></tr>
+    <tr><td>2025</td><td>355</td><td>356 (ALQST)</td></tr>
+  </table>
   <h3>The groupings</h3>
   <ul>
-    <li><b>Offense</b> is read from the statement's own account, which is the prosecution's. Rights groups say many confessions were taken under torture and many "terrorism" cases punish protest.</li>
-    <li><b>Legal basis</b>: <i>qisas</i> is retribution for a killing, which the victim's family can waive; <i>hadd</i> a penalty fixed by scripture (such as armed robbery, <i>hirabah</i>); <i>ta'zir</i> a judge's discretion, which covers most drug and terrorism cases.</li>
-    <li><b>Method</b>: Saudi Arabia beheads by sword; statements rarely say so. A few name crucifixion (display of the body after beheading); a few executions by firing squad are known from the UN and the press.</li>
-    <li><b>Child at the time</b>: named by Reprieve, ESOHR, CBS and others; the statements never say a person was a child. Other people executed may also have been children.</li>
+    <li><b>Crime</b> is the government's own account, which is the prosecution's. Rights groups say many confessions were taken under torture and many "terrorism" cases punish protest.</li>
+    <li><b>Legal basis</b>: <i>qisas</i> is retribution for a killing, which the victim's family can waive; <i>hadd</i> a penalty fixed by scripture (such as armed robbery); <i>ta'zir</i> a judge's discretion, which covers most drug and terrorism cases.</li>
+    <li><b>Method</b> is rarely stated. Beheading by sword is the usual method, according to Amnesty International, but statements do not say so for each person. On 2 January 2016 the government said it used the sword in some places and firing squads in others. The UN reported seven men shot by firing squad in Abha in March 2013. About 16 people are marked "crucified": the statement says the body was displayed after execution, as the court ordered.</li>
+    <li><b>Child at the time</b>: 13 people on the map are named by Human Rights Watch, Amnesty, Reprieve or ESOHR as children when accused. Statements never say so. ESOHR counts at least 17 such executions since 2015, so others on the map may be children too. Rizana Nafeek (2013) has no SPA statement and appears only as a caption.</li>
     <li><b>Death row</b>: there is no public total. The gold diamonds are the cases ESOHR knows of, with different scopes in different years.</li>
   </ul>
-  <h3>The arcs</h3>
-  <p>Each arc is a protest, an appeal or a condemnation from a government, the UN, a rights group or a crowd. They are drawn to the Royal Court at al-Yamamah Palace in Riyadh, because a royal order is the last step before every execution. The list is a start, not complete.</p>
   <h3>Sources</h3><ul id="srcList"></ul>
   <p>Imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics). Built on CesiumJS.</p>
   <p><button id="closeAbout" type="button">Close</button></p>
@@ -210,6 +256,9 @@ var LABEL_WORDS = 3;                            // words per line in an origin l
 var FEED_N = 6;                                  // appeals listed in the right panel
 var PIE_MIN = 5, PIE_K = 2.3;                   // a pie's radius in px: PIE_MIN + PIE_K * sqrt(people), area grows with the count
 var STEP_S = 3;                                 // seconds a year takes at 1x when stepping by year
+var MOMENT_S = 4;                               // and this much more for each caption in it
+var MOMENT_DAYS = 75;                           // by month, a caption stays this long
+var HOME_K = 1.6;                               // home-country circles: radius PIE_MIN + HOME_K * sqrt(people)
 var GLIDE_S = 3, DRAW_S = 3, STAY_S = 2;        // an appeal: turn to it, draw its arc, hold, turn back (real seconds)
 var MIN_KM = 3000, MAX_KM = 22000;              // camera range while showing an arc
 var PHONE_PX = 700, SNAPS = [0.3, 0.52, 0.8], MAP_MIN = 0.15, MAP_MAX = 0.9, TAP_PX = 6;
@@ -220,7 +269,7 @@ var KIND = {un:['UN', '#29c8ff'], government:['Government', '#ffd60a'], ngo:['Ri
 var PALETTE = ['#ff3b30', '#ffb703', '#4cc9f0', '#80ed99', '#f72585', '#b388ff', '#ff9e6b', '#ffffff', '#2ec4b6', '#e9d8a6'];
 var REST = '#8a8f96', MAX_COLORS = PALETTE.length;
 var LABELS = {region:'Execution location', city:'City', nationality:'Nationality', sex:'Sex', basis:'Legal basis', offense:'Offense',
-  method:'Method', child:'Child at the time of the offense', source:'Record from'};
+  method:'Method (rarely stated)', child:'Child at the time of the offense', source:'Record from'};
 var GROUPS = ['offense', 'nationality', 'child', 'region', 'basis', 'method', 'sex'];   // shown as filters, in this order
 var SHOW_CATS = 12;                              // categories listed before "more"
 
@@ -252,12 +301,35 @@ function catName(f, k){ return L[f][k]; }
 
 // --- Story time: s seconds of playback -> a date -------------------------------
 
+// Captions for key moments, in plain words; numbers in braces come from the records:
+// {y:2024} people that year, {d:2016-01-02} that day, {drugs:2025} for drugs that year,
+// {fdrugs:2025} foreigners among them, {total} all to that date.
+var moments = (D.moments || []).map(function(m){ return {t:day(m.date), y:+m.date.slice(0, 4), m:m}; });
+function momentText(o){
+  var DRUGS = L.offense.indexOf('Drugs'), SAUDI = L.nationality.indexOf('Saudi'), NONE = L.nationality.indexOf('Not stated');
+  return o.m.text.replace(/\{(\w+)(?::([\d-]+))?\}/g, function(_, k, a){
+    var n = people.filter(function(p){
+      if(k === 'total'){ return p.t <= o.t; }
+      if(k === 'd'){ return p.date === a; }
+      if(p.y !== +a){ return false; }
+      if(k === 'drugs'){ return p.v.offense === DRUGS; }
+      if(k === 'fdrugs'){ return p.v.offense === DRUGS && p.v.nationality !== SAUDI && p.v.nationality !== NONE; }
+      return true;
+    }).length;
+    return n.toLocaleString('en-US');
+  });
+}
+
 // By year (the default) each year arrives whole; by month the story runs day by day.
 var byMonth = false;
 var spans = [], total = 0;
 function makeSpans(){
   spans = []; total = 0;
-  for(var y = FIRST; y <= LAST; y++){ var d = y < SLOW_FROM ? YEAR_S : byMonth ? DETAIL_S : STEP_S; spans.push({y:y, s:total, d:d}); total += d; }
+  for(var y = FIRST; y <= LAST; y++){
+    var d = y < SLOW_FROM ? YEAR_S : byMonth ? DETAIL_S : STEP_S;
+    if(!byMonth){ d += MOMENT_S * moments.filter(function(m){ return m.y === y; }).length; }   // time to read the captions
+    spans.push({y:y, s:total, d:d}); total += d;
+  }
 }
 makeSpans();
 var END = Date.UTC(LAST, 11, 31, 12);
@@ -388,13 +460,21 @@ function placePies(){
   // Pies keep their size on screen around the kingdom, and shrink when the camera pulls far back.
   var h = viewer.camera.positionCartographic.height, scale = Math.max(0.3, Math.min(1.4, 2.6e6 / h));
   screenBoxes = [];
-  // Biggest first: their names win; a name that would overlap another is left off.
-  Object.keys(pies).sort(function(a, b){ return (pies[b].r || 0) - (pies[a].r || 0); }).forEach(function(n){
+  // First where each pie sits; the circles are kept clear of names and labels.
+  var shown = [];
+  Object.keys(pies).forEach(function(n){
     var pie = pies[n];
     if(!pie.g){ return; }
     var w = occ.isPointVisible(pie.at) ? C.SceneTransforms.worldToWindowCoordinates(scene, pie.at) : null;
     if(!w){ pie.el.style.display = 'none'; return; }
-    var r = pie.r * scale, d = Math.round(2 * r);
+    var r = pie.r * scale;
+    pie.box = [w.x - r, w.y - r, w.x + r, w.y + r];
+    screenBoxes.push(pie.box);
+    shown.push({pie:pie, w:w, r:r});
+  });
+  // Biggest first: their names win; a name that would overlap is left off.
+  shown.sort(function(a, b){ return b.r - a.r; }).forEach(function(o){
+    var pie = o.pie, w = o.w, r = o.r, d = Math.round(2 * r);
     pie.el.style.display = 'block';
     pie.el.style.width = pie.el.style.height = d + 'px';
     pie.el.style.transform = 'translate(' + Math.round(w.x - r) + 'px,' + Math.round(w.y - r) + 'px)';
@@ -404,12 +484,71 @@ function placePies(){
     em.style.display = 'block';
     if(!pie.nw){ pie.nw = em.offsetWidth; }
     var nb = [w.x - pie.nw / 2, w.y + r + 2, w.x + pie.nw / 2, w.y + r + 17];
-    var clash = screenBoxes.some(function(o){ return nb[0] < o[2] && nb[2] > o[0] && nb[1] < o[3] && nb[3] > o[1]; });
+    var clash = screenBoxes.some(function(o){ return o !== pie.box && nb[0] < o[2] && nb[2] > o[0] && nb[1] < o[3] && nb[3] > o[1]; });
     em.style.display = clash ? 'none' : 'block';
     if(!clash){ screenBoxes.push(nb); }
   });
 }
 scene.postRender.addEventListener(placePies);
+
+// --- Home countries of the foreigners executed: a white circle at each capital ----
+// Sized like the pies by the people executed to date; nationality as the statement gives it.
+var HOMES = {Pakistani:['Pakistan',33.69,73.06], Yemeni:['Yemen',15.37,44.19], Ethiopian:['Ethiopia',9.03,38.74], Syrian:['Syria',33.51,36.29],
+  Egyptian:['Egypt',30.04,31.24], Nigerian:['Nigeria',9.08,7.40], Jordanian:['Jordan',31.95,35.93], Somali:['Somalia',2.05,45.32],
+  Sudanese:['Sudan',15.50,32.56], Afghan:['Afghanistan',34.53,69.17], Indian:['India',28.61,77.21], Bangladeshi:['Bangladesh',23.81,90.41],
+  Iraqi:['Iraq',33.31,44.37], Chadian:['Chad',12.13,15.06], Filipino:['Philippines',14.60,120.98], 'Sri Lankan':['Sri Lanka',6.93,79.86],
+  Iranian:['Iran',35.69,51.39], Burmese:['Myanmar',19.76,96.08], Indonesian:['Indonesia',-6.21,106.85], Nepali:['Nepal',27.72,85.32],
+  Bahraini:['Bahrain',26.23,50.59], Beninese:['Benin',6.50,2.60], Eritrean:['Eritrea',15.32,38.93], Kenyan:['Kenya',-1.29,36.82],
+  Palestinian:['Palestine',31.90,35.20], Ghanaian:['Ghana',5.60,-0.19], Malian:['Mali',12.64,-8.00], Turkish:['Turkey',39.93,32.86],
+  Lebanese:['Lebanon',33.89,35.50], Omani:['Oman',23.59,58.38], Thai:['Thailand',13.76,100.50], Mauritanian:['Mauritania',18.08,-15.98],
+  Qatari:['Qatar',25.29,51.53], Djiboutian:['Djibouti',11.59,43.15], American:['United States',38.90,-77.04], Ugandan:['Uganda',0.35,32.58],
+  Kuwaiti:['Kuwait',29.38,47.99]};
+var homeLayer = document.createElement('div'), homes = {};
+homeLayer.id = 'homes';
+$('map').appendChild(homeLayer);
+function paintHomes(){
+  var by = {};
+  if(!off.homes){
+    people.forEach(function(p){
+      var h = HOMES[L.nationality[p.v.nationality]];
+      if(h && p.t <= now && passes(p)){ by[h[0]] = (by[h[0]] || 0) + 1; }
+    });
+  }
+  Object.keys(HOMES).forEach(function(k){
+    var h = HOMES[k], n = by[h[0]] || 0, o = homes[h[0]];
+    if(!o){
+      o = homes[h[0]] = {el:document.createElement('div'), at:C.Cartesian3.fromDegrees(h[2], h[1])};
+      o.el.className = 'home';
+      o.el.innerHTML = '<i></i><em></em>';
+      o.el.title = 'People from ' + h[0] + ' executed in Saudi Arabia';
+      homeLayer.appendChild(o.el);
+    }
+    o.n = n;
+    o.r = n ? PIE_MIN + HOME_K * Math.sqrt(n) : 0;
+    o.el.lastChild.textContent = h[0] + ' · ' + n.toLocaleString('en-US');
+    if(!n){ o.el.style.display = 'none'; }
+  });
+}
+function placeHomes(){
+  var occ = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, viewer.camera.positionWC);
+  var h = viewer.camera.positionCartographic.height, scale = Math.max(0.3, Math.min(1.4, 2.6e6 / h));
+  // After the pies, so their names keep clear; biggest first.
+  Object.keys(homes).map(function(k){ return homes[k]; }).filter(function(o){ return o.n; }).sort(function(a, b){ return b.n - a.n; }).forEach(function(o){
+    var w = occ.isPointVisible(o.at) ? C.SceneTransforms.worldToWindowCoordinates(scene, o.at) : null;
+    if(!w){ o.el.style.display = 'none'; return; }
+    var r = o.r * scale, d = Math.round(2 * r);
+    o.el.style.display = 'block';
+    o.el.style.width = o.el.style.height = d + 'px';
+    o.el.style.transform = 'translate(' + Math.round(w.x - r) + 'px,' + Math.round(w.y - r) + 'px)';
+    var em = o.el.lastChild;
+    em.style.display = 'block';
+    var nw = em.offsetWidth, nb = [w.x - nw / 2, w.y + r + 2, w.x + nw / 2, w.y + r + 17];
+    var clash = screenBoxes.some(function(b){ return nb[0] < b[2] && nb[2] > b[0] && nb[1] < b[3] && nb[3] > b[1]; });
+    em.style.display = clash ? 'none' : 'block';
+    if(!clash){ screenBoxes.push(nb); }
+  });
+}
+scene.postRender.addEventListener(placeHomes);
 function pieInfo(pie, ev){
   var g = pie.g;
   if(!g){ return; }
@@ -637,6 +776,8 @@ function drawChart(){
   }
   cx.globalAlpha = 1;
 
+  // Captions: a small white dot above their year.
+  moments.forEach(function(m){ cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(xOf(m.y) + bw / 2, PAD_T + 3, 2.5, 0, 2 * Math.PI); cx.fill(); });
   // Death row cases known to ESOHR: gold diamonds.
   if(!off.deathrow && !isF){
     D.deathrow.forEach(function(d){
@@ -669,9 +810,9 @@ function chartTip(ev){
   var shown = people.filter(function(p){ return p.y === y && passes(p); }).length;
   var bits = [];
   if(row[y]){ bits.push(shown + ' of ' + row[y] + ' in the records' + (shown < row[y] ? ' (filtered)' : '')); }
-  if(row[y] && annual[y]){ bits.push(annual[y] + ' recorded by Amnesty' + (partial[y] ? ', ' + partial[y] : '')); }
-  else if(annual[y]){ bits.push(annual[y] + ' recorded by Amnesty' + (partial[y] ? ', ' + partial[y] : '')); }
-  else { bits.push('No records'); }
+  if(annual[y]){ bits.push(annual[y] + ' recorded by Amnesty' + (partial[y] ? ', ' + partial[y] : '')); }
+  if(!row[y] && !annual[y]){ bits.push('No records'); }
+  moments.forEach(function(m){ if(m.y === y){ bits.push('<i>' + esc(momentText(m)) + '</i>'); } });
   if(ngo[y]){ bits.push(ngo[y] + ' counted by rights groups'); }
   D.deathrow.forEach(function(d){ if(+d.year === y){ bits.push(d.count + ' known on death row (' + d.scope + ')'); } });
   tip('<b>' + y + '</b><br>' + bits.join('<br>'), ev.clientX, ev.clientY);
@@ -719,7 +860,8 @@ function legend(){
   });
   h += '</div><label><input type="checkbox" data-layer="arcs"' + (off.arcs ? '' : ' checked') + '> Protests and appeals (arcs)</label><div class="cats">'
     + Object.keys(KIND).map(function(k){ return '<button type="button" data-arc="' + k + '" aria-pressed="' + !off['arc-' + k] + '"><span class="sw" style="background:' + KIND[k][1] + '"></span>' + KIND[k][0] + '</button>'; }).join('')
-    + '</div><label><input type="checkbox" data-layer="deathrow"' + (off.deathrow ? '' : ' checked') + '> Known death-row cases (chart)</label>';
+    + '</div><label><input type="checkbox" data-layer="homes"' + (off.homes ? '' : ' checked') + '> Home countries of foreigners executed</label>'
+    + '<label><input type="checkbox" data-layer="deathrow"' + (off.deathrow ? '' : ' checked') + '> Known death-row cases (chart)</label>';
   $('key').innerHTML = h;
 }
 $('key').addEventListener('change', function(ev){ var l = ev.target.dataset.layer; if(l){ off[l] = !ev.target.checked; refresh(); } });
@@ -735,7 +877,18 @@ $('key').addEventListener('click', function(ev){
 });
 $('colorBy').innerHTML = GROUPS.map(function(f){ return '<option value="' + f + '">' + LABELS[f] + '</option>'; }).join('');
 $('colorBy').onchange = function(){ colorBy = this.value; legend(); refresh(); };
-function refresh(){ paint(); drawChart(); card(); feed(); }
+function refresh(){ paint(); paintHomes(); drawChart(); card(); feed(); caption(); }
+// The captions on show: this year's, or by month the last few weeks'.
+var capKey = '';
+function caption(){
+  var y = new Date(now).getUTCFullYear();
+  var on = moments.filter(function(m){ return byMonth ? now >= m.t && now - m.t < MOMENT_DAYS * DAY_MS : m.y === y; });
+  var key = on.map(function(m){ return m.m.date; }).join();
+  if(key === capKey){ return; }
+  capKey = key;
+  $('caption').style.display = on.length ? 'block' : 'none';
+  $('caption').innerHTML = on.map(function(m){ return '<p>' + esc(momentText(m)) + ' <a href="' + esc(m.m.url) + '" target="_blank" rel="noopener">' + esc(m.m.source) + '</a></p>'; }).join('');
+}
 // The appeals and protests so far, newest first; the one on show is lit.
 var fedKey = '';
 function feed(){
@@ -805,7 +958,8 @@ function seek(x){
   s = Math.max(0, Math.min(total, x));
   now = timeAt(s);
   var t = new Date(now);
-  $('clock').innerHTML = (byMonth ? MON : YEARF).format(t) + '<small>' + (t.getUTCFullYear() >= SLOW_FROM ? 'each dot a person executed' : 'Amnesty\'s yearly count') + '</small>';
+  var sofar = people.filter(function(p){ return p.t <= now; }).length;
+  $('clock').innerHTML = (byMonth ? MON : YEARF).format(t) + '<small>' + (t.getUTCFullYear() >= SLOW_FROM ? sofar.toLocaleString('en-US') + ' executions announced since 2004' : 'Amnesty International\'s yearly count') + '</small>';
   // Arcs already passed are drawn whole, those to come not at all; the one on show draws itself.
   arcs.forEach(function(a){ if(!hold || hold.arc !== a){ a.f = now >= a.t && queue.indexOf(a) < 0 ? 1 : 0; } });
   refresh();
@@ -974,9 +1128,13 @@ fly(VIEWS.kingdom, 0);
 setTimeout(function(){
   var y = parseInt(location.hash.slice(1), 10);
   if(y >= FIRST && y <= LAST){ seek(sAt(Date.UTC(y, 0, 1))); return; }
-  seek(0);
-  setPlaying(true);
+  seek(total);
+  $('introN').textContent = people.length.toLocaleString('en-US');
+  $('intro').style.display = 'flex';
+  $('introPlay').focus();
 }, 1500);
+$('introPlay').onclick = function(){ $('intro').style.display = 'none'; seek(0); setPlaying(true); };
+$('introClose').onclick = function(){ $('intro').style.display = 'none'; seek(total); };
 window.APP = {seek:seek, total:total, viewer:viewer, people:people};
 })();
 </script>

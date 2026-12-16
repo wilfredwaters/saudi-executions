@@ -78,6 +78,10 @@ def nation(s):
     if not m:
         return None, None
     word = m.group(1)
+    # "من الجنسية اليمنية": the adjective follows instead.
+    after = re.match(r'\s*([\u0621-\u064a]+)', s[m.end():]) if word == 'من' else None
+    if after:
+        word = after.group(1)
     female = word.endswith('ه') or word.endswith('ة')
     for stem, name in NATIONS:
         if stem in word:
@@ -371,6 +375,11 @@ def main():
             near = text[at:end] + re.split(r'\sعلي\s', text[end:end + 160])[0]
             return (name,) + nation(near)
         who = [fill(*w) for w in who]
+        # "جميعهم من الجنسية اليمنية" ("all of them Yemeni") covers any still blank.
+        m = re.search(r'(?:جميعهم|كلهم)\s+([^،.]{0,40}الجن[\u0621-\u064a]{0,2}سي[هة](?:\s+[\u0621-\u064a]+)?)', text)
+        if m and len(who) > 1:
+            allnat = nation(m.group(1))
+            who = [w if w[1] else (w[0],) + allnat for w in who]
         who = [(None if w[0] and JUNK.search(w[0]) else w[0], w[1], w[2]) for w in who]   # debris left: a person, unnamed
         for name, nat, fem in who:
             # The same person announced twice (a re-issued statement) counts once.
