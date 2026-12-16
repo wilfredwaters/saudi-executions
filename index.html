@@ -135,6 +135,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
 .home{position:absolute;left:0;top:0;pointer-events:auto}
 .home i{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid #fff;box-shadow:0 0 0 1px #000;box-sizing:border-box}
 .home em{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;font:600 12px sans-serif;font-style:normal;color:#fff;white-space:nowrap;text-shadow:0 0 3px #000,0 0 2px #000,1px 1px 0 #000,-1px -1px 0 #000}
+.home em small{display:block;text-align:center;font:400 11px sans-serif;color:#c8ccd2}
 .cats button[data-shape][aria-pressed="false"]{text-decoration:none}
 .cats button[data-shape][aria-pressed="true"]{font-weight:700}
 /* Origin labels: the arc's color with a black halo. */
@@ -254,7 +255,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
   <h3>What you are looking at</h3>
   <ul>
     <li><b>Circles</b> sit where executions happened. A circle grows with every person executed there, from 2004 to the date at the top right. The list at the top left ranks the places; point at one for its story. Its slices show the crimes the government named. Switch to <b>a dot per person</b> to see each one.</li>
-    <li><b>White circles</b> outside Saudi Arabia are the home countries of foreigners executed, by the nationality the statement gives.</li>
+    <li><b>White circles</b> outside Saudi Arabia are the home countries of foreigners executed, by the nationality the Saudi statement gives, counted from 2004. From mid-2008 a gray second line gives Amnesty International's count for 1985 to May 2008: a different source, read from a chart, so approximate. The two overlap for 2004 to 2008 and are never added together.</li>
     <li><b>Executed since 1985</b>, top right, adds each year at the higher of two numbers: the people in the government's own statements, or a rights group's count where there is one (Amnesty's to 2014; ALQST, ESOHR and others from 2019). So it is a floor: at least this many. Before 2004, and in 2010 to 2013 when the government's archive is almost empty, it rests on Amnesty's counts, read from its charts. With a filter on, it counts only the statements, from 2004.</li>
     <li><b>Dashed lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. Their color says who sent them: blue the UN, lime governments and the EU, violet rights groups, green political parties and religious bodies, white crowds. A hollow ring marks where each was sent from. On the chart they are the striped bars rising above the line. Playing by year, everything said in a year is shown at once; by month, everything said on a day. Lines from earlier years turn gray and lose their labels; point at a line, or at a place in the Places list, to see only what was sent from there. The list is a start, not complete; each entry links to its source.</li>
     <li>The <b>chart</b> counts each year: protests and appeals rise above the line, executions hang below it.</li>
@@ -570,6 +571,10 @@ var HOMES = {Pakistani:['Pakistan',33.69,73.06], Yemeni:['Yemen',15.37,44.19], E
   Lebanese:['Lebanon',33.89,35.50], Omani:['Oman',23.59,58.38], Thai:['Thailand',13.76,100.50], Mauritanian:['Mauritania',18.08,-15.98],
   Qatari:['Qatar',25.29,51.53], Djiboutian:['Djibouti',11.59,43.15], American:['United States',38.90,-77.04], Ugandan:['Uganda',0.35,32.58],
   Kuwaiti:['Kuwait',29.38,47.99]};
+// Amnesty's count by nationality, 1985 to May 2008: a different source from the Saudi
+// statements, so it is shown beside them, never added to them. Read once that date has passed.
+var AMN_NAT = {}, AMN_NAT_AT = Date.UTC(2008, 5, 1);
+D.amnestyNat.forEach(function(a){ var h = HOMES[a.nationality]; if(h){ AMN_NAT[h[0]] = +a.count; } });
 var homeLayer = document.createElement('div'), homes = {};
 homeLayer.id = 'homes';
 $('map').appendChild(homeLayer);
@@ -590,10 +595,11 @@ function paintHomes(){
       o.el.title = 'People from ' + h[0] + ' executed in Saudi Arabia';
       homeLayer.appendChild(o.el);
     }
-    o.n = n;
-    o.r = n ? PIE_MIN + HOME_K * Math.sqrt(n) : 0;
-    o.el.lastChild.textContent = h[0] + ' · ' + n.toLocaleString('en-US');
-    if(!n){ o.el.style.display = 'none'; }
+    var amn = !off.homes && !filtered() && now >= AMN_NAT_AT ? AMN_NAT[h[0]] || 0 : 0;
+    o.n = n || amn;
+    o.r = o.n ? PIE_MIN + HOME_K * Math.sqrt(n || 1) : 0;
+    o.el.lastChild.innerHTML = esc(h[0]) + ' · ' + n.toLocaleString('en-US') + (amn ? ' (Saudi, since 2004)<small>Amnesty: about ' + amn + ' (1985 to May 2008)</small>' : '');
+    if(!o.n){ o.el.style.display = 'none'; }
   });
 }
 function placeHomes(){
@@ -609,7 +615,7 @@ function placeHomes(){
     o.el.style.transform = 'translate(' + Math.round(w.x - r) + 'px,' + Math.round(w.y - r) + 'px)';
     var em = o.el.lastChild;
     em.style.display = 'block';
-    var nw = em.offsetWidth, nb = [w.x - nw / 2, w.y + r + 2, w.x + nw / 2, w.y + r + 17];
+    var nw = em.offsetWidth, nb = [w.x - nw / 2, w.y + r + 2, w.x + nw / 2, w.y + r + 2 + em.offsetHeight];
     var clash = screenBoxes.some(function(b){ return nb[0] < b[2] && nb[2] > b[0] && nb[1] < b[3] && nb[3] > b[1]; });
     em.style.display = clash ? 'none' : 'block';
     if(!clash){ screenBoxes.push(nb); }
@@ -1438,7 +1444,8 @@ $('me').onclick = function(){
 // --- About, layout, start ---------------------------------------------------------------
 
 var SOURCES = [['Saudi Press Agency: Interior Ministry statements', 'https://www.spa.gov.sa/'], ['ALQST: List of executions in Saudi Arabia in 2019', 'https://www.alqst.org/en/saudi-executions-2019'],
-  ['Amnesty International: Killing in the name of justice (2015)', 'https://www.amnesty.org/en/documents/mde23/2092/2015/en/']]
+  ['Amnesty International: Killing in the name of justice (2015)', 'https://www.amnesty.org/en/documents/mde23/2092/2015/en/'],
+  ['Amnesty International: Affront to justice, nationalities 1985 to May 2008 (2008)', D.amnestyNat[0].url]]
   .concat(D.annual.filter(function(a){ return a.kind === 'ngo total'; }).map(function(a){ return [a.source + ' (' + a.year + ')', a.url]; }))
   .concat(D.deathrow.map(function(d){ return [d.source + ', death row (' + d.year + ')', d.url]; }))
   .concat(D.children.map(function(c){ return [c.source + ': ' + c.name, c.url]; }))
