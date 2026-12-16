@@ -362,8 +362,14 @@ def main():
         def fill(name, nat, fem):
             if nat or not name or len(name.split()) < 2:
                 return name, nat, fem
+            # Up to the deed ("على ..."), so a victim's nationality is never taken: a plural
+            # after the last of several names ("و/ B - بحرينيي الجنسية -") covers them all.
             at = text.find(' '.join(name.split()[:2]))
-            return (name,) + (nation(text[at:at + len(name) + 40]) if at >= 0 else (nat, fem))
+            if at < 0:
+                return name, nat, fem
+            end = at + len(name)
+            near = text[at:end] + re.split(r'\sعلي\s', text[end:end + 160])[0]
+            return (name,) + nation(near)
         who = [fill(*w) for w in who]
         who = [(None if w[0] and JUNK.search(w[0]) else w[0], w[1], w[2]) for w in who]   # debris left: a person, unnamed
         for name, nat, fem in who:
