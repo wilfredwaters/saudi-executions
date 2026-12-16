@@ -221,7 +221,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
   <p class="sub">Every execution Saudi Arabia announced, as its Interior Ministry told it, and the protests and appeals that tried to stop them. Content warning: executions.</p>
   <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="legendPane" aria-selected="true">Legend</button><button type="button" role="tab" data-tab="tabPlaces" aria-selected="false">Places <span id="placesN"></span></button></div>
   <div id="tabPlaces" class="tab" role="tabpanel" hidden>
-  <div id="places"><div class="l">Protests and appeals, sent from</div><ol id="origList"></ol></div>
+  <div id="places"><div class="l">Protests and appeals, by who sent them</div><ol id="origList"></ol></div>
   <div id="hsplit" role="separator" aria-orientation="horizontal" aria-label="Drag to share space between the two lists" tabindex="0"></div>
   <div id="saudi"><div class="l">Executions in Saudi Arabia <span class="lbl" style="text-transform:none;letter-spacing:0">· red dot: this year</span></div><ol id="placeList"></ol></div>
   </div>
@@ -627,6 +627,17 @@ scene.preRender.addEventListener(function(){ occNow = new C.EllipsoidalOccluder(
 function seen(p){ return !occNow || occNow.isPointVisible(p); }
 // One origin in focus: the one under the pointer, else a pinned one. Only its arcs show.
 var hot = null;
+// Who an arc is listed under: a country for a government, the European Union for its bodies,
+// else the organization. Joint statements go under their lead group.
+var COUNTRY = {'UK Foreign Office':'United Kingdom', 'US State Department':'United States'};
+function sender(d){
+  if(d.kind === 'government'){
+    if(/^(EU |European )/.test(d.who)){ return 'European Union'; }
+    return COUNTRY[d.who] || d.who.replace(/^Government of (the )?/, '');
+  }
+  if(/^UN (human rights )?experts?$/.test(d.who)){ return 'UN human rights experts'; }
+  return d.who.replace(/^Human Rights Watch and .*/, 'Human Rights Watch');
+}
 function focusPlace(){ return hot || (pinned && pinned.indexOf('o:') === 0 ? pinned.slice(2) : null); }
 // Arcs from before the story's year turn gray, so this year's hold the stage.
 var OLD_COL = C.Color.fromCssColorString('#8a8d92').withAlpha(0.45);
@@ -650,9 +661,9 @@ var arcs = D.demands.map(function(d, i){
     pts.push(p);
   }
   var t = day(d.date), hue = (KIND[d.kind] || KIND.ngo)[1], col = C.Color.fromCssColorString(hue);
-  var arc = {d:d, t:t, f:0, len:len, mid:g.interpolateUsingFraction(0.5), route:route, pts:pts, hue:hue,
+  var arc = {d:d, from:sender(d), t:t, f:0, len:len, mid:g.interpolateUsingFraction(0.5), route:route, pts:pts, hue:hue,
     live:function(){ return !off.arcs && !off['arc-' + d.kind] && now >= t; },
-    on:function(){ var f = focusPlace(); return arc.live() && (!f || f === d.place); }};
+    on:function(){ var f = focusPlace(); return arc.live() && (!f || f === arc.from); }};
   // Its own color this year or in focus; gray after.
   var tint = new C.CallbackProperty(function(){ return fresh(arc) || focusPlace() ? col : OLD_COL; }, false);
   function drawn(){ return Math.max(2, Math.round(arc.f * STEPS) + 1); }
@@ -707,7 +718,7 @@ arcs.forEach(function(a){
 function placeLabels(){
   var occ = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, viewer.camera.positionWC), boxes = screenBoxes, groups = {};
   arcs.forEach(function(a){
-    var on = a.on() && a.f > 0 && (fresh(a) || focusPlace() === a.d.place);
+    var on = a.on() && a.f > 0 && (fresh(a) || focusPlace() === a.from);
     if(!on){ a.lab.style.display = 'none'; return; }
     (groups[a.route] = groups[a.route] || []).push(a);
   });
@@ -1015,7 +1026,7 @@ function placeList(){
   var from = {};
   arcs.forEach(function(a){
     if(!a.live() || a.f <= 0 && !showing(a)){ return; }
-    var o = from[a.d.place] = from[a.d.place] || {n:0, k:{}, fresh:0};
+    var o = from[a.from] = from[a.from] || {n:0, k:{}, fresh:0};
     o.n++; o.k[a.d.kind] = (o.k[a.d.kind] || 0) + 1;
     if(byMonth ? now - a.t < NEW_DAYS * DAY_MS : +a.d.date.slice(0, 4) === y){ o.fresh++; }
   });
@@ -1038,11 +1049,11 @@ function placeList(){
 }
 // Everything sent from one place, to the date on the clock, newest first.
 function originHtml(name){
-  var list = arcs.filter(function(a){ return a.d.place === name && a.live() && (a.f > 0 || showing(a)); }).reverse();
-  if(!list.length){ return '<h3>' + esc(name) + '</h3><p>Nothing sent from here yet.</p>'; }
-  return '<h3>' + esc(name) + '</h3><p><b>' + list.length + '</b> protest' + (list.length > 1 ? 's and appeals' : ' or appeal') + ' sent from here to the Saudi government, ' + DAYF.format(list[list.length - 1].t) + ' to ' + DAYF.format(list[0].t) + '.</p>'
+  var list = arcs.filter(function(a){ return a.from === name && a.live() && (a.f > 0 || showing(a)); }).reverse();
+  if(!list.length){ return '<h3>' + esc(name) + '</h3><p>Nothing sent yet.</p>'; }
+  return '<h3>' + esc(name) + '</h3><p><b>' + list.length + '</b> protest' + (list.length > 1 ? 's and appeals' : ' or appeal') + ' sent to the Saudi government, ' + DAYF.format(list[list.length - 1].t) + ' to ' + DAYF.format(list[0].t) + '.</p>'
     + list.map(function(a){
-      return '<div class="say" style="border-color:' + a.hue + '"><b style="color:' + a.hue + '">' + esc(a.d.who) + '</b> <span class="lbl">' + DAYF.format(a.t) + ' · ' + esc((KIND[a.d.kind] || KIND.ngo)[0]) + '</span><br>' + esc(a.d.about) + ' <a href="' + esc(a.d.url) + '" target="_blank" rel="noopener">Source</a></div>';
+      return '<div class="say" style="border-color:' + a.hue + '"><b style="color:' + a.hue + '">' + esc(a.d.who) + '</b> <span class="lbl">' + DAYF.format(a.t) + ' · ' + esc(a.d.place) + ' · ' + esc((KIND[a.d.kind] || KIND.ngo)[0]) + '</span><br>' + esc(a.d.about) + ' <a href="' + esc(a.d.url) + '" target="_blank" rel="noopener">Source</a></div>';
     }).join('');
 }
 // What happened at one place, to the date on the clock.
@@ -1078,7 +1089,7 @@ $('tabPlaces').addEventListener('click', function(ev){
 });
 // A click on a place protests came from: the camera takes in it and Riyadh; its list stays until Play.
 function pinOrigin(n){
-  var a = arcs.filter(function(o){ return o.d.place === n; })[0];
+  var a = arcs.filter(function(o){ return o.from === n; }).pop();
   if(!a){ return; }
   pinned = 'o:' + n; listKey = '';
   setPlaying(false); setFollow(false);
@@ -1148,7 +1159,7 @@ function demandHtml(d){
 scene.canvas.addEventListener('mouseleave', function(){ hot = null; });
 new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){
   var hit = scene.pick(m.endPosition), e = m.endPosition, r = scene.canvas.getBoundingClientRect();
-  hot = hit && hit.id && hit.id.demand != null ? D.demands[hit.id.demand].place : null;
+  hot = hit && hit.id && hit.id.demand != null ? arcs[hit.id.demand].from : null;
   if(!hit){ $('tip').hidden = true; return; }
   var x = r.left + e.x, y = r.top + e.y;
   if(hit.id && hit.id.person != null){
