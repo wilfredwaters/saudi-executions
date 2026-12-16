@@ -255,6 +255,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
   <ul>
     <li><b>Circles</b> sit where executions happened. A circle grows with every person executed there, from 2004 to the date at the top right. The list at the top left ranks the places; point at one for its story. Its slices show the crimes the government named. Switch to <b>a dot per person</b> to see each one.</li>
     <li><b>White circles</b> outside Saudi Arabia are the home countries of foreigners executed, by the nationality the statement gives.</li>
+    <li><b>Executed since 1985</b>, top right, adds each year at the higher of two numbers: the people in the government's own statements, or a rights group's count where there is one (Amnesty's to 2014; ALQST, ESOHR and others from 2019). So it is a floor: at least this many. Before 2004, and in 2010 to 2013 when the government's archive is almost empty, it rests on Amnesty's counts, read from its charts. With a filter on, it counts only the statements, from 2004.</li>
     <li><b>White lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. They are all white, so they cannot be mistaken for the colors of the dots. The legend switches them off by who sent them: the UN, governments and the EU, rights groups, political parties and religious bodies, or crowds. Playing by year, everything said in a year is shown at once; by month, everything said on a day. Lines from earlier years turn gray and lose their labels; point at a line, or at a place in the Places list, to see only what was sent from there. The list is a start, not complete; each entry links to its source.</li>
     <li>The <b>chart</b> counts each year: protests and appeals rise above the line, executions hang below it.</li>
     <li>The story moves <b>a year at a time</b>. Switch to <b>by month</b> for day-by-day detail.</li>
@@ -953,9 +954,16 @@ function card(){
   var y = new Date(now).getUTCFullYear(), shown = people.filter(function(p){ return p.y === y && p.t <= now && passes(p); });
   var all = people.filter(function(p){ return p.t <= now && passes(p); }).length;
   var flt = filtered() ? ', as filtered' : '';
-  var total2 = y >= SLOW_FROM
-    ? '<div><div class="big tot">' + all.toLocaleString('en-US') + '</div><p>executed since 2004' + flt + '</p></div>'
-    : '<div><div class="big tot">–</div><p>Records of each person start in 2004</p></div>';
+  // Since 1985: each year past at the higher of the records and rights groups' count, as the
+  // chart draws it; this year the records so far, or before 2004 Amnesty's count. Filters apply
+  // only to the records, so a filtered total starts in 2004.
+  var since = 0;
+  for(var yy = FIRST; yy < y; yy++){ since += Math.max(row[yy] || 0, fullCount(yy)); }
+  since += y >= SLOW_FROM ? people.filter(function(p){ return p.y === y && p.t <= now; }).length : fullCount(y);
+  var total2 = filtered()
+    ? (y >= SLOW_FROM ? '<div><div class="big tot">' + all.toLocaleString('en-US') + '</div><p>executed since 2004, as filtered</p></div>'
+      : '<div><div class="big tot">–</div><p>Records of each person start in 2004</p></div>')
+    : '<div><div class="big tot">' + since.toLocaleString('en-US') + '</div><p>executed since 1985, at least</p></div>';
   var h = '';
   if(!row[y]){
     h += '<div class="stats"><div><div class="big">' + (annual[y] != null ? annual[y] : '–') + '</div><p>' + (annual[y] != null ? 'executed in ' + y + ', counted by Amnesty International' + (partial[y] ? ' (' + partial[y] + ')' : '') : 'no count for ' + y) + '</p></div>' + total2 + '</div>';
