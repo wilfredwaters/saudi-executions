@@ -627,8 +627,8 @@ function pieInfo(pie, ev){
 
 var court = C.Cartesian3.fromDegrees(D.court.lon, D.court.lat);
 var queue = [], hold = null, glide = null;      // appeals waiting, the one on show, the camera's flight
-// Arcs from the same origin share a corridor: each bows out to its own side, so they
-// pile up side by side instead of on top of one another.
+// Arcs of one year from the same direction share a corridor: each bows out to its own side,
+// so they lie side by side instead of on top of one another.
 var sameRoute = {};
 // Symbols drawn over everything must still hide behind the globe.
 var occNow = null;
@@ -656,7 +656,8 @@ var arcs = D.demands.map(function(d, i){
   var g = new C.EllipsoidGeodesic(a, b), len = g.surfaceDistance, pts = [];
   var route = (+d.lat).toFixed(1) + ',' + (+d.lon).toFixed(1);
   var bearing = C.Math.toDegrees(new C.EllipsoidGeodesic(b, a).startHeading), lane = Math.round(bearing / CORRIDOR_DEG);
-  var k = sameRoute[lane] = (sameRoute[lane] || 0) + 1;
+  // Lanes are shared only within a year: past years turn gray, so they may overlap.
+  var key = lane + '|' + d.date.slice(0, 4), k = sameRoute[key] = (sameRoute[key] || 0) + 1;
   var side = (k % 2 ? 1 : -1) * Math.floor(k / 2) * LANE * Math.min(len, LANE_MAX_M);   // 0, +1, -1, +2, -2 ... lanes
   for(var n = 0; n <= STEPS; n++){
     var f = n / STEPS, c = g.interpolateUsingFraction(f), lift = Math.sin(Math.PI * f);
