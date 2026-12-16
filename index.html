@@ -259,7 +259,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
     <li><b>Circles</b> sit where executions happened. A circle grows with every person executed there, from 2004 to the date at the top right. The list at the top left ranks the places; point at one for its story. Its slices show the crimes the government named. Switch to <b>a dot per person</b> to see each one.</li>
     <li><b>White circles</b> outside Saudi Arabia are the home countries of foreigners executed, by the nationality the Saudi statement gives, counted from 2004. From mid-2008 a gray second line gives Amnesty International's count for 1985 to May 2008: a different source, read from a chart, so approximate. The two overlap for 2004 to 2008 and are never added together.</li>
     <li><b>Executed since 1985</b>, top right, adds each year at the higher of two numbers: the people in the government's own statements, or a rights group's count where there is one (Amnesty's to 2014; ALQST, ESOHR and others from 2019). So it is a floor: at least this many. Before 2004, and in 2010 to 2013 when the government's archive is almost empty, it rests on Amnesty's counts, read from its charts. With a filter on, it counts only the statements, from 2004.</li>
-    <li><b>Dashed lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. Their color says who sent them: blue the UN, lime governments and the EU, violet rights groups, green political parties and religious bodies, white crowds. A hollow ring marks where each was sent from. On the chart they are the striped bars rising above the line. Playing by year, everything said in a year is shown at once; by month, everything said on a day. Lines from earlier years turn gray and lose their labels; point at a line, or at a place in the Places list, to see only what was sent from there. The list is a start, not complete; each entry links to its source.</li>
+    <li><b>Dashed lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. Their color says who sent them: blue the UN, lime governments and the EU, violet rights groups, green political parties and religious bodies, white crowds. A hollow ring marks where each was sent from. On the chart they are the striped bars rising above the line. Playing by year, everything said in a year is shown at once; by month, everything said on a day. Lines from earlier years turn gray and lose their labels; point at a line, or at a place in the Places list, to see only what was sent from there. A joint statement gets one line from each group that signed it, from its headquarters (or, where no head office is named, an office it lists, or its country's capital; Details says which); groups with no findable location get no line and are named in Details. It still counts as one statement. The list is a start, not complete; each entry links to its source.</li>
     <li>The <b>chart</b> counts each year: protests and appeals rise above the line, executions hang below it.</li>
     <li>The story moves <b>a year at a time</b>. Switch to <b>by month</b> for day-by-day detail.</li>
   </ul>
@@ -680,6 +680,16 @@ function sender(d){
   if(/^UN (human rights )?experts?$/.test(d.who)){ return 'UN human rights experts'; }
   return d.who.replace(/^Human Rights Watch and .*/, 'Human Rights Watch');
 }
+// One statement may be many arcs (a joint statement: one per signatory). Counts are of statements.
+function stmtKey(d){ return d.joint ? 'j' + d.joint : d.date + d.who; }
+function nStatements(list){ var k = {}; list.forEach(function(a){ k[stmtKey(a.d)] = 1; }); return Object.keys(k).length; }
+// A joint statement's line in the details: how many signed, how sure the place is, who has no arc.
+var PLACED = {city:'headquarters', office:'an office it lists (no head office named)', country:'its country\'s capital (headquarters city not found)'};
+function jointNote(d){
+  if(!d.joint){ return ''; }
+  return '<br><span class="lbl">Joint statement of ' + d.signers + ' groups, one arc from each. Drawn from ' + PLACED[d.placed] + '.'
+    + (d.unplaced ? ' No place found, so no arc: ' + esc(d.unplaced) + '.' : '') + '</span>';
+}
 function focusPlace(){ return hot || (pinned && pinned.indexOf('o:') === 0 ? pinned.slice(2) : null); }
 // Arcs from before the story's year turn gray, so this year's hold the stage.
 var OLD_COL = C.Color.fromCssColorString('#8a8d92').withAlpha(0.45), NEW_GAP = C.Color.BLACK.withAlpha(0.6);
@@ -893,12 +903,18 @@ function drawChart(){
     if(off['arc-' + a.d.kind]){ return; }
     // This year's bar grows as each is shown; years to come show whole, faint.
     if(y <= new Date(now).getUTCFullYear() && (a.t > now || queue.indexOf(a) >= 0)){ return; }
-    says[y] = says[y] || {n:0, k:{}};
+    says[y] = says[y] || {n:0, k:{}, seen:{}};
+    if(says[y].seen[stmtKey(a.d)]){ return; }
+    says[y].seen[stmtKey(a.d)] = 1;
     says[y].n++; says[y].k[k] = (says[y].k[k] || 0) + 1;
   });
   // The scale holds still: set by every year's full count.
-  var full = {};
-  arcs.forEach(function(a){ if(!off['arc-' + a.d.kind]){ var y = a.d.date.slice(0, 4); full[y] = (full[y] || 0) + 1; sayMax = Math.max(sayMax, full[y]); } });
+  var full = {}, fullSeen = {};
+  arcs.forEach(function(a){
+    if(off['arc-' + a.d.kind] || fullSeen[stmtKey(a.d)]){ return; }
+    fullSeen[stmtKey(a.d)] = 1;
+    var y = a.d.date.slice(0, 4); full[y] = (full[y] || 0) + 1; sayMax = Math.max(sayMax, full[y]);
+  });
   function upOf(v){ return mid - v / sayMax * (mid - PAD_T - 8); }
 
   // Grid and axis labels.
@@ -985,7 +1001,7 @@ function chartTip(ev){
   if(row[y]){ bits.push(shown + ' of ' + row[y] + ' in the records' + (shown < row[y] ? ' (filtered)' : '')); }
   if(annual[y]){ bits.push(annual[y] + ' recorded by Amnesty' + (partial[y] ? ', ' + partial[y] : '')); }
   if(!row[y] && !annual[y]){ bits.push('No records'); }
-  var nSay = arcs.filter(function(a){ return +a.d.date.slice(0, 4) === y && !off['arc-' + a.d.kind]; }).length;
+  var nSay = nStatements(arcs.filter(function(a){ return +a.d.date.slice(0, 4) === y && !off['arc-' + a.d.kind]; }));
   if(nSay){ bits.push(nSay + ' protest' + (nSay > 1 ? 's and appeals' : ' or appeal') + ' on the map'); }
   moments.forEach(function(m){ if(m.y === y){ bits.push('<i>' + esc(momentText(m)) + '</i>'); } });
   if(ngo[y]){ bits.push(ngo[y] + ' counted by rights groups'); }
@@ -1023,8 +1039,8 @@ function card(){
   }
   // Protests and appeals: this year and all so far, as the arc filters show them.
   var said = arcs.filter(function(a){ return !off['arc-' + a.d.kind] && a.t <= now && queue.indexOf(a) < 0; });   // not those still waiting their turn
-  var sayY = said.filter(function(a){ return +a.d.date.slice(0, 4) === y; }).length;
-  var says = '<div class="stats says"><div><div class="big">' + sayY + '</div><p>protests and appeals in ' + y + '</p></div><div><div class="big">' + said.length + '</div><p>protests and appeals so far</p></div></div>';
+  var sayY = nStatements(said.filter(function(a){ return +a.d.date.slice(0, 4) === y; }));
+  var says = '<div class="stats says"><div><div class="big">' + sayY + '</div><p>protests and appeals in ' + y + '</p></div><div><div class="big">' + nStatements(said) + '</div><p>protests and appeals so far</p></div></div>';
   var cut = h.indexOf('<div class="l">By');
   h = cut < 0 ? h + says : h.slice(0, cut) + says + h.slice(cut);
   $('card').innerHTML = h;
@@ -1111,7 +1127,7 @@ function originHtml(name, mark){
   if(!list.length){ return '<h3>' + esc(name) + '</h3><p>Nothing sent yet.</p>'; }
   return '<h3>' + esc(name) + '</h3><p><b>' + list.length + '</b> protest' + (list.length > 1 ? 's and appeals' : ' or appeal') + ' sent to the Saudi government, ' + DAYF.format(list[list.length - 1].t) + ' to ' + DAYF.format(list[0].t) + '.</p>'
     + list.map(function(a){
-      return '<div class="say' + (a === mark ? ' on' : '') + '" style="border-color:' + a.hue + '"><b style="color:' + a.hue + '">' + esc(a.d.who) + '</b> <span class="lbl">' + DAYF.format(a.t) + ' · ' + esc(a.d.place) + ' · ' + esc((KIND[a.d.kind] || KIND.ngo)[0]) + '</span><br>' + esc(a.d.about) + ' <a href="' + esc(a.d.url) + '" target="_blank" rel="noopener">Source</a></div>';
+      return '<div class="say' + (a === mark ? ' on' : '') + '" style="border-color:' + a.hue + '"><b style="color:' + a.hue + '">' + esc(a.d.who) + '</b> <span class="lbl">' + DAYF.format(a.t) + ' · ' + esc(a.d.place) + ' · ' + esc((KIND[a.d.kind] || KIND.ngo)[0]) + '</span><br>' + esc(a.d.about) + ' <a href="' + esc(a.d.url) + '" target="_blank" rel="noopener">Source</a>' + jointNote(a.d) + '</div>';
     }).join('');
 }
 // What happened at one place, to the date on the clock.
@@ -1195,13 +1211,19 @@ function caption(){
 // The appeals and protests so far, newest first; the one on show is lit.
 var fedKey = '';
 function feed(){
-  var shown = arcs.filter(function(a){ return a.live() && (a.f > 0 || showing(a)); }).reverse().slice(0, FEED_N);
+  var seenKey = {};
+  var shown = arcs.filter(function(a){ return a.live() && (a.f > 0 || showing(a)); }).reverse().filter(function(a){
+    if(seenKey[stmtKey(a.d)]){ return false; }
+    seenKey[stmtKey(a.d)] = 1;
+    return true;
+  }).slice(0, FEED_N);
   var key = shown.map(function(a){ return a.d.date + a.d.who; }).join('|') + (hold ? hold.arc.d.date + hold.arcs.length : '');
   if(key === fedKey){ return; }
   fedKey = key;
   $('feed').innerHTML = '<div class="l">Appeals and protests</div>' + (shown.length ? shown.map(function(a){
-    return '<div class="it' + (showing(a) ? ' now' : '') + '" style="border-color:' + a.hue + '"><h4 style="color:' + a.hue + '">' + esc(a.d.who) + '</h4><p class="lbl">'
-      + DAYF.format(a.t) + ' · ' + esc(a.d.place) + ' · ' + (KIND[a.d.kind] || KIND.ngo)[0] + '</p><p>' + esc(a.d.about) + '</p><p><a href="' + esc(a.d.url) + '" target="_blank" rel="noopener">Source</a></p></div>';
+    var who = a.d.joint ? 'Joint statement of ' + a.d.signers + ' groups' : a.d.who;
+    return '<div class="it' + (showing(a) ? ' now' : '') + '" style="border-color:' + a.hue + '"><h4 style="color:' + a.hue + '">' + esc(who) + '</h4><p class="lbl">'
+      + DAYF.format(a.t) + ' · ' + esc(a.d.joint ? 'one arc from each group\'s headquarters' : a.d.place) + ' · ' + (KIND[a.d.kind] || KIND.ngo)[0] + '</p><p>' + esc(a.d.about) + '</p><p><a href="' + esc(a.d.url) + '" target="_blank" rel="noopener">Source</a></p></div>';
   }).join('') : '<p class="lbl">None yet. They appear here as the story reaches them.</p>');
 }
 
@@ -1232,7 +1254,7 @@ function personHtml(p){
     + '<p class="lbl">The offense is as the Interior Ministry states it.</p>';
 }
 function demandHtml(d){
-  return '<h3>' + esc(d.who) + '</h3><p class="lbl">' + DAYF.format(day(d.date)) + ' · ' + esc(d.place) + ' · ' + (KIND[d.kind] || KIND.ngo)[0] + '</p><p>' + esc(d.about) + '</p><p><a href="' + esc(d.url) + '" target="_blank" rel="noopener">Source</a></p>';
+  return '<h3>' + esc(d.who) + '</h3><p class="lbl">' + DAYF.format(day(d.date)) + ' · ' + esc(d.place) + ' · ' + (KIND[d.kind] || KIND.ngo)[0] + '</p><p>' + esc(d.about) + jointNote(d) + '</p><p><a href="' + esc(d.url) + '" target="_blank" rel="noopener">Source</a></p>';
 }
 scene.canvas.addEventListener('mouseleave', function(){ hot = null; });
 new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){

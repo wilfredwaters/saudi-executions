@@ -11,6 +11,7 @@
 #
 # Each person becomes a short array of indexes into lookup lists (see FIELDS),
 # so 3,000 people stay small.
+import sys
 import csv, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -97,11 +98,45 @@ def main():
 
     data = {'fields': FIELDS, 'lists': lists, 'rows': rows,
             'places': {k: list(v) for k, v in PLACES.items()}, 'court': ROYAL_COURT,
-            'annual': read('annual.csv'), 'deathrow': read('deathrow.csv'), 'demands': read('demands.csv'), 'children': kids, 'moments': read('moments.csv'),
+            'annual': read('annual.csv'), 'deathrow': read('deathrow.csv'), 'demands': demands(), 'children': kids, 'moments': read('moments.csv'),
             'amnestyNat': read('amnesty_nationality.csv')}
     with open(OUT, 'w') as fh:
         fh.write('window.DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     print('data.js:', len(rows), 'people,', len(data['demands']), 'demands, years', min(r[0] for r in rows)[:4], 'to', max(r[0] for r in rows)[:4])
+
+
+
+# A joint statement is one row in demands.csv; it becomes one arc per signatory, from each
+# group's headquarters (signatories.csv). "placed" says how sure the place is: city (its
+# headquarters), office (an office it lists, no head office named), country (the capital of
+# the country it is registered or works in), none (not found: no arc, listed in the text).
+JOINT_PREFIX = 'Human Rights Watch and '
+PLACED = {'city', 'office', 'country', 'none'}
+
+
+def demands():
+    rows, signers = read('demands.csv'), read('signatories.csv')
+    by_date = {}
+    for s in signers:
+        if s['placed'] not in PLACED:
+            sys.exit('signatories.csv: unknown placed value ' + s['placed'])
+        by_date.setdefault(s['statement'], []).append(s)
+    out = []
+    for r in rows:
+        group = by_date.get(r['date']) if r['who'].startswith(JOINT_PREFIX) else None
+        if not group:
+            out.append(r)
+            continue
+        missing = [s['org'] for s in group if s['placed'] == 'none']
+        for s in group:
+            if s['placed'] == 'none':
+                continue
+            out.append(dict(r, who=s['org'], place=s['place'], lat=s['lat'], lon=s['lon'], joint=r['date'],
+                            signers=str(len(group)), placed=s['placed'], unplaced='; '.join(missing)))
+    used = {r['joint'] for r in out if r.get('joint')}
+    if used != set(by_date):
+        sys.exit('signatories.csv: statements with no matching row in demands.csv: ' + ', '.join(sorted(set(by_date) - used)))
+    return out
 
 
 main()
