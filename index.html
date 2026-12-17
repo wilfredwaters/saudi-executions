@@ -533,6 +533,14 @@ function paintPies(){
     pie.el.classList.toggle('fresh', g.fresh > 0);
   });
 }
+// Names never run off the map: nudged sideways onto it; a name whose own mark is off
+// the map, or that would fall below its bottom, is left off.
+var EDGE = 6;
+function mapW(){ return viewer.container.clientWidth; }
+function mapH(){ return viewer.container.clientHeight; }
+function ontoMap(b){ var W = mapW(); return b[0] < EDGE ? EDGE - b[0] : b[2] > W - EDGE ? W - EDGE - b[2] : 0; }
+function markOn(w){ return w.x >= 0 && w.x <= mapW() && w.y >= 0 && w.y <= mapH(); }
+function shift(b, dx){ return [b[0] + dx, b[1], b[2] + dx, b[3]]; }
 function placePies(){
   var occ = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, viewer.camera.positionWC);
   // Pies keep their size on screen around the kingdom, and shrink when the camera pulls far back.
@@ -561,8 +569,10 @@ function placePies(){
     var em = pie.el.children[2];
     em.style.display = 'block';
     if(!pie.nw){ pie.nw = em.offsetWidth; }
-    var nb = [w.x - pie.nw / 2, w.y + r + 2, w.x + pie.nw / 2, w.y + r + 17];
-    var clash = screenBoxes.some(function(o){ return o !== pie.box && nb[0] < o[2] && nb[2] > o[0] && nb[1] < o[3] && nb[3] > o[1]; });
+    var nb = [w.x - pie.nw / 2, w.y + r + 2, w.x + pie.nw / 2, w.y + r + 17], dx = ontoMap(nb);
+    nb = shift(nb, dx);
+    em.style.transform = 'translateX(calc(-50% + ' + Math.round(dx) + 'px))';
+    var clash = !markOn(w) || nb[3] > mapH() || screenBoxes.some(function(o){ return o !== pie.box && nb[0] < o[2] && nb[2] > o[0] && nb[1] < o[3] && nb[3] > o[1]; });
     em.style.display = clash ? 'none' : 'block';
     if(!clash){ screenBoxes.push(nb); }
   });
@@ -625,8 +635,10 @@ function placeHomes(){
     o.el.style.transform = 'translate(' + Math.round(w.x - r) + 'px,' + Math.round(w.y - r) + 'px)';
     var em = o.el.lastChild;
     em.style.display = 'block';
-    var nw = em.offsetWidth, nb = [w.x - nw / 2, w.y + r + 2, w.x + nw / 2, w.y + r + 2 + em.offsetHeight];
-    var clash = screenBoxes.some(function(b){ return nb[0] < b[2] && nb[2] > b[0] && nb[1] < b[3] && nb[3] > b[1]; });
+    var nw = em.offsetWidth, nb = [w.x - nw / 2, w.y + r + 2, w.x + nw / 2, w.y + r + 2 + em.offsetHeight], dx = ontoMap(nb);
+    nb = shift(nb, dx);
+    em.style.transform = 'translateX(calc(-50% + ' + Math.round(dx) + 'px))';
+    var clash = !markOn(w) || nb[3] > mapH() || screenBoxes.some(function(b){ return nb[0] < b[2] && nb[2] > b[0] && nb[1] < b[3] && nb[3] > b[1]; });
     em.style.display = clash ? 'none' : 'block';
     if(!clash){ screenBoxes.push(nb); }
   });
@@ -794,7 +806,7 @@ function placeLabels(){
     });
     var at = C.Cartesian3.fromDegrees(+g[0].d.lon, +g[0].d.lat);
     var w = occ.isPointVisible(at) ? C.SceneTransforms.worldToWindowCoordinates(scene, at) : null;
-    if(!w){ g.forEach(function(a){ a.lab.style.display = 'none'; }); return; }
+    if(!w || !markOn(w)){ g.forEach(function(a){ a.lab.style.display = 'none'; }); return; }
     // The stack's size: its labels, one under another, newest at the bottom.
     g.forEach(function(a){ a.lab.style.display = 'block'; if(!a.size){ a.size = [a.lab.offsetWidth, a.lab.offsetHeight]; } });
     var bw = Math.max.apply(null, g.map(function(a){ return a.size[0]; })), bh = g.reduce(function(h, a){ return h + a.size[1] + 3; }, 0);
@@ -804,10 +816,11 @@ function placeLabels(){
       for(var n = 0; n < tries.length && !spot; n++){
         var x = w.x + tries[n][0] + (tries[n][0] < 0 ? -1 : 1) * ring * 14 * (n < 2 ? 1 : 0), y = w.y + tries[n][1] + (n >= 2 ? (n === 2 ? -1 : 1) * ring * 14 : ring * 14 * (ring % 2 ? 1 : -1));
         var box = [x, y, x + bw, y + bh];
-        if(!boxes.some(function(o){ return box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1]; })){ spot = box; }
+        box = shift(box, ontoMap(box));
+        if(box[1] >= EDGE && box[3] <= mapH() - EDGE && !boxes.some(function(o){ return box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1]; })){ spot = box; }
       }
     }
-    spot = spot || [w.x + 12, w.y - bh / 2, w.x + 12 + bw, w.y + bh / 2];
+    if(!spot){ var fb = [w.x + 12, w.y - bh / 2, w.x + 12 + bw, w.y + bh / 2]; spot = shift(fb, ontoMap(fb)); }
     boxes.push(spot);
     var y = spot[1];
     g.forEach(function(a){ a.lab.style.transform = 'translate(' + Math.round(spot[0]) + 'px,' + Math.round(y) + 'px)'; a.lab.classList.toggle('now', !!hold && hold.arcs.some(function(o){ return o.route === a.route && o.d.who === a.d.who; })); y += a.size[1] + 3; });
