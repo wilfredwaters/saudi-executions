@@ -267,7 +267,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
     <li><b>Circles</b> sit where executions happened. A circle grows with every person executed there, from 2004 to the date at the top right. The list at the top left ranks the places; point at one for its story. Its slices show the crimes the government named. Switch to <b>a dot per person</b> to see each one.</li>
     <li><b>White circles</b> outside Saudi Arabia are the home countries of foreigners executed, by the nationality the Saudi statement gives, counted from 2004. From mid-2008 a gray second line gives Amnesty International's count for 1985 to May 2008: a different source, read from a chart, so approximate. The two overlap for 2004 to 2008 and are never added together.</li>
     <li><b>Executed since 1985</b>, top right, adds each year at the higher of two numbers: the people in the government's own statements, or a rights group's count where there is one (Amnesty's to 2014; ALQST, ESOHR and others from 2019). So it is a floor: at least this many. Before 2004, and in 2010 to 2013 when the government's archive is almost empty, it rests on Amnesty's counts, read from its charts. With a filter on, it counts only the statements, from 2004.</li>
-    <li><b>Dashed lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. Their color says who sent them: blue the UN, lime governments and the EU, violet rights groups, green political parties and religious bodies, white crowds. A hollow ring marks where each was sent from. On the chart they are the striped bars rising above the line. Playing by year, everything said in a year is shown at once; by month, everything said on a day. Lines from earlier years turn gray and lose their labels; point at a line, or at a place in the Places list, to see only what was sent from there. A joint statement gets one line from each group that signed it, from its headquarters (or, where no head office is named, an office it lists, or its country's capital; Details says which); groups with no findable location get no line and are named in Details. It still counts as one statement. The list is a start, not complete; each entry links to its source.</li>
+    <li><b>Dashed lines</b> are protests, appeals and condemnations, drawn from the city they came from to the Royal Court in Riyadh, because a royal order is the last step before every execution. When several come from the same place, they sit side by side so they pile up. Their color says who sent them: blue the UN, lime governments and the EU, violet rights groups, green political parties and religious bodies, white crowds. A hollow ring marks where each was sent from. On the chart they are the striped bars rising above the line. Playing by year, everything said in a year is shown at once; by month, everything said on a day. Lines from earlier years turn gray and lose their labels; point at a line, or at a place in the Places list, to see only what was sent from there. A joint statement gets one line from each group that signed it, from its headquarters (or, where no head office is named, an office it lists, or its country's capital; Details says which) to the group that sent it, then one line from that group to the Royal Court; groups with no findable location get no line and are named in Details. It still counts as one statement. The list is a start, not complete; each entry links to its source.</li>
     <li>The <b>chart</b> counts each year: protests and appeals rise above the line, executions hang below it.</li>
     <li>The story moves <b>a year at a time</b>. Switch to <b>by month</b> for day-by-day detail.</li>
   </ul>
@@ -329,6 +329,7 @@ var MOMENT_DAYS = 75;                           // by month, a caption stays thi
 var NOWHERE = [19.6, 49.2];                     // records with no place: in the empty desert, labeled as such, clear of Riyadh
 var HOME_K = 1.6;                               // home-country circles: radius PIE_MIN + HOME_K * sqrt(people)
 var GLIDE_S = 3, DRAW_S = 3, STAY_S = 2;        // an appeal: turn to it, draw its arc, hold, turn back (real seconds)
+var GATHER_S = 1.2;                             // a joint statement: pause with the signers gathered at the sender, before it is sent
 var MIN_KM = 3000, MAX_KM = 22000;              // camera range while showing an arc
 var PHONE_PX = 700, SNAPS = [0.3, 0.52, 0.8], MAP_MIN = 0.15, MAP_MAX = 0.9, TAP_PX = 6;
 var ZOOM_FACTOR = 30, MOVE_RATIO = 0.6;          // Cesium's default felt six times too slow on trackpads
@@ -658,15 +659,18 @@ function pieInfo(pie, ev){
 
 var court = C.Cartesian3.fromDegrees(D.court.lon, D.court.lat);
 var queue = [], hold = null, glide = null;      // appeals waiting, the one on show, the camera's flight
+// Where an arc ends: a joint statement's signers sign on to the group that sends it; everything
+// else, and the sender's own arc, goes to the Royal Court.
+function target(d){ return d.to_lat ? C.Cartographic.fromDegrees(+d.to_lon, +d.to_lat) : C.Cartographic.fromDegrees(D.court.lon, D.court.lat); }
 // Lanes: within a year, arcs whose directions from Riyadh lie close together (a chain of
 // gaps under CORRIDOR_DEG) form one corridor. Its arcs are spread evenly across it, in
 // direction order, spaced by its longest arc, so no two of a year ever share a path.
 // Past years turn gray, so they may overlap.
 var LANES = (function(){
-  var b = C.Cartographic.fromDegrees(D.court.lon, D.court.lat), byYear = {}, out = [];
+  var byYear = {}, out = [];
   D.demands.forEach(function(d, i){
-    var g = new C.EllipsoidGeodesic(b, C.Cartographic.fromDegrees(+d.lon, +d.lat));
-    (byYear[d.date.slice(0, 4)] = byYear[d.date.slice(0, 4)] || []).push({i:i, deg:C.Math.toDegrees(g.startHeading), len:g.surfaceDistance});
+    var g = new C.EllipsoidGeodesic(target(d), C.Cartographic.fromDegrees(+d.lon, +d.lat)), k = d.date.slice(0, 4) + (d.to_lat ? 'j' : '');
+    (byYear[k] = byYear[k] || []).push({i:i, deg:C.Math.toDegrees(g.startHeading), len:g.surfaceDistance});
   });
   Object.keys(byYear).forEach(function(y){
     var list = byYear[y].sort(function(a, b){ return a.deg - b.deg || a.i - b.i; }), groups = [];
@@ -707,15 +711,21 @@ function nStatements(list){ var k = {}; list.forEach(function(a){ k[stmtKey(a.d)
 var PLACED = {city:'headquarters', office:'an office it lists (no head office named)', country:'its country\'s capital (headquarters city not found)'};
 function jointNote(d){
   if(!d.joint){ return ''; }
-  return '<br><span class="lbl">Joint statement of ' + d.signers + ' groups, one arc from each. Drawn from ' + PLACED[d.placed] + '.'
-    + (d.unplaced ? ' No place found, so no arc: ' + esc(d.unplaced) + '.' : '') + '</span>';
+  // One span per sentence, so each is translated on its own.
+  return '<br><span class="lbl"><span>Joint statement of ' + d.signers + ' groups: one arc from each to ' + esc(d.to) + ', which sent it to the Royal Court.</span>'
+    + (d.placed ? ' <span>This one is drawn from ' + PLACED[d.placed] + '.</span>' : '')
+    + (d.unplaced ? ' <span>No place found, so no arc: ' + esc(d.unplaced) + '.</span>' : '') + '</span>';
 }
 function focusPlace(){ return hot || (pinned && pinned.indexOf('o:') === 0 ? pinned.slice(2) : null); }
 // Arcs from before the story's year turn gray, so this year's hold the stage.
 var OLD_COL = C.Color.fromCssColorString('#8a8d92').withAlpha(0.45), NEW_GAP = C.Color.BLACK.withAlpha(0.6);
-function fresh(a){ return +a.d.date.slice(0, 4) === new Date(now).getUTCFullYear() || !!hold && hold.arcs.indexOf(a) >= 0; }
+function fresh(a){ return !signed(a) && (+a.d.date.slice(0, 4) === new Date(now).getUTCFullYear() || !!hold && hold.arcs.indexOf(a) >= 0); }
+// A joint statement's signer, once its sender has sent it on: gray, so the sender's arc stands out.
+function signed(a){ return !!a.d.to_lat && !!hold && hold.arcs.indexOf(a) >= 0 && (hold.phase === 'send' || hold.phase === 'stay'); }
+// The sender's arc of a joint statement draws thicker while it is shown.
+function sending(a){ return !!a.d.lead && !!hold && hold.arcs.indexOf(a) >= 0; }
 var arcs = D.demands.map(function(d, i){
-  var a = C.Cartographic.fromDegrees(+d.lon, +d.lat), b = C.Cartographic.fromDegrees(D.court.lon, D.court.lat);
+  var a = C.Cartographic.fromDegrees(+d.lon, +d.lat), b = target(d);
   var g = new C.EllipsoidGeodesic(a, b), len = g.surfaceDistance, pts = [];
   var route = (+d.lat).toFixed(1) + ',' + (+d.lon).toFixed(1);
   var side = LANES[i];
@@ -742,7 +752,7 @@ var arcs = D.demands.map(function(d, i){
   // A bright line with a black halo.
   viewer.entities.add({polyline:{positions:new C.CallbackProperty(function(){
       return arc.f <= 0 ? [] : pts.slice(0, drawn());                    // arc.f: how much is drawn
-    }, false), width:ARC_PX, arcType:C.ArcType.NONE,
+    }, false), width:new C.CallbackProperty(function(){ return sending(arc) ? ARC_PX * 2 : ARC_PX; }, false), arcType:C.ArcType.NONE,
     material:new C.PolylineDashMaterialProperty({color:tint, gapColor:gap, dashLength:DASH_PX}),
     show:new C.CallbackProperty(function(){ return arc.on() && arc.f > 0; }, false)}}).demand = i;
   // The arrowhead at the tip, turned along the line as it travels.
@@ -790,7 +800,8 @@ arcs.forEach(function(a){
 function placeLabels(){
   var occ = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, viewer.camera.positionWC), boxes = screenBoxes, groups = {};
   arcs.forEach(function(a){
-    var on = a.on() && a.f > 0 && (fresh(a) || focusPlace() === a.from);
+    // A joint statement's signers are many: their names show only when pointed at; the sender's label speaks for them.
+    var on = a.on() && a.f > 0 && (a.d.to_lat ? focusPlace() === a.from : fresh(a) || focusPlace() === a.from);
     if(!on){ a.lab.style.display = 'none'; return; }
     (groups[a.route] = groups[a.route] || []).push(a);
   });
@@ -1244,7 +1255,7 @@ function feed(){
   $('feed').innerHTML = '<div class="l">Appeals and protests</div>' + (shown.length ? shown.map(function(a){
     var who = a.d.joint ? 'Joint statement of ' + a.d.signers + ' groups' : a.d.who;
     return '<div class="it' + (showing(a) ? ' now' : '') + '" style="border-color:' + a.hue + '"><h4 style="color:' + a.hue + '">' + esc(who) + '</h4><p class="lbl">'
-      + DAYF.format(a.t) + ' · ' + esc(a.d.joint ? 'one arc from each group\'s headquarters' : a.d.place) + ' · ' + (KIND[a.d.kind] || KIND.ngo)[0] + '</p><p>' + esc(a.d.about) + '</p><p><a href="' + esc(a.d.url) + '" target="_blank" rel="noopener">Source</a></p></div>';
+      + DAYF.format(a.t) + ' · ' + esc(a.d.joint ? 'signed by ' + a.d.signers + ' groups, sent from ' + a.d.place : a.d.place) + ' · ' + (KIND[a.d.kind] || KIND.ngo)[0] + '</p><p>' + esc(a.d.about) + '</p><p><a href="' + esc(a.d.url) + '" target="_blank" rel="noopener">Source</a></p></div>';
   }).join('') : '<p class="lbl">None yet. They appear here as the story reaches them.</p>');
 }
 
@@ -1355,18 +1366,30 @@ function stepHold(t){
   if(!hold){
     // By year, everyone who spoke that year is shown at once; by month, those of one day.
     var a = queue.shift(), span = byMonth ? 10 : 4;
-    var all = [a].concat(queue.filter(function(o){ return o.d.date.slice(0, span) === a.d.date.slice(0, span); }));
+    var all = [a].concat(queue.filter(function(o){ return a.d.joint ? o.d.joint === a.d.joint : !o.d.joint && o.d.date.slice(0, span) === a.d.date.slice(0, span); }));
     queue = queue.filter(function(o){ return all.indexOf(o) < 0; });
     hold = {arc:a, arcs:all, phase:'out', from:t};
     feed(); card(); drawChart(); placeList();
-    $('clock').innerHTML = (byMonth ? DAYF.format(new Date(a.t)) : a.d.date.slice(0, 4)) + '<small>' + (all.length > 1 ? all.length + ' protests and appeals ' + (byMonth ? 'this day' : 'in ' + a.d.date.slice(0, 4)) : esc((KIND[a.d.kind] || KIND.ngo)[0]) + ': ' + esc(a.d.who)) + '</small>';
+    $('clock').innerHTML = (byMonth ? DAYF.format(new Date(a.t)) : a.d.date.slice(0, 4)) + '<small>' + (a.d.joint ? a.d.signers + ' groups sign a joint statement' : all.length > 1 ? all.length + ' protests and appeals ' + (byMonth ? 'this day' : 'in ' + a.d.date.slice(0, 4)) : esc((KIND[a.d.kind] || KIND.ngo)[0]) + ': ' + esc(a.d.who)) + '</small>';
     if(follow){ glideTo(groupView(all)); }
   }
   feed();
   var h = hold, el = (t - h.from) / 1000;
   if(h.phase === 'out' && el >= (follow ? GLIDE_S : 0)){ h.phase = 'draw'; h.from = t; return; }
   if(h.phase === 'draw'){
-    h.arcs.forEach(function(o){ o.f = Math.min(1, el / DRAW_S); });
+    h.arcs.forEach(function(o){ if(!o.d.lead){ o.f = Math.min(1, el / DRAW_S); } });
+    if(el >= DRAW_S){ h.phase = h.arcs.some(function(o){ return o.d.lead; }) ? 'gather' : 'stay'; h.from = t; }
+    return;
+  }
+  // A joint statement: the signers' arcs have met at the sender; it holds, then sends it on.
+  if(h.phase === 'gather' && el >= GATHER_S){
+    var lead = h.arcs.filter(function(o){ return o.d.lead; })[0];
+    h.phase = 'send'; h.from = t;
+    $('clock').querySelector('small').textContent = lead.d.to + ' sends it to the Royal Court';
+    return;
+  }
+  if(h.phase === 'send'){
+    h.arcs.forEach(function(o){ if(o.d.lead){ o.f = Math.min(1, el / DRAW_S); } });
     if(el >= DRAW_S){ h.phase = 'stay'; h.from = t; }
     return;
   }
@@ -1569,6 +1592,7 @@ $('introClose').onclick = function(){ $('intro').style.display = 'none'; seek(to
 if(LANG === 'ar'){ $('langBtn').textContent = 'English'; $('langBtn').lang = 'en'; }
 $('langBtn').onclick = function(){ setLang(LANG === 'ar' ? 'en' : 'ar'); };
 window.APP = {seek:seek, total:total, viewer:viewer, people:people, tab:showTab, pinOrigin:pinOrigin, pinPlace:pinPlace,
+  arcs:arcs, sAt:sAt, play:setPlaying, hold:function(){ return hold; },
   // Pause at the end of a year, every arc of that year drawn, the camera on the kingdom or on the year's arcs.
   year:function(y, wide){
     setPlaying(false); unpin(); hold = null; queue = []; hot = null;

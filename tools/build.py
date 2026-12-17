@@ -106,8 +106,10 @@ def main():
 
 
 
-# A joint statement is one row in demands.csv; it becomes one arc per signatory, from each
-# group's headquarters (signatories.csv). "placed" says how sure the place is: city (its
+# A joint statement is one row in demands.csv. It becomes one arc per signatory, from each
+# group's headquarters (signatories.csv) to the group that sent it (the row's own place), then
+# one arc, the lead row, from the sender to the Royal Court. The sender signs too: its own
+# signatory row draws no arc of its own. "placed" says how sure the place is: city (its
 # headquarters), office (an office it lists, no head office named), country (the capital of
 # the country it is registered or works in), none (not found: no arc, listed in the text).
 JOINT_PREFIX = 'Human Rights Watch and '
@@ -128,11 +130,14 @@ def demands():
             out.append(r)
             continue
         missing = [s['org'] for s in group if s['placed'] == 'none']
+        lead = JOINT_PREFIX[:-len(' and ')]
+        joint = dict(joint=r['date'], signers=str(len(group)), unplaced='; '.join(missing), to=lead)
         for s in group:
-            if s['placed'] == 'none':
+            if s['placed'] == 'none' or s['org'] == lead:
                 continue
-            out.append(dict(r, who=s['org'], place=s['place'], lat=s['lat'], lon=s['lon'], joint=r['date'],
-                            signers=str(len(group)), placed=s['placed'], unplaced='; '.join(missing)))
+            out.append(dict(r, who=s['org'], place=s['place'], lat=s['lat'], lon=s['lon'], placed=s['placed'],
+                            to_lat=r['lat'], to_lon=r['lon'], **joint))
+        out.append(dict(r, lead='1', **joint))
     used = {r['joint'] for r in out if r.get('joint')}
     if used != set(by_date):
         sys.exit('signatories.csv: statements with no matching row in demands.csv: ' + ', '.join(sorted(set(by_date) - used)))
