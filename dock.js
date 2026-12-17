@@ -31,6 +31,7 @@ function tab(o){
   var b = document.createElement('button'), left = o.side === 'left';
   b.type = 'button';
   b.className = 'dock-tab';
+  b.dir = 'ltr';                                   // its arrows must not mirror on Arabic pages
   b.style.cssText = o.side + ':' + o.at + ';top:calc((100% - ' + o.bottom + ') / 2 - 28px);border-radius:' + (left ? '0 6px 6px 0' : '6px 0 0 6px') + ';border-' + o.side + ':0';
   function name(){
     var gone = document.body.classList.contains(o.off);
