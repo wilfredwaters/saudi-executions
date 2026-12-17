@@ -8,6 +8,8 @@
 <script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css">
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
+<script src="i18n-ar.js"></script>
+<script src="i18n.js" data-key="saudi-executions-lang" data-lang="ar"></script>
 <script src="dock.js"></script>
 <script src="data.js"></script>
 <script src="tour.js" defer></script>
@@ -15,6 +17,9 @@
 <style>
 :root{--bg:#0f1114;--fg:#eceae4;--muted:#a3a7ad;--line:#33373d;--panel:rgba(15,17,20,.9);--gold:#ffb703;--panelH:230px;--mapH:52svh}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,"Segoe UI",Arial,sans-serif}
+#langBtn{float:right;margin:2px 0 0 8px;padding:2px 8px;font-size:12px}
+html[dir=rtl] #langBtn{float:left;margin:2px 8px 0 0}
+html[dir=rtl] canvas, html[dir=rtl] #map{direction:ltr}
 #map{position:absolute;top:0;left:0;right:0;bottom:var(--panelH)}
 #map .cesium-viewer-bottom{font-size:10px}
 #map .cesium-credit-logoContainer{display:none!important}
@@ -221,7 +226,7 @@ body #side{display:flex;flex-direction:column;overflow:hidden}
   </div>
 </div>
 <div id="side">
-  <a class="esj" href="https://wilfredwaters.github.io/gis-for-equity/">&larr; Other ESJ Apps</a>
+  <a class="esj" href="https://wilfredwaters.github.io/gis-for-equity/">&larr; Other ESJ Apps</a> <button id="langBtn" type="button" data-no-l lang="ar">العربية</button>
   <h1>Put to Death</h1>
   <p class="sub">Every execution Saudi Arabia announced, as its Interior Ministry told it, and the protests and appeals that tried to stop them. Content warning: executions.</p>
   <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="legendPane" aria-selected="true">Legend</button><button type="button" role="tab" data-tab="tabPlaces" aria-selected="false">Places <span id="placesN"></span></button></div>
@@ -759,7 +764,7 @@ arcs.forEach(function(a){
   var el = document.createElement('div');
   el.className = 'olab';
   el.style.color = a.hue;
-  var w = a.d.who.split(/\s+/), lines = [];
+  var w = tr(a.d.who).split(/\s+/), lines = [];
   for(var n = 0; n < w.length; n += LABEL_WORDS){ lines.push(w.slice(n, n + LABEL_WORDS).join(' ')); }
   a.html = lines.map(esc).join('<br>');
   el.innerHTML = a.html;
@@ -807,7 +812,7 @@ function placeLabels(){
 }
 scene.postRender.addEventListener(placeLabels);
 viewer.entities.add({position:court, point:{pixelSize:9, color:C.Color.fromCssColorString('#ffd166'), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity},
-  label:{text:'Royal Court', font:'600 13px sans-serif', fillColor:C.Color.WHITE, outlineColor:C.Color.BLACK, outlineWidth:3, style:C.LabelStyle.FILL_AND_OUTLINE,
+  label:{text:tr('Royal Court'), font:'600 13px sans-serif', fillColor:C.Color.WHITE, outlineColor:C.Color.BLACK, outlineWidth:3, style:C.LabelStyle.FILL_AND_OUTLINE,
     pixelOffset:new C.Cartesian2(10, -10), horizontalOrigin:C.HorizontalOrigin.LEFT, disableDepthTestDistance:Infinity, distanceDisplayCondition:new C.DistanceDisplayCondition(0, 8e6)}}).court = true;
 
 // Place names for the regions, where the dots gather; pies carry their own.
@@ -815,7 +820,7 @@ var regionLabels = [];
 Object.keys(D.places).forEach(function(n){
   if(L.region.indexOf(n) < 0){ return; }
   var at = D.places[n];
-  regionLabels.push(viewer.entities.add({position:C.Cartesian3.fromDegrees(at[1], at[0], 50), label:{text:n, font:'600 12px sans-serif', fillColor:C.Color.fromCssColorString('#eceae4'), outlineColor:C.Color.BLACK, outlineWidth:3,
+  regionLabels.push(viewer.entities.add({position:C.Cartesian3.fromDegrees(at[1], at[0], 50), label:{text:tr(n), font:'600 12px sans-serif', fillColor:C.Color.fromCssColorString('#eceae4'), outlineColor:C.Color.BLACK, outlineWidth:3,
     style:C.LabelStyle.FILL_AND_OUTLINE, pixelOffset:new C.Cartesian2(0, 18), disableDepthTestDistance:Infinity, distanceDisplayCondition:new C.DistanceDisplayCondition(0, 5e6)}}));
 });
 
@@ -922,8 +927,8 @@ function drawChart(){
   for(var g = max / 2; g <= max; g += max / 2){ cx.beginPath(); cx.moveTo(PAD_L, yOf(g)); cx.lineTo(W - PAD_R, yOf(g)); cx.stroke(); cx.fillText(Math.round(g), 4, yOf(g) + 3); }
   cx.fillText(sayMax, 4, upOf(sayMax) + 3);
   cx.strokeStyle = '#6b7078'; cx.beginPath(); cx.moveTo(PAD_L, mid); cx.lineTo(W - PAD_R, mid); cx.stroke();
-  cx.fillStyle = SAY; cx.fillText('protests ▲', PAD_L + 2, PAD_T + 16);
-  cx.fillStyle = '#ff6b60'; cx.fillText('executions ▼', PAD_L + 2, base - 3);
+  cx.fillStyle = SAY; cx.fillText(tr('protests ▲'), PAD_L + 2, PAD_T + 16);
+  cx.fillStyle = '#ff6b60'; cx.fillText(tr('executions ▼'), PAD_L + 2, base - 3);
   cx.fillStyle = '#a3a7ad';
   for(var y = FIRST; y <= LAST; y += 5){ cx.fillText(y, xOf(y), H - 3); }
 
@@ -1544,6 +1549,9 @@ setTimeout(function(){
 $('introPlay').onclick = function(){ $('intro').style.display = 'none'; seek(0); setPlaying(true); };
 $('introClose').onclick = function(){ $('intro').style.display = 'none'; seek(total); };
 // For the tour (tour-steps.js): set the scene each step explains.
+// The language button: Arabic, or back to English.
+if(LANG === 'ar'){ $('langBtn').textContent = 'English'; $('langBtn').lang = 'en'; }
+$('langBtn').onclick = function(){ setLang(LANG === 'ar' ? 'en' : 'ar'); };
 window.APP = {seek:seek, total:total, viewer:viewer, people:people, tab:showTab, pinOrigin:pinOrigin, pinPlace:pinPlace,
   // Pause at the end of a year, every arc of that year drawn, the camera on the kingdom or on the year's arcs.
   year:function(y, wide){
