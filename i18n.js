@@ -36,7 +36,7 @@ function lookup(s){
   if(!s){ return null; }
   var t = whole(s);
   if(t != null){ return t; }
-  var m = s.match(/^(.*\S)(\s*\([^A-Za-z()]*\))$/);
+  var m = s.match(/^(.*\S)(\s*\((?=[^()]*\d)[^\p{L}()]*\))$/u);   // digits only: a translation never matches itself
   if(m && (t = lookup(m[1])) != null){ return t + m[2]; }
   if(s.indexOf(' · ') >= 0){
     var any = false, parts = s.split(' · ').map(function(p){
