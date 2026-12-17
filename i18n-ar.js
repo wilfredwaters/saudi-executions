@@ -732,6 +732,7 @@ window.I18N = {
 "{0} when he shot a classmate dead at school in al-Baha in {1}. ESOHR says the government's statement on his execution was removed, so he has no dot.": "{0} عامًا حين أطلق النار على زميل له فقتله في مدرسة بالباحة عام {1}. تقول المنظمة الأوروبية السعودية إن بيان الحكومة عن إعدامه حُذف، فلا نقطة له.",
 "{0} when he took part in protests calling for reform.": "{0} عامًا حين شارك في احتجاجات تطالب بالإصلاح.",
 "{0} {m0} {1}": "{0} {m0} {1}",
+"{0} {m0} {1}: {2} executed": "{0} {m0} {1}: {2} أُعدموا",
 "· Afghan": "· أفغاني",
 "· Bangladeshi": "· بنغلاديشي",
 "· Beninese": "· بنيني",
