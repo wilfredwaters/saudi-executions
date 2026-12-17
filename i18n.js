@@ -8,7 +8,7 @@
 // The page is translated as it is drawn: every text node, and every title, aria-label, alt and
 // placeholder, is looked up when it appears or changes. A paragraph mixing text with inline tags
 // (b, a, i, small...) is looked up whole first, tags included, so its word order can change.
-// Text drawn on a canvas or as a Cesium label goes through L() in the page's own code.
+// Text drawn on a canvas or as a Cesium label goes through tr() in the page's own code.
 (function(){
 'use strict';
 var me = document.currentScript;
@@ -64,14 +64,14 @@ function whole(s){
 }
 
 window.LANG = lang;
-// L('English', {n: 3}) gives the Arabic, or the English when there is none; {n} is filled from vars.
-window.L = function(s, vars){
+// tr('English', {n: 3}) gives the Arabic, or the English when there is none; {n} is filled from vars.
+window.tr = function(s, vars){
   var t = lang === OTHER ? lookup(s) : null;
   if(t == null){ t = s; }
   return vars ? t.replace(/\{(\w+)\}/g, function(m, k){ return vars[k] != null ? vars[k] : m; }) : t;
 };
-// The same, for pages whose own code already uses the name L.
-window.tr = window.L;
+// The same as L, which is left alone where the page already has one (Leaflet).
+if(!window.L){ window.L = window.tr; }
 // The other language's words, Western digits: the numbers in the sources and charts stay as they are.
 window.LOCALE = lang === OTHER ? OTHER + '-u-nu-latn' : 'en-US';
 window.OTHER_LANG = OTHER;
@@ -144,7 +144,7 @@ if(lang === OTHER){
     } finally { busy = false; }
   });
   var go = function(){
-    document.title = L(document.title);
+    document.title = window.tr(document.title);
     walk(document.body);
     obs.observe(document.body, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:ATTRS});
   };
