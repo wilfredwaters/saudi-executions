@@ -542,7 +542,54 @@ function mapH(){ return viewer.container.clientHeight; }
 function ontoMap(b){ var W = mapW(); return b[0] < EDGE ? EDGE - b[0] : b[2] > W - EDGE ? W - EDGE - b[2] : 0; }
 function markOn(w){ return w.x >= 0 && w.x <= mapW() && w.y >= 0 && w.y <= mapH(); }
 function shift(b, dx){ return [b[0] + dx, b[1], b[2] + dx, b[3]]; }
+// The arcs drawn this frame, as screen segments: no name or label sits on one.
+var ARC_SAMPLE = 4, arcSegs = [];
+function projectArcs(){
+  arcSegs = [];
+  arcs.forEach(function(a){
+    if(!(a.on() && a.f > 0)){ return; }
+    var n = Math.max(2, Math.round(a.f * STEPS) + 1), prev = null;
+    for(var i = 0; i < n; i = i === n - 1 ? n : Math.min(i + ARC_SAMPLE, n - 1)){
+      var q = seen(a.pts[i]) ? C.SceneTransforms.worldToWindowCoordinates(scene, a.pts[i]) : null;
+      if(prev && q){ arcSegs.push([prev.x, prev.y, q.x, q.y]); }
+      prev = q;
+    }
+  });
+}
+// Do segments a and b cross?
+function segX(a, b){
+  function o(px, py, qx, qy, rx, ry){ return Math.sign((qx - px) * (ry - py) - (qy - py) * (rx - px)); }
+  return o(a[0], a[1], a[2], a[3], b[0], b[1]) !== o(a[0], a[1], a[2], a[3], b[2], b[3]) && o(b[0], b[1], b[2], b[3], a[0], a[1]) !== o(b[0], b[1], b[2], b[3], a[2], a[3]);
+}
+// Does an arc pass through box b ([x0, y0, x1, y1])?
+function onArc(b){
+  return arcSegs.some(function(s){
+    function inside(x, y){ return x > b[0] && x < b[2] && y > b[1] && y < b[3]; }
+    return inside(s[0], s[1]) || inside(s[2], s[3]) || segX(s, [b[0], b[1], b[2], b[1]]) || segX(s, [b[2], b[1], b[2], b[3]]) || segX(s, [b[2], b[3], b[0], b[3]]) || segX(s, [b[0], b[3], b[0], b[1]]);
+  });
+}
+// Names Cesium draws (the Royal Court, the regions) stand down while an arc
+// crosses them. Their box is a guess from the text: 0.6 em a letter.
+var arcShy = [];
+function shyLabels(){
+  var t = viewer.clock.currentTime;
+  arcShy.forEach(function(e){
+    var at = e.position.getValue(t), w = seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
+    if(!w){ e._onArc = false; return; }
+    var o = e._shy, tw = o.text.length * o.px * 0.6, x = w.x + o.dx - (o.left ? 0 : tw / 2), y = w.y + o.dy - o.px * 0.6;
+    e._onArc = onArc([x - 2, y - 2, x + tw + 2, y + o.px * 1.2 + 2]);
+  });
+}
+// A name Cesium draws, made shy of arcs.
+function shy(e, px, dx, dy, left){
+  e._shy = {text:e.label.text.getValue(), px:px, dx:dx, dy:dy, left:left};
+  e.label.show = new C.CallbackProperty(function(){ return !e._onArc; }, false);
+  arcShy.push(e);
+  return e;
+}
 function placePies(){
+  projectArcs();
+  shyLabels();
   var occ = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, viewer.camera.positionWC);
   // Pies keep their size on screen around the kingdom, and shrink when the camera pulls far back.
   var h = viewer.camera.positionCartographic.height, scale = Math.max(0.3, Math.min(1.4, 2.6e6 / h));
@@ -573,7 +620,7 @@ function placePies(){
     var nb = [w.x - pie.nw / 2, w.y + r + 2, w.x + pie.nw / 2, w.y + r + 17], dx = ontoMap(nb);
     nb = shift(nb, dx);
     em.style.transform = 'translateX(calc(-50% + ' + Math.round(dx) + 'px))';
-    var clash = !markOn(w) || nb[3] > mapH() || screenBoxes.some(function(o){ return o !== pie.box && nb[0] < o[2] && nb[2] > o[0] && nb[1] < o[3] && nb[3] > o[1]; });
+    var clash = !markOn(w) || nb[3] > mapH() || onArc(nb) || screenBoxes.some(function(o){ return o !== pie.box && nb[0] < o[2] && nb[2] > o[0] && nb[1] < o[3] && nb[3] > o[1]; });
     em.style.display = clash ? 'none' : 'block';
     if(!clash){ screenBoxes.push(nb); }
   });
@@ -639,7 +686,7 @@ function placeHomes(){
     var nw = em.offsetWidth, nb = [w.x - nw / 2, w.y + r + 2, w.x + nw / 2, w.y + r + 2 + em.offsetHeight], dx = ontoMap(nb);
     nb = shift(nb, dx);
     em.style.transform = 'translateX(calc(-50% + ' + Math.round(dx) + 'px))';
-    var clash = !markOn(w) || nb[3] > mapH() || screenBoxes.some(function(b){ return nb[0] < b[2] && nb[2] > b[0] && nb[1] < b[3] && nb[3] > b[1]; });
+    var clash = !markOn(w) || nb[3] > mapH() || onArc(nb) || screenBoxes.some(function(b){ return nb[0] < b[2] && nb[2] > b[0] && nb[1] < b[3] && nb[3] > b[1]; });
     em.style.display = clash ? 'none' : 'block';
     if(!clash){ screenBoxes.push(nb); }
   });
@@ -828,27 +875,28 @@ function placeLabels(){
         var x = w.x + tries[n][0] + (tries[n][0] < 0 ? -1 : 1) * ring * 14 * (n < 2 ? 1 : 0), y = w.y + tries[n][1] + (n >= 2 ? (n === 2 ? -1 : 1) * ring * 14 : ring * 14 * (ring % 2 ? 1 : -1));
         var box = [x, y, x + bw, y + bh];
         box = shift(box, ontoMap(box));
-        if(box[1] >= EDGE && box[3] <= mapH() - EDGE && !boxes.some(function(o){ return box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1]; })){ spot = box; }
+        if(box[1] >= EDGE && box[3] <= mapH() - EDGE && !onArc(box) && !boxes.some(function(o){ return box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1]; })){ spot = box; }
       }
     }
-    if(!spot){ var fb = [w.x + 12, w.y - bh / 2, w.x + 12 + bw, w.y + bh / 2]; spot = shift(fb, ontoMap(fb)); }
+    // No clear spot: the stack waits rather than cover a line or a label.
+    if(!spot){ g.forEach(function(a){ a.lab.style.display = 'none'; }); return; }
     boxes.push(spot);
     var y = spot[1];
     g.forEach(function(a){ a.lab.style.transform = 'translate(' + Math.round(spot[0]) + 'px,' + Math.round(y) + 'px)'; a.lab.classList.toggle('now', !!hold && hold.arcs.some(function(o){ return o.route === a.route && o.d.who === a.d.who; })); y += a.size[1] + 3; });
   });
 }
 scene.postRender.addEventListener(placeLabels);
-viewer.entities.add({position:court, point:{pixelSize:9, color:C.Color.fromCssColorString('#ffd166'), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity},
+shy(viewer.entities.add({position:court, point:{pixelSize:9, color:C.Color.fromCssColorString('#ffd166'), outlineColor:C.Color.BLACK, outlineWidth:2, disableDepthTestDistance:Infinity},
   label:{text:tr('Royal Court'), font:'600 13px sans-serif', fillColor:C.Color.WHITE, outlineColor:C.Color.BLACK, outlineWidth:3, style:C.LabelStyle.FILL_AND_OUTLINE,
-    pixelOffset:new C.Cartesian2(10, -10), horizontalOrigin:C.HorizontalOrigin.LEFT, disableDepthTestDistance:Infinity, distanceDisplayCondition:new C.DistanceDisplayCondition(0, 8e6)}}).court = true;
+    pixelOffset:new C.Cartesian2(10, -10), horizontalOrigin:C.HorizontalOrigin.LEFT, disableDepthTestDistance:Infinity, distanceDisplayCondition:new C.DistanceDisplayCondition(0, 8e6)}}), 13, 10, -10, true).court = true;
 
 // Place names for the regions, where the dots gather; pies carry their own.
 var regionLabels = [];
 Object.keys(D.places).forEach(function(n){
   if(L.region.indexOf(n) < 0){ return; }
   var at = D.places[n];
-  regionLabels.push(viewer.entities.add({position:C.Cartesian3.fromDegrees(at[1], at[0], 50), label:{text:tr(n), font:'600 12px sans-serif', fillColor:C.Color.fromCssColorString('#eceae4'), outlineColor:C.Color.BLACK, outlineWidth:3,
-    style:C.LabelStyle.FILL_AND_OUTLINE, pixelOffset:new C.Cartesian2(0, 18), disableDepthTestDistance:Infinity, distanceDisplayCondition:new C.DistanceDisplayCondition(0, 5e6)}}));
+  regionLabels.push(shy(viewer.entities.add({position:C.Cartesian3.fromDegrees(at[1], at[0], 50), label:{text:tr(n), font:'600 12px sans-serif', fillColor:C.Color.fromCssColorString('#eceae4'), outlineColor:C.Color.BLACK, outlineWidth:3,
+    style:C.LabelStyle.FILL_AND_OUTLINE, pixelOffset:new C.Cartesian2(0, 18), disableDepthTestDistance:Infinity, distanceDisplayCondition:new C.DistanceDisplayCondition(0, 5e6)}}), 12, 0, 18, false));
 });
 
 // --- Mass execution days: a crosshair that pulses five times --------------------
